@@ -1,55 +1,44 @@
-# Dependencies
-node_modules/
-.pnp
-.pnp.js
-jspm_packages/
+# Build output
+bin/
+obj/
+out/
+publish/
+artifacts/
 
-# Logs
-logs/
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# Test results and coverage
+TestResults/
+coverage/
+*.trx
+*.coverage
+*.coveragexml
 
-# Runtime data
-pids/
-*.pid
-*.seed
-*.pid.lock
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+
+# Editors and IDEs
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.swp
+*~
 
 # Environment variables
 .env
 .env.*
 !.env.example
 
-# Test coverage
-coverage/
-.nyc_output/
-*.lcov
+# Logs
+logs/
+*.log
 
-# Build output
-dist/
-build/
-out/
-
-# Caches
-.npm/
-.eslintcache
-.cache/
-*.tsbuildinfo
-
-# Package manager artifacts
-*.tgz
-.yarn-integrity
-
-# Editors and IDEs
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
+# Node dependencies left over from the main branch
+node_modules/
 
 # OS files
 .DS_Store

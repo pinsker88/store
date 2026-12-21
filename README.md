@@ -1,19 +1,29 @@
 # Store API
 
-Express 5 and PostgreSQL API for a retail chain: stores, stock, orders, promotions, loyalty and customer support.
+ASP.NET Core (.NET 10, minimal APIs) and PostgreSQL API for a retail chain: stores, stock, orders, promotions, loyalty and customer support.
+It is a port of the Express version on the `main` branch, with the same endpoints, JSON, status codes and rules. Data access is Dapper + Npgsql, with the SQL schema in `src/Store.Api/Schema/schema.sql`.
 
 ## Run
 
 ```
-npm install
-docker compose up -d   # PostgreSQL on port 5432
-npm start              # PORT or 3000; creates missing tables
-npm run dev            # restart on file changes
-npm test               # needs the database, but uses its own schema
-npm run db:reset       # deletes all data
+docker compose up -d                              # PostgreSQL on port 5432
+dotnet run --project src/Store.Api                # PORT or 3000; creates missing tables
+dotnet watch --project src/Store.Api              # restart on file changes
+dotnet test                                       # needs the database, but uses its own schema
+dotnet run --project src/Store.Api -- reset       # deletes all data
 ```
 
-Set `DATABASE_URL` to use another database (default `postgres://store:store@localhost:5432/store`).
+Set `DATABASE_URL` to use another database (default `postgres://store:store@localhost:5432/store`); an Npgsql connection string also works.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `src/Store.Api/Program.cs` | Startup, middleware, routes |
+| `src/Store.Api/Endpoints/` | One file per resource |
+| `src/Store.Api/Services/` | Orders, pricing, loyalty, inventory |
+| `src/Store.Api/Db.cs`, `Records.cs`, `Validation.cs`, `Http.cs` | Queries and transactions, record lookups, input checks, JSON body and error handling |
+| `tests/Store.Api.Tests/` | xUnit tests against a test server and a separate schema |
 
 ## Endpoints
 
