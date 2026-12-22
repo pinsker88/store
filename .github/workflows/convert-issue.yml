@@ -159,6 +159,23 @@ jobs:
           # .github stays as it was: the token that pushes may not change workflows.
           git add -A
           git reset -q "$START" -- .github
+
+          # Leave out downloads, caches and anything near GitHub's 100 MB file limit: one such file
+          # makes GitHub reject the whole push. Archives and jars are dropped in .conversion only, so
+          # gradle-wrapper.jar of the converted application stays.
+          before=$(git ls-files | wc -l)
+          git rm -r -q -f --cached --ignore-unmatch -- \
+            ':(glob)**/node_modules/**' ':(glob)**/.gradle/**' ':(glob)**/gradle-dist/**' \
+            ':(glob).conversion/**/*.zip' ':(glob).conversion/**/*.jar' ':(glob).conversion/**/*.class' \
+            ':(glob).conversion/**/*.tar' ':(glob).conversion/**/*.gz' ':(glob).conversion/**/*.tgz'
+          git ls-tree -r -l -z "$(git write-tree)" | while read -r -d '' _ _ _ size path; do
+            [ "$size" != - ] && [ "$size" -gt 50000000 ] || continue
+            echo "::warning::Not saved, $((size / 1000000)) MB: $path"
+            git rm -q -f --cached -- ":(literal)$path"
+          done
+          skipped=$((before - $(git ls-files | wc -l)))
+          echo "$skipped" > "$out/skipped"
+          echo "Left out $skipped downloaded, cached or oversized files"
           if git grep --cached -qF -f <(printf '%s\n' "$COPILOT_GITHUB_TOKEN"); then
             echo "::error::The Copilot token is in the generated files; nothing is saved"; exit 1
           fi
@@ -259,6 +276,8 @@ jobs:
             [ "$PUSHED" = success ] || echo "- The work could not be pushed; it is in the run's \`result\` artifact, if there is one"
             if [ -n "$PR_URL" ]; then echo "- Draft pull request: $PR_URL"
             elif [ "$BRANCH_EXISTS" = true ]; then echo "- Open the pull request: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$BASE...$BRANCH?expand=1"; fi
+            skipped=$(cat "$result/skipped" 2>/dev/null || echo 0)
+            [ "$skipped" -eq 0 ] || echo "- Left out $skipped downloaded, cached or oversized files"
             echo "- [Run log]($RUN_URL)"
             if [ -f "$result/report.md" ]; then
               printf '\n<details><summary>Report</summary>\n\n'
