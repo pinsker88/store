@@ -46,6 +46,7 @@ This is an unattended run on a GitHub Actions runner.
   and 'store_java' for the converted one. Both are scratch databases. DATABASE_URL, JDBC_DATABASE_* and TEST_JDBC_*
   are already set.
 - The current branch is the slice's branch. Do not switch branches, commit or push: the workflow saves your files.
+- Put downloads, tool installations and caches in ${RUNNER_TEMP:-/tmp}, never in the repository or $dir.
 - Do not change anything under .github."
 
 for ((pass = 1; pass <= max_passes; pass++)); do
