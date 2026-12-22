@@ -1,0 +1,13 @@
+{
+ "tag": "core",
+ "request": "POST /categories",
+ "note": "valid category create",
+ "status": 201,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "id": 1,
+  "name": "ORACLE_CATEGORY_ACCEPT_7f3a"
+ }
+}

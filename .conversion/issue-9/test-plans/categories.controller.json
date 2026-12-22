@@ -1,0 +1,13 @@
+{
+  "unit_id": "categories.controller",
+  "criteria": [
+    {"id":"AC1","priority":"must","given":"GET /categories","when":"the endpoint is called","then":"200 JSON is returned with the category list","refs":["categoriesRouter","get","json","categories"],"covered_by":null},
+    {"id":"AC2","priority":"must","given":"POST /categories with a valid name","when":"the endpoint is called","then":"201 JSON returns the inserted category id and name","refs":["post","requireString","insert","status","json"],"covered_by":null},
+    {"id":"AC3","priority":"must","given":"POST /categories with missing name or malformed JSON","when":"the endpoint is called","then":"400 JSON contains the category validation or malformed JSON error","refs":["post","requireBody","requireString","err"],"covered_by":null},
+    {"id":"AC4","priority":"must","given":"DELETE /categories/{id} with malformed id","when":"the endpoint is called","then":"404 JSON returns Not found","refs":["delete","req","params","id","notFound"],"covered_by":null},
+    {"id":"AC5","priority":"must","given":"DELETE /categories/{id} with an existing category","when":"the endpoint is called","then":"204 is returned with an empty body","refs":["delete","remove","status","end"],"covered_by":null},
+    {"id":"AC6","priority":"must","given":"DELETE /categories/{id} for an in-use category","when":"the endpoint is called","then":"409 JSON returns the category-in-use message","refs":["delete","remove","status","req"],"covered_by":"promotions apply to their category and period"}
+  ],
+  "dropped": [],
+  "error": null
+}

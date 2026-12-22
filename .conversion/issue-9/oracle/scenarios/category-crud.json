@@ -1,0 +1,18 @@
+{"steps":[
+  {"tag":"core","method":"GET","path":"/categories","note":"empty category list"},
+  {"tag":"core","method":"POST","path":"/categories","json":{"name":"ORACLE_CATEGORY_ACCEPT_7f3a"},"note":"valid category create"},
+  {"tag":"core","method":"GET","path":"/categories","note":"list containing created category"},
+  {"tag":"edge","method":"POST","path":"/categories","json":{"name":"ORACLE_CATEGORY_ACCEPT_7f3a"},"note":"duplicate category name"},
+  {"tag":"edge","method":"POST","path":"/categories","json":{},"note":"missing name is rejected"},
+  {"tag":"edge","method":"POST","path":"/categories","body":"{bad","type":"application/json","note":"malformed JSON body"},
+  {"tag":"edge","method":"POST","path":"/categories","json":[],"note":"non-object body is rejected"},
+  {"tag":"edge","method":"DELETE","path":"/categories/not-an-id","note":"malformed category id"},
+  {"tag":"edge","method":"DELETE","path":"/categories/999999","note":"nonexistent category id"},
+  {"tag":"core","method":"DELETE","path":"/categories/1","note":"delete created category"},
+  {"tag":"core","method":"GET","path":"/categories","note":"read category list after delete"},
+  {"tag":"core","method":"POST","path":"/categories","json":{"name":"ORACLE_CATEGORY_CONFLICT_9c2e"},"note":"create category used by product"},
+  {"tag":"core","method":"POST","path":"/stores","json":{"name":"ORACLE_STORE_4b81","location":"Synthetic Lab"},"note":"create synthetic store"},
+  {"tag":"core","method":"POST","path":"/products","json":{"storeId":1,"name":"ORACLE_PRODUCT_1d55","priceCents":125,"stock":3,"sku":"ORACLE-SKU-1d55","categoryId":3},"note":"create product referencing category"},
+  {"tag":"edge","method":"DELETE","path":"/categories/3","note":"foreign-key delete conflict"},
+  {"tag":"edge","method":"GET","path":"/categories/unknown-floor","note":"unknown route behavior"}
+]}

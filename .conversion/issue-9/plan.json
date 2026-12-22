@@ -1,0 +1,274 @@
+{
+  "kind": "node-spring",
+  "package_root": "com.example.store",
+  "target": "services/target/store-java",
+  "schema_authority": ".conversion/issue-9/oracle/schema.md",
+  "contract": ".conversion/issue-9/oracle/contract.json",
+  "risks": [
+    "Persistence unit must pin org.postgresql:postgresql:42.7.15 at runtime; the refreshed decision record verifies the artifact and BSD-2-Clause licence, with 0 OSV advisories reported at 42.7.15 on 2026-12-22 (supersedes the former 42.7.7 risk).",
+    "Category API requires 400 Malformed JSON, catch-all 404 Route not found, unique-name 409 Category already exists, and foreign-key-delete 409 Category is in use and cannot be deleted."
+  ],
+  "units": [
+    {
+      "id": "categories.entity",
+      "kind": "entity",
+      "source_files": [
+        "src/schema.sql"
+      ],
+      "target_files": [
+        "services/target/store-java/src/main/java/com/example/store/entity/Category.java"
+      ],
+      "depends_on": [],
+      "mapping_rules": [
+        "contract",
+        "general",
+        "entity",
+        "json"
+      ],
+      "decisions": [
+        "be.persistence"
+      ],
+      "skip": null
+    },
+    {
+      "id": "categories.create-request-dto",
+      "kind": "dto",
+      "source_files": [
+        "src/routes/categories.js",
+        "src/validation.js"
+      ],
+      "target_files": [
+        "services/target/store-java/src/main/java/com/example/store/dto/CreateCategoryRequest.java"
+      ],
+      "depends_on": [],
+      "mapping_rules": [
+        "contract",
+        "general",
+        "dto",
+        "validation-errors",
+        "json"
+      ],
+      "decisions": [
+        "be.validation"
+      ],
+      "skip": null
+    },
+    {
+      "id": "categories.response-dto",
+      "kind": "dto",
+      "source_files": [
+        "src/routes/categories.js"
+      ],
+      "target_files": [
+        "services/target/store-java/src/main/java/com/example/store/dto/CategoryResponse.java"
+      ],
+      "depends_on": [
+        "categories.entity"
+      ],
+      "mapping_rules": [
+        "contract",
+        "general",
+        "dto",
+        "json"
+      ],
+      "decisions": [
+        "be.http-framework"
+      ],
+      "skip": null
+    },
+    {
+      "id": "categories.repository",
+      "kind": "repository",
+      "source_files": [
+        "src/routes/categories.js",
+        "src/db.js",
+        "src/schema.sql"
+      ],
+      "target_files": [
+        "services/target/store-java/src/main/java/com/example/store/repository/CategoryRepository.java"
+      ],
+      "depends_on": [
+        "categories.entity",
+        "app.database-config"
+      ],
+      "mapping_rules": [
+        "contract",
+        "general",
+        "repository",
+        "sql-errors",
+        "json"
+      ],
+      "decisions": [
+        "be.persistence"
+      ],
+      "dependency_pins": [
+        {
+          "coordinate": "org.postgresql:postgresql",
+          "version": "42.7.15",
+          "scope": "runtime",
+          "evidence": "Refreshed be.persistence decision: Maven Central artifact and BSD-2-Clause verified; 0 OSV advisories reported on 2026-12-22."
+        }
+      ],
+      "skip": null
+    },
+    {
+      "id": "categories.service",
+      "kind": "service",
+      "source_files": [
+        "src/routes/categories.js",
+        "src/records.js",
+        "src/errors.js"
+      ],
+      "target_files": [
+        "services/target/store-java/src/main/java/com/example/store/service/CategoryService.java",
+        "services/target/store-java/src/main/java/com/example/store/service/CategoryNotFoundException.java",
+        "services/target/store-java/src/main/java/com/example/store/service/CategoryConflictException.java"
+      ],
+      "depends_on": [
+        "categories.entity",
+        "categories.repository",
+        "categories.create-request-dto",
+        "categories.response-dto"
+      ],
+      "mapping_rules": [
+        "contract",
+        "general",
+        "service",
+        "sql-errors",
+        "json"
+      ],
+      "decisions": [
+        "be.persistence",
+        "be.validation"
+      ],
+      "skip": null
+    },
+    {
+      "id": "categories.controller",
+      "kind": "controller",
+      "source_files": [
+        "src/routes/categories.js",
+        "src/app.js"
+      ],
+      "target_files": [
+        "services/target/store-java/src/main/java/com/example/store/web/CategoryController.java"
+      ],
+      "depends_on": [
+        "categories.service",
+        "categories.create-request-dto",
+        "categories.response-dto"
+      ],
+      "mapping_rules": [
+        "contract",
+        "general",
+        "controller",
+        "controller-sql",
+        "validation-errors",
+        "json"
+      ],
+      "decisions": [
+        "be.http-framework",
+        "be.validation"
+      ],
+      "skip": null
+    },
+    {
+      "id": "categories.global",
+      "kind": "global",
+      "source_files": [
+        "src/app.js",
+        "src/errors.js",
+        "src/routes/categories.js"
+      ],
+      "target_files": [
+        "services/target/store-java/src/main/java/com/example/store/web/CategoryExceptionHandler.java"
+      ],
+      "depends_on": [
+        "categories.service"
+      ],
+      "mapping_rules": [
+        "contract",
+        "general",
+        "global",
+        "validation-errors",
+        "sql-errors",
+        "json"
+      ],
+      "decisions": [
+        "be.http-framework",
+        "be.persistence",
+        "be.validation"
+      ],
+      "skip": null
+    },
+    {
+      "id": "app.database-config",
+      "kind": "module",
+      "source_files": [
+        "src/db.js",
+        "src/server.js"
+      ],
+      "target_files": [
+        "services/target/store-java/src/main/java/com/example/store/config/DatabaseConfiguration.java"
+      ],
+      "depends_on": [],
+      "mapping_rules": [
+        "general",
+        "env"
+      ],
+      "decisions": [
+        "be.config"
+      ],
+      "skip": null
+    }
+  ],
+  "skipped": [
+    {
+      "path": "src/app.js",
+      "reason": "Shared app composition is global-middleware context; not a category work unit"
+    },
+    {
+      "path": "src/server.js",
+      "reason": "Shared startup context; PORT configuration is converted by app.database-config; scaffold owns Application.java"
+    },
+    {
+      "path": "src/db.js",
+      "reason": "Shared database implementation context; DATABASE_URL and JDBC URL configuration are converted by app.database-config, category queries by categories.repository"
+    },
+    {
+      "path": "src/records.js",
+      "reason": "Shared helper code; category id/delete semantics are represented by service and repository units"
+    },
+    {
+      "path": "src/validation.js",
+      "reason": "Shared validation dependency; category request semantics are represented by the create DTO unit"
+    },
+    {
+      "path": "src/errors.js",
+      "reason": "Shared error types; category wire semantics are represented by the global unit"
+    },
+    {
+      "path": "src/routes/*.js",
+      "reason": "Other route modules are explicitly outside the categories slice"
+    },
+    {
+      "path": "test/store.test.js",
+      "reason": "Test evidence only; not a conversion unit"
+    },
+    {
+      "path": "test/helpers.js",
+      "reason": "Test infrastructure; not a conversion unit"
+    }
+  ],
+  "handoff_gaps": [],
+  "order": [
+    "categories.entity",
+    "categories.create-request-dto",
+    "categories.response-dto",
+    "app.database-config",
+    "categories.repository",
+    "categories.service",
+    "categories.controller",
+    "categories.global"
+  ]
+}

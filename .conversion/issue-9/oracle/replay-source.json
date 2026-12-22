@@ -1,0 +1,17 @@
+{
+ "at": "2026-12-22T14:02:15Z",
+ "of": "source",
+ "cmd": "node .conversion/issue-9/oracle/worktree/src/server.js",
+ "counts": {
+  "core": {
+   "match": 8
+  },
+  "edge": {
+   "match": 8
+  },
+  "wire": {
+   "match": 16
+  }
+ },
+ "failures": []
+}

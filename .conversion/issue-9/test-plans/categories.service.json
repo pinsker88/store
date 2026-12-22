@@ -1,0 +1,12 @@
+{
+  "unit_id": "categories.service",
+  "criteria": [
+    {"id":"AC1","priority":"must","given":"no categories","when":"the category list handler runs","then":"an empty category list is returned","refs":["categoriesRouter","many","categories"],"covered_by":null},
+    {"id":"AC2","priority":"must","given":"a valid category name","when":"the create handler inserts it","then":"the inserted category response is returned with 201 status","refs":["requireString","insert","status"],"covered_by":null},
+    {"id":"AC3","priority":"must","given":"an already-used category name","when":"the insert violates uniqueness","then":"the request results in a 409 category-conflict response","refs":["conflict","insert","categories","name"],"covered_by":"promotions apply to their category and period"},
+    {"id":"AC4","priority":"must","given":"a malformed or nonexistent category id","when":"the delete helper resolves the id","then":"the request results in a 404 not-found response","refs":["parseId","notFound","findById"],"covered_by":null},
+    {"id":"AC5","priority":"must","given":"a category referenced by products or promotions","when":"the delete helper encounters a foreign-key violation","then":"the request results in a 409 with the in-use category message","refs":["remove","err","code","conflict"],"covered_by":"promotions apply to their category and period"}
+  ],
+  "dropped": [],
+  "error": null
+}

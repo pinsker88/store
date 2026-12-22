@@ -1,0 +1,12 @@
+{
+ "tag": "wire",
+ "request": "POST /stores",
+ "note": "create synthetic store",
+ "status": 404,
+ "headers": {
+  "transfer-encoding": "chunked",
+  "date": "Tue, 22 Dec 2026 14:35:58 GMT",
+  "content-type": "application/json"
+ },
+ "body": "{\"error\":\"Route not found\"}"
+}

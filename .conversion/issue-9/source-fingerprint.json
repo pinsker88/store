@@ -1,0 +1,2925 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-22T13:57:55.707Z",
+  "source": {
+    "path": "."
+  },
+  "ignored_directories": [
+    ".angular",
+    ".conversion",
+    ".git",
+    ".gradle",
+    ".next",
+    ".nuxt",
+    ".turbo",
+    ".venv",
+    "build",
+    "coverage",
+    "dist",
+    "node_modules",
+    "out",
+    "target"
+  ],
+  "summary": {
+    "files": 579,
+    "bytes": 4346773,
+    "root_sha256": "4fac61c5e5b8fb80eb91e811f17a88f1053b3875b71f0042d6315677efa0c77f"
+  },
+  "files": [
+    {
+      "path": ".dmtools/config.js",
+      "size": 587,
+      "sha256": "1f81a07b61ea322caaec3831a86c0d23c4fb1d33586d70ce043ab30a606cbbaa"
+    },
+    {
+      "path": ".dmtools/runners/fa-bug-dev.json",
+      "size": 659,
+      "sha256": "48aa1fb9e7a628170e4a8138ddfd7dd5ed692e2b838073cf7e31d4b12fb966ca"
+    },
+    {
+      "path": ".dmtools/runners/fa-review.json",
+      "size": 679,
+      "sha256": "c4775fff3bc39adb3ce1872e63548226faff0bbedbb247e2a1d9d3d56d920880"
+    },
+    {
+      "path": ".dmtools/runners/fa-rework.json",
+      "size": 653,
+      "sha256": "e194aac02941ffbbad6bfcabf7a9d80228d532db8fa7b6770297727a0b4230ed"
+    },
+    {
+      "path": ".dmtools/runners/fa-story-dev.json",
+      "size": 661,
+      "sha256": "2ed44c448c1e1078b52dccc9b0e19e22414a03baab096b8a80454023d104c82c"
+    },
+    {
+      "path": ".fah/config.yaml",
+      "size": 35,
+      "sha256": "446e8de6a50c22f632e8141ac1495c7722655f532b6233340888c7fc7b5541cd"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/ai-sdlc-factory-agent.agent.md.sha256",
+      "size": 64,
+      "sha256": "4e4c34c97003e60e397c26a85514b3c6cb342d17f90dccdf0c1847dd8bc4c7e8"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/angular-developer.agent.md.sha256",
+      "size": 64,
+      "sha256": "b9474eae215335545c867f6b6ba12e70e7d643eae90079829b48d4ab1dab0273"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-analyser.agent.md.sha256",
+      "size": 64,
+      "sha256": "d8f244bab92813fa52f1a927f70e639f7ddb0a99feb4bfa7ef1b457baa80f78c"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-component-creator.agent.md.sha256",
+      "size": 64,
+      "sha256": "d39beecf0da2e5513b5375b57dc7c50e81a6aad587a260633a910ae209a5f9fa"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-discovery.agent.md.sha256",
+      "size": 64,
+      "sha256": "0b51b643e802b13e1d2fd0f8f2b028381c43a4a04e34951ff3bc4e60a7c28368"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-interface-capture.agent.md.sha256",
+      "size": 64,
+      "sha256": "22d4a06f58429b98cbd2bc377975656292a2b432b74f244cea8f36ed9b11a7ac"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-interface-converter.agent.md.sha256",
+      "size": 64,
+      "sha256": "ab76d53ca814af6e4a5955b1f3b0c09098df6349c6d24d6c8c0e18a370c8d808"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-inventory-analyzer.agent.md.sha256",
+      "size": 64,
+      "sha256": "a72f80d24f53705f44503bb28cf7eba5f96b39568b949b2a93c7371af14b43ae"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-inventory-coordinator.agent.md.sha256",
+      "size": 64,
+      "sha256": "9183c52e90316453a43c0c34ecb4dc7aa348495bbe8dea44f018569f5ae83df3"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-inventory-data.agent.md.sha256",
+      "size": 64,
+      "sha256": "643f080e0fabaf12addfbedce4ff76f989c85575ab89424e92a6d42c56144278"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-inventory-reviewer.agent.md.sha256",
+      "size": 64,
+      "sha256": "5561262fd5eeb474f137b2abf63e82748032f9daeaa834530f76fa2a714c004f"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-inventory-security.agent.md.sha256",
+      "size": 64,
+      "sha256": "b835d5ba0ac1306b47b545defb517164ab18c56097009af630a38d4e3b5d7429"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-inventory.agent.md.sha256",
+      "size": 64,
+      "sha256": "df0b4acc6dbef7e68187812807cf2de2a93fd2139e20543293374ae433b3cd9e"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-migration-reviewer.agent.md.sha256",
+      "size": 64,
+      "sha256": "ff3b2e6d55492ff281d0f5c0822ca9a47cb6f2641a7749dec91cd256cccd6521"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-qa-automation-engineer.agent.md.sha256",
+      "size": 64,
+      "sha256": "549637970bd61839f494438d5b9c076420ae4bfda7d961eb5761963b8311f172"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-qa-automation-reviewer.agent.md.sha256",
+      "size": 64,
+      "sha256": "6081d8767bfd868caf5afbf23bc9777a59bcf629323dca6cdfe79bfc1e170152"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-qa-design-coordinator.agent.md.sha256",
+      "size": 64,
+      "sha256": "1714335abaea85065dc5b45e9adba83d0efeb3376259d283d90d0e290b571784"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-qa-execution-orchestrator.agent.md.sha256",
+      "size": 64,
+      "sha256": "8168581fa12215c36db712a098aa11b2830e647a23132ebce3cdc3e3eed403bb"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-qa-failure-analyst.agent.md.sha256",
+      "size": 64,
+      "sha256": "fbab6e6d99900e48f1f840e5d9a49b2737fcf9c61d8ec1f471080a5c0ac9fa14"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-qa-scenario-verifier.agent.md.sha256",
+      "size": 64,
+      "sha256": "4a74fe4147961fd755b32f136d4b2933ab1531367ed100ff7007e707d5ecf46a"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-qa-scenario-writer.agent.md.sha256",
+      "size": 64,
+      "sha256": "dec23b0f565346997f54f11ede41704c7b2979bc6376492a0a6bcc37cd80f4d3"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-stories-behavior.agent.md.sha256",
+      "size": 64,
+      "sha256": "8adcc90d220a833fd8a3962de4eb1725c698702aff9c4205f52cffac58a628ac"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-stories-coordinator.agent.md.sha256",
+      "size": 64,
+      "sha256": "c5522a839f23768fabb143fc0df94656b2b7021c311eff63b5dc0accf69c0615"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-stories-data.agent.md.sha256",
+      "size": 64,
+      "sha256": "8295fb9acb890b35392ce2cec5faa8c6fbfb97adb51ec75205b8fa05da9852f0"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-stories-integration.agent.md.sha256",
+      "size": 64,
+      "sha256": "1379a6a8e04299ea7bca63b69523719ff5653a2982f1a23a6b00138f0dcbeffc"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-to-java-angular-migration.agent.md.sha256",
+      "size": 64,
+      "sha256": "ed22d3c16280162180acfe1b6541d1b7132cc49b35e05380df6bd5feffc2cc8c"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-verification-coordinator.agent.md.sha256",
+      "size": 64,
+      "sha256": "502f33ec9491abba9ac8e4280eb692750be8c3aa9d0065f6d6520777fd587983"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-verify-consistency.agent.md.sha256",
+      "size": 64,
+      "sha256": "10fc8c062c65fe24b80e8784791144af49373381a66ff3e3c31be725a9b53fb0"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-verify-correctness.agent.md.sha256",
+      "size": 64,
+      "sha256": "3631d0f7fd009688a3e0b8621b36cd4580f24039a93915d41f3ce6442d1554be"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-verify-cross-application.agent.md.sha256",
+      "size": 64,
+      "sha256": "ca92ba93d0fac600e44c181c2aa6b432627a81c67bec74818ef4a08de281ab9b"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-verify-inventory.agent.md.sha256",
+      "size": 64,
+      "sha256": "550ebd116132f0c8de035bfe8edd6c221ce7dd660c5ae994d5c5f56db9803199"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/appian-verify-structure.agent.md.sha256",
+      "size": 64,
+      "sha256": "ce4c2125c02a6e256ed4530ad9dcc70334704a86b4086e4bb3358c51a6ccd47d"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/business-analyst.agent.md.sha256",
+      "size": 64,
+      "sha256": "de455070c6dacbbd54eea27e87e4cd8e107ea424458d83994c9306085ed4951b"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/conv-backend-converter.agent.md.sha256",
+      "size": 64,
+      "sha256": "c308094bcd318386b508d96f077dc659577bc3da73ea3acfd25f3225a9044a02"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/conv-decision-analyst.agent.md.sha256",
+      "size": 64,
+      "sha256": "9d96132f533ad47202395eed2185d631f3b332e92eadea08c8b42a6b5b76e55d"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/conv-discovery.agent.md.sha256",
+      "size": 64,
+      "sha256": "5f2b17024d94febaacc49408e18cfce8e15b6874d613cdfe5cb50a82254100ac"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/conv-frontend-converter.agent.md.sha256",
+      "size": 64,
+      "sha256": "2a8b2d83378f57d138794e6cbfbfa8ae1c5bd42c0f5a028f044e3ac6310a93a2"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/conv-lead.agent.md.sha256",
+      "size": 64,
+      "sha256": "b0126e3319fc7142e3c832b2679c3edc8444954a2e076a66489f4402cb90841b"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/conv-oracle-author.agent.md.sha256",
+      "size": 64,
+      "sha256": "00f4fb1716d740200bf8162ce1af1eeb40726626d21c40e0e7e65dca9523a470"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/conv-planner.agent.md.sha256",
+      "size": 64,
+      "sha256": "263ea2c56701d366f7e9665255b9729e811bf61f721cb0713bba46b8730cd5e6"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/conv-reporter.agent.md.sha256",
+      "size": 64,
+      "sha256": "de3dc7bb2039792dc165f7751cfeb38d68b9233b8404687717ea5726992a40f1"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/conv-reviewer.agent.md.sha256",
+      "size": 64,
+      "sha256": "b546883443a0b0b3d780ce936f4f78ee10f7832714aadd5c6ea8bafafbaf94e1"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/conv-test-author.agent.md.sha256",
+      "size": 64,
+      "sha256": "c93a9c554eaca3144662eebddd26ec5f8e7446140a40e50377124f23bccd1c03"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/devops-engineer.agent.md.sha256",
+      "size": 64,
+      "sha256": "01831f3c94098b291eb3c33f7c7716a6d8948296283be205c4ceae4cbfae4c41"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/java-developer.agent.md.sha256",
+      "size": 64,
+      "sha256": "ca16218f5b00c3c8fbcf6dec4c27bded937337cfac4f16b73a6b1e91f15650eb"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/java-reviewer.agent.md.sha256",
+      "size": 64,
+      "sha256": "863977ab3ed78b3f585f992e747591b34b4b0cbd01f1dcd0b30cf1ea1d333e0b"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/net-to-java-migration.agent.md.sha256",
+      "size": 64,
+      "sha256": "fe9c6204fc5d5a4275a9fc852437342a118ee1206ef864da366965cffcd9c630"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/qa-engineer.agent.md.sha256",
+      "size": 64,
+      "sha256": "117bd1f04bdceb77fac51ff9ec1fc48eabbd2df98aef8ea471f420ba3e439c81"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/solutions-architect.agent.md.sha256",
+      "size": 64,
+      "sha256": "1600c660208f3ceff5a5623e38937e66235c12762df6b15dde4b1564b8b949ce"
+    },
+    {
+      "path": ".github/.knab-agents-state/agents/technical-lead.agent.md.sha256",
+      "size": 64,
+      "sha256": "cd3f4ef95e5a1a764cbdf522184e28aad014de10f45a93bbbacdf6bb8c792aea"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/agent-repo-scaffolding.sha256",
+      "size": 64,
+      "sha256": "c5eca25ac2bf5341060d7de89743fe7a10bfa1a28b603efe1006942f7d9c73d2"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/agentic-orchestration-patterns.sha256",
+      "size": 64,
+      "sha256": "b3bada05c0f470448648b313d761205191f5db83d85aadd6398cc28f0268b290"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/ai-context-engineering.sha256",
+      "size": 64,
+      "sha256": "b2ee5c1528858c64ed109f9fd4523157608f3d7505892f96d902816fc7917056"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/ai-sdlc-security-governance.sha256",
+      "size": 64,
+      "sha256": "f8562f5ca7a76de4136808e2c61448408bec2b9f0712939b223b0f025d84420b"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/appian-ba-analysis.sha256",
+      "size": 64,
+      "sha256": "eb678ec1234a71a551a8b68c9354c20f4baecd9112621449574af68e39755602"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/appian-qa-testing.sha256",
+      "size": 64,
+      "sha256": "f5ab7ea70f3fea1505d75a16b3e48e0289be7632db168959b0108d695162f24c"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/appian-style-library.sha256",
+      "size": 64,
+      "sha256": "16994c5169fa3ac02796a9f62512a9dda9abf14d92e21ff37f5a6c935145505a"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/appian-to-java-angular-migration.sha256",
+      "size": 64,
+      "sha256": "5f38b650122f1135dd6b3da5c6653edbe8d37270e4dc82f59914067cdc3e76ac"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/client-repo-onboarding.sha256",
+      "size": 64,
+      "sha256": "2f49aaf950ebbc098c546f9b055c55670877acdb3b373e5a828d01ff5cdc3f93"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/convert.sha256",
+      "size": 64,
+      "sha256": "62f22d6c696095f46d6fa63172b61d5aeefe11b2ec093f4825c7433f412e3520"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/dmtools-agent-authoring.sha256",
+      "size": 64,
+      "sha256": "85946266bfa561b2b88f97848cc6053ed0861d833a333cfa3b763a952c6b156b"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/dmtools-dart.sha256",
+      "size": 64,
+      "sha256": "a10eb37baea6285a8ffd363c59039887c0ecc1429a606befdce37dac3fc46297"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/dmtools-factory-architecture.sha256",
+      "size": 64,
+      "sha256": "f4d30b46fe2045c3ec92e85daf4ccae4ee86876ec90e9398b6d03c93aac7c28e"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/dmtools-java.sha256",
+      "size": 64,
+      "sha256": "854b7d9318f0b15936a5cb9d23b58b29b176609724ca078c53ef300289931719"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/factory-ops-troubleshooting.sha256",
+      "size": 64,
+      "sha256": "bcaf6eb84b3aca0beacc777d812b575b4e93cd38852720d084f80d9e7694bafa"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/github-actions-sdlc-pipeline.sha256",
+      "size": 64,
+      "sha256": "addd128595427a68326871ff53beb3ca8c1703f660216bc6b5f6e8fc6fa49dcc"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/java-best-practices.sha256",
+      "size": 64,
+      "sha256": "c2568e3a86ff5b2d968e9aeab8cf17d740339688af11465d6564217c9dccd034"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/net-to-java-migration.sha256",
+      "size": 64,
+      "sha256": "b02107bf22ff858530ad5d5366762c7b5ebee8831023be63d6d9517a13b84d6b"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/sdlc-tracker-integrations.sha256",
+      "size": 64,
+      "sha256": "b70cbcc9316933ab3483b9c32a42c3159084d468ce6f2ff2f5617151f63be503"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/token-burn-monitoring.sha256",
+      "size": 64,
+      "sha256": "df394dbbffdb6148499bc7423345dc8caf89865e3b7f0ae72836e5b7370575f5"
+    },
+    {
+      "path": ".github/.knab-agents-state/skills/token-spend-tracking.sha256",
+      "size": 64,
+      "sha256": "2877a23ece984ce7d986c92742b3be48e108c2faba902c01fe4136d43d09a659"
+    },
+    {
+      "path": ".github/agents/ai-sdlc-factory-agent.agent.md",
+      "size": 5823,
+      "sha256": "e136ceca565eabf8ad963a5023de205c849449a99e8acef9c2e930c160172fb1"
+    },
+    {
+      "path": ".github/agents/angular-developer.agent.md",
+      "size": 1495,
+      "sha256": "cf9dd4f3e3988a348ad3a582a70fe6d0b9a3be5cd79550cbb390944742eb5617"
+    },
+    {
+      "path": ".github/agents/appian-analyser.agent.md",
+      "size": 1260,
+      "sha256": "89514857021151f9846fde0f0c45c8e0d5745e9173f4522e64de126606319c97"
+    },
+    {
+      "path": ".github/agents/appian-component-creator.agent.md",
+      "size": 1312,
+      "sha256": "5e961cb41a50d988236b4f83add7d5fda68cd1bfe5d79f8ef904a79e984828ae"
+    },
+    {
+      "path": ".github/agents/appian-discovery.agent.md",
+      "size": 1346,
+      "sha256": "c32cfdfa6151b5f0f67225114538d44d5e03ae28ecd5e3713c921014a6cfaa6d"
+    },
+    {
+      "path": ".github/agents/appian-interface-capture.agent.md",
+      "size": 1621,
+      "sha256": "eb558f13dc39f118426003a9a551b5e10571ae640ce0e47bcb3400a7a80ee154"
+    },
+    {
+      "path": ".github/agents/appian-interface-converter.agent.md",
+      "size": 1631,
+      "sha256": "2c496e2a108e64732ccad43653f36663514bfb039f742217ceeafdf693fcc7b9"
+    },
+    {
+      "path": ".github/agents/appian-inventory-analyzer.agent.md",
+      "size": 1211,
+      "sha256": "a42f350149400accabaf7d26b6e12865f72053fffb3f1f4031b225d12d75c09a"
+    },
+    {
+      "path": ".github/agents/appian-inventory-coordinator.agent.md",
+      "size": 1562,
+      "sha256": "e8a28db5e5f45599d5bcaedea76ad5aad31be7d698805ff5ae7331f3c71d8a50"
+    },
+    {
+      "path": ".github/agents/appian-inventory-data.agent.md",
+      "size": 1193,
+      "sha256": "a3eb40b72cd67452ff2a0401585e72262dffba0a45a0fe310bd06c023c441136"
+    },
+    {
+      "path": ".github/agents/appian-inventory-reviewer.agent.md",
+      "size": 1235,
+      "sha256": "7d82bf20135533c7326d66712e67fb79b815d47eff87fa1dacf055c0950c0e0c"
+    },
+    {
+      "path": ".github/agents/appian-inventory-security.agent.md",
+      "size": 1226,
+      "sha256": "63864a1c0ad2a85a15e5e15c1035d6e98df96ec0944b690d4388e26ab4798508"
+    },
+    {
+      "path": ".github/agents/appian-inventory.agent.md",
+      "size": 3019,
+      "sha256": "22e7d44a46a3d11dbc0e7e08622fb50b2e6b34e8db1f9af766ddf4bc45c12bb7"
+    },
+    {
+      "path": ".github/agents/appian-migration-reviewer.agent.md",
+      "size": 1214,
+      "sha256": "2da569d42a5ee63b844907afe5e0613b549a63d26a0049a312cb0b3cd393261d"
+    },
+    {
+      "path": ".github/agents/appian-qa-automation-engineer.agent.md",
+      "size": 485,
+      "sha256": "4fdb67ea717a345e50625a0952e28edf878407d086c426e86277b8d276829dd9"
+    },
+    {
+      "path": ".github/agents/appian-qa-automation-reviewer.agent.md",
+      "size": 440,
+      "sha256": "3074ea544140e80b2c4d77dafd16c7235fb768625f072ea38cdafc3a443a1695"
+    },
+    {
+      "path": ".github/agents/appian-qa-design-coordinator.agent.md",
+      "size": 614,
+      "sha256": "778d4530034855e688380374bf2a499f6c59edc178f681664c577f954423ec0d"
+    },
+    {
+      "path": ".github/agents/appian-qa-execution-orchestrator.agent.md",
+      "size": 422,
+      "sha256": "4735b082c933cde67b96df0b2a458209b6ba890a413e9d404dca7ea52cd51fa0"
+    },
+    {
+      "path": ".github/agents/appian-qa-failure-analyst.agent.md",
+      "size": 345,
+      "sha256": "d38fa5e032513a3a57da3c1627894022b7c63fed66a0a318f00ff50f7ab082ab"
+    },
+    {
+      "path": ".github/agents/appian-qa-scenario-verifier.agent.md",
+      "size": 294,
+      "sha256": "aaef01e5129990d01f30d784bb6a2ff803310df85ddeb04e445829f7c57e4f71"
+    },
+    {
+      "path": ".github/agents/appian-qa-scenario-writer.agent.md",
+      "size": 332,
+      "sha256": "d02313a8b00e108fb9bb65b62e094d1b99740da661eab30d798b7c796ced15d1"
+    },
+    {
+      "path": ".github/agents/appian-stories-behavior.agent.md",
+      "size": 1170,
+      "sha256": "25a3b738cd1927b36ea2760a35eb2848c540da966d76d4c8eb7f9e56e795a8f2"
+    },
+    {
+      "path": ".github/agents/appian-stories-coordinator.agent.md",
+      "size": 1382,
+      "sha256": "e0bfa6afbacfbab39df078c3c17bd5523a80f5f1d970af2bef3bb426e2661d54"
+    },
+    {
+      "path": ".github/agents/appian-stories-data.agent.md",
+      "size": 1136,
+      "sha256": "b685309d9a9e07889c0a2c07756ea851d9a897bf16d434d1bc7ef2f3b9b8d642"
+    },
+    {
+      "path": ".github/agents/appian-stories-integration.agent.md",
+      "size": 1183,
+      "sha256": "e4ea08c8934f4d715f3f7d669832b8e256b84b47d48186bd2083c0b0d48babc9"
+    },
+    {
+      "path": ".github/agents/appian-to-java-angular-migration.agent.md",
+      "size": 1804,
+      "sha256": "df1e1ed999e3bb0e71398f739928bd8b94fd937eaeb76f417d970f63e00012b8"
+    },
+    {
+      "path": ".github/agents/appian-verification-coordinator.agent.md",
+      "size": 1465,
+      "sha256": "5b91fbfaf4d7fc39fa4bdc67b62b323154423f05b2a107bcbb2a40032bc47fc5"
+    },
+    {
+      "path": ".github/agents/appian-verify-consistency.agent.md",
+      "size": 1163,
+      "sha256": "e3dde2073a944ad9c6842cceb84dae2179ddfe040ddef250ca51673e6499c60f"
+    },
+    {
+      "path": ".github/agents/appian-verify-correctness.agent.md",
+      "size": 1205,
+      "sha256": "009d157361fd887492c201346169692eec467389181825d48726efd1a4879b8e"
+    },
+    {
+      "path": ".github/agents/appian-verify-cross-application.agent.md",
+      "size": 1202,
+      "sha256": "418dc5237f36ed6486895f5f1ed77eb2357b5150f76e6b43b4b0b6d4f68f70a4"
+    },
+    {
+      "path": ".github/agents/appian-verify-inventory.agent.md",
+      "size": 1166,
+      "sha256": "54319e8bade25f4d8d9f99782672ed6a5ab95723420ae4fdfd86f5bb2c39ead4"
+    },
+    {
+      "path": ".github/agents/appian-verify-structure.agent.md",
+      "size": 1166,
+      "sha256": "4e9976b6159dadb5568a4cf7b66c411f2b84eb31683e35ac429d4ae6ac55ef0b"
+    },
+    {
+      "path": ".github/agents/business-analyst.agent.md",
+      "size": 1127,
+      "sha256": "393323681410355f4fcf1988acf74f18a7149740d460193da77dee2e53726980"
+    },
+    {
+      "path": ".github/agents/conv-backend-converter.agent.md",
+      "size": 1875,
+      "sha256": "44d7e98fd3c2b8cab128a789960bd8350e413d133b29b3fb30827568f5030896"
+    },
+    {
+      "path": ".github/agents/conv-decision-analyst.agent.md",
+      "size": 1448,
+      "sha256": "f0e7e40fb7625d714c5b9e4d03d753a7e8e87a1b0608bafe06bb6c14146a9ba5"
+    },
+    {
+      "path": ".github/agents/conv-discovery.agent.md",
+      "size": 1188,
+      "sha256": "72685828e4098c7c595c7adc721611f06225f8ab625cd3c7880f3d8a6658d66b"
+    },
+    {
+      "path": ".github/agents/conv-frontend-converter.agent.md",
+      "size": 1339,
+      "sha256": "7c3855455c26e17cee7b1acabc97456498735bb01e2f78455c939250d843f104"
+    },
+    {
+      "path": ".github/agents/conv-lead.agent.md",
+      "size": 2518,
+      "sha256": "816d3e523ba6b4fb4bf1838676b3d8f8b9e948f9f8e7da5560d70227ce9526f3"
+    },
+    {
+      "path": ".github/agents/conv-oracle-author.agent.md",
+      "size": 1330,
+      "sha256": "ae39468fa6728da9d4514b389ac92cbfee4b94bad2060aad3ff01373a4d28507"
+    },
+    {
+      "path": ".github/agents/conv-planner.agent.md",
+      "size": 1555,
+      "sha256": "a2448fbc9faf179a8aa65b8bebeed99ab7543d47c8944c99012e45cd02ccf816"
+    },
+    {
+      "path": ".github/agents/conv-reporter.agent.md",
+      "size": 974,
+      "sha256": "c0209a018cc08c05afe70edf4b735c086e8e97e4dcfa038dd268704b22b8b42b"
+    },
+    {
+      "path": ".github/agents/conv-reviewer.agent.md",
+      "size": 1243,
+      "sha256": "c9183b0d775342214410bb5c80f68a68a324db6c61879a454a93e28adc99aebe"
+    },
+    {
+      "path": ".github/agents/conv-test-author.agent.md",
+      "size": 1167,
+      "sha256": "511d7257bd8175c48eb25a3dc4b8788c5d696b1f7dd361ff88686af1897c8ed8"
+    },
+    {
+      "path": ".github/agents/devops-engineer.agent.md",
+      "size": 1963,
+      "sha256": "79667634d86dbfbdcf2a53142342925d6f7e52d5e45d4f9b9f04a384f04fd82f"
+    },
+    {
+      "path": ".github/agents/java-developer.agent.md",
+      "size": 3251,
+      "sha256": "f46b386e5af25cebdd55601910e217fb829740c7765833c85852c00da3a0a29a"
+    },
+    {
+      "path": ".github/agents/java-reviewer.agent.md",
+      "size": 2231,
+      "sha256": "2c871bda10f33b930af1f049a906564f3d782fc6ecaadebfbced77bc56b925dc"
+    },
+    {
+      "path": ".github/agents/net-to-java-migration.agent.md",
+      "size": 1552,
+      "sha256": "067e1e14a2830fbb850e346ecd7caa67f982d56b2e14945068a910892e52d404"
+    },
+    {
+      "path": ".github/agents/qa-engineer.agent.md",
+      "size": 1218,
+      "sha256": "243766878853f9971e26a424d66c3cc31daa1d732c81cade11994bb68f5467d7"
+    },
+    {
+      "path": ".github/agents/solutions-architect.agent.md",
+      "size": 1376,
+      "sha256": "2f4fa24249fe02686c5568e96ece0b67aa5b4f13c3860a15a2b06087086775de"
+    },
+    {
+      "path": ".github/agents/technical-lead.agent.md",
+      "size": 1209,
+      "sha256": "6d0dbfd7b8f863f5fab0b1d3eebd0eea91c732e04936b742405320b45a905a4f"
+    },
+    {
+      "path": ".github/scripts/convert-run.sh",
+      "size": 3340,
+      "sha256": "0bbbce533724f6d6d5cdea7889ab9cf3714bfc29fcf319c979b965b62203a3cc"
+    },
+    {
+      "path": ".github/skills/agent-repo-scaffolding/references/layout.md",
+      "size": 2623,
+      "sha256": "a2d008dc7f88ac4530b1b970abf668d036c006c489de459ef405dc5573c8a64a"
+    },
+    {
+      "path": ".github/skills/agent-repo-scaffolding/SKILL.md",
+      "size": 1399,
+      "sha256": "709348def8d885002ea473ee3eb452722c64995e1686c9d4238f4de171343dc3"
+    },
+    {
+      "path": ".github/skills/agentic-orchestration-patterns/references/patterns.md",
+      "size": 2270,
+      "sha256": "2a7fce9687d9b930b0816d949a2e61248b84f4c7800bfcd2f783ad63ef5b5ae6"
+    },
+    {
+      "path": ".github/skills/agentic-orchestration-patterns/SKILL.md",
+      "size": 1293,
+      "sha256": "5423849b27da73b49e3caee080851a26c0d7e7d85043d95be727dc8fe37d447b"
+    },
+    {
+      "path": ".github/skills/ai-context-engineering/references/context-loading.md",
+      "size": 2298,
+      "sha256": "837ea4493359df61138fd7b7eb4e8d6782ddf55df1e4e75bc96a92bae9eb980a"
+    },
+    {
+      "path": ".github/skills/ai-context-engineering/SKILL.md",
+      "size": 1500,
+      "sha256": "6730281a4da26ed2cb70c92fdb57a859829d468d9432eb6e73b533fcacd03b75"
+    },
+    {
+      "path": ".github/skills/ai-sdlc-security-governance/references/controls.md",
+      "size": 2519,
+      "sha256": "893ffdb6f2b6f136e55a18ba18d826ac74c3a7810864f58e617fca53d4d66201"
+    },
+    {
+      "path": ".github/skills/ai-sdlc-security-governance/SKILL.md",
+      "size": 1544,
+      "sha256": "20d62878eed883128091070cbf1b0e861795347c6a6795cda5b15c7c33767d56"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/appian-inventory-analyzer.agent.md",
+      "size": 16760,
+      "sha256": "c69071c73640c13850c0538ce1575ff6c64b1d8b2b00dc78c31760c029347515"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/appian-inventory-coordinator.agent.md",
+      "size": 42121,
+      "sha256": "fe2c7ab873bc69b3eeddf0726f05b31a396b03e5fc194f793f6c986781ecb3e4"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/appian-inventory-data.agent.md",
+      "size": 5225,
+      "sha256": "1a177096eecfd638fb4fe074f34059f41af402e54346058ee0dc0125950fb447"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/appian-inventory-reviewer.agent.md",
+      "size": 9284,
+      "sha256": "73f3b1ab432bf5ae0928f1ccc49a0f331cec4cd7ff4fe0038b0733791b0485e1"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/appian-inventory-security.agent.md",
+      "size": 4273,
+      "sha256": "ae24a7e4018abd21f3a1753e1c90b82f3043728b4ef26a23dbdd92bacc9ab92a"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/appian-inventory.agent.md",
+      "size": 31969,
+      "sha256": "4128fb44540e7471de3223e930af1f0ad3a1e65438a312d608e04bf8bda0ff29"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/catalogs/equivalence-traps.md",
+      "size": 9298,
+      "sha256": "0d798be0392c4672c5bed0c872c7f991adef2173701ea65dc8e3d2cb9da08830"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/catalogs/object-types.md",
+      "size": 16825,
+      "sha256": "d72dd4fe5e3e70888ff3357cd47567b928b204fb550628c0842070122f23c44a"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/optional/target-hints/java-mapping.md",
+      "size": 3733,
+      "sha256": "5e4d18d4f47d6e56fb3999b8989ca9805b2ead950b6623d1cc49b18591822abc"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/optional/target-hints/pass-8t-target-hints.md",
+      "size": 2162,
+      "sha256": "4694a91bb3375846d9c2e2865faad4b617565bfeef74f7d9af2810528f49a376"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/optional/target-hints/README.md",
+      "size": 2015,
+      "sha256": "9a469b776eebd6525b501354309e4804d31e73ccd0aabe48aaca9cfd7735f702"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/outputs/report-structure.md",
+      "size": 4087,
+      "sha256": "461dbe4d1f602b364528266b9ace8b96a9f47c572d92ab1df562c30edd85a00a"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/outputs/xlsx-layout.md",
+      "size": 6937,
+      "sha256": "bcff87d0f3399a650747b6e8383179ee2ffc0394a59962d31f4ed52a525a721a"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/passes/pass-0-2-scope-catalog-graph.md",
+      "size": 6720,
+      "sha256": "2123aab2ed9538a00c26a13e9dbf9df845e570662928a812070ff1ac45779f7f"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/passes/pass-3-logic.md",
+      "size": 13657,
+      "sha256": "bdf23a5a90b11c601cc7e62014b0a88227877f008892a0774479dfe004485726"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/passes/pass-4-7-data-integration-security-ops.md",
+      "size": 6198,
+      "sha256": "c40f24bd71cc932e145bc7500c14ee417ab1b35dd7a8dbc463371ec796bb72c3"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/passes/pass-8-9-target-tests-gate.md",
+      "size": 7720,
+      "sha256": "e87dd142d25d65fcaa6aa60fc33fd762f6795d3dc782c9c8b43a5494837da6b1"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/schema/field-basis.json",
+      "size": 10083,
+      "sha256": "7c7fcbc7769aa8c27e6be4db52fffee3d77603fab686135478542770518b06ff"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/schema/inventory-schema.md",
+      "size": 21957,
+      "sha256": "903d0676f15d5677a8540c9731d4150e762988f43dc3020359fd2307ccd28145"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/schema/inventory.schema.json",
+      "size": 23498,
+      "sha256": "b814e51fe26aab44a015bd3c44ee18265d41729c6510373a7622d718386bc4c9"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/schema/target-hints.schema.json",
+      "size": 654,
+      "sha256": "a89686a8ad2c227ea5e2a077d996722d4d8909a568f107b5d6b20d32cdc87403"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/appian-inventory/subagent-brief.md",
+      "size": 13101,
+      "sha256": "5cb27f45e3f2371af5d6c2dbefcb4716c4cfa02adb1bd6bfd713211bc2b0d4ef"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/CHANGELOG.md",
+      "size": 22135,
+      "sha256": "d622189815917fc44e1be2fe27aab2852074fb89cc59ae38ac56c6bf38b93d82"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/shared/change-mode.md",
+      "size": 9890,
+      "sha256": "5e910a24064ceef3c6b862d74b24f5856e2b156d864a2bbe983100571d3ef219"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/shared/known-issue-handling.md",
+      "size": 27074,
+      "sha256": "0bd87a35ab38053ba209c3fee128b296e13cc6d16e0c611eb3e721db2f724407"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/shared/run-state-and-logging.md",
+      "size": 10326,
+      "sha256": "d315d981f299331ffa8d7aaed9c6756bd68597e8a82114d093149f5160e2377d"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/user-stories/us-behavior.agent.md",
+      "size": 11582,
+      "sha256": "ae3cfbc24c77253ab5f9de223c88871fe164746d376f70b302f8bb9275303092"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/user-stories/us-coordinator.agent.md",
+      "size": 28827,
+      "sha256": "c7d8f7cccc6df7a7297e7fb6204665daa9c59574fd51679ad56348c61f3d0c14"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/user-stories/us-data.agent.md",
+      "size": 10946,
+      "sha256": "22c56b9f3433904b5839d4ea683aef382af3d628bd2e895f2f7911562133b9a5"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/user-stories/us-integration.agent.md",
+      "size": 11752,
+      "sha256": "48cbbe5b3a2123dca5427116b77dd7a87c8f8ce9744b0bbdff40d4ebe13311bd"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/user-stories/user-story-prompts.md",
+      "size": 30991,
+      "sha256": "1db1eae41b10a703604445196329258926f18d7e21840da4c7a5ca4131bef823"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/verification/consistency-verifier.agent.md",
+      "size": 3508,
+      "sha256": "ac8abd56c1d026de515697dc28ecd67b16aca157312d30b2e40420991cfc413e"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/verification/correctness-verifier.agent.md",
+      "size": 5665,
+      "sha256": "f6d88bb51df9bb89d2e2a3d1388a3b67d1f2c7562803c42a878a3777dec548dc"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/verification/cross-application-verifier.agent.md",
+      "size": 6859,
+      "sha256": "ec2e91a404f34e0f8df2f0ee27bdb2ce30ac66e647d84fe3a5b70d88e556f35d"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/verification/inventory-verifier.agent.md",
+      "size": 9754,
+      "sha256": "cd2945201fd1c4fd4cc5e09193a48e4568eac46e3dbb5e95ccbb270f3fbd3d0a"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/verification/stacks/appian/coverage-matrix.json",
+      "size": 16712,
+      "sha256": "74db223c289d2dcd8b97ad6034534d5db004f8e51326b3de03df0ddd861a2780"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/verification/stacks/appian/stack.md",
+      "size": 4630,
+      "sha256": "23738cb2e5e8c4ec26b8609d6317d39337988228d474ed80d70d81092827c8b7"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/verification/stacks/README.md",
+      "size": 2026,
+      "sha256": "1e41843e2f424bc2b16279bf1d45a581d38b0fcc3a185bd09b7f07c37766a028"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/verification/story-structure-verifier.agent.md",
+      "size": 3420,
+      "sha256": "19292752d4806f624cf0b8b3e37fdd099b844365748959812cbab9c9f354677d"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/agents/verification/verification-coordinator.agent.md",
+      "size": 16907,
+      "sha256": "0add339cd51d2e1e3e877a66c63861e4e93d5141605171542a6c62e1bf944a9c"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/_raw/objects-1-ai-data-integration.md",
+      "size": 30656,
+      "sha256": "0a677c6fb68c8939b3044183d82fbd8fa86e4b98a7fd61da2b5f3c41a86b3334"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/_raw/objects-2-ux-logic.md",
+      "size": 39770,
+      "sha256": "9a896ccea52260c850dd964144057035b1f42191fc1d24d48e19539d8a1b4ccd"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/_raw/objects-3-workflow-org-other.md",
+      "size": 35887,
+      "sha256": "60866ba94109caeb51195ce34482fa7f0b7158fb886d8cb5cb596d351334ad16"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/_raw/process-1-workflow-nodes.md",
+      "size": 47505,
+      "sha256": "1a32d30eddbc54d5fb0d4406377effa995ece0613aeb0e70aaa58973dd7fe8f9"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/_raw/sail-1-layouts.md",
+      "size": 14307,
+      "sha256": "d20876fd9993c3f7e31badece5796ecd506ef1b8c5b67e8c51571ce1655c2161"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/_raw/sail-2a-inputs.md",
+      "size": 16173,
+      "sha256": "7766d4607d53c3b550e48c541636dfef1292222e90cb79cd1fc90f335d925e9c"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/_raw/sail-2b-selection.md",
+      "size": 16727,
+      "sha256": "7be24d65753331d07b6d6b714f960cf01b7bb1affe2d435bc37e8fe0d5221d37"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/_raw/sail-3a-display.md",
+      "size": 17540,
+      "sha256": "ca35c9c4fbb8c3c2713100450324de8a86600c3641ce36ede09132a5484aa394"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/_raw/sail-3b-display-types-action.md",
+      "size": 17444,
+      "sha256": "f8daf9477ce081357e4629dbdbef582a8b522dff4ff70cc8da8dd19171dea9d2"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/_raw/sail-4-links-grids.md",
+      "size": 20906,
+      "sha256": "742bac8edf47e2f61723011611cf5106b4144000cc4b11df5fd600ff80d8308e"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/_raw/sail-5a-charts.md",
+      "size": 18322,
+      "sha256": "369f399d6c0c8faa904fe1df7fd9dc2b49d3461d4d3705c214dbf3d6999fd801"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/_raw/smart-1-ai-comms-integration.md",
+      "size": 35620,
+      "sha256": "34c8d342ed97cb43f37e309a0b1b4e791ad16a7724e6369aa24acfc9200bc593"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/_raw/smart-2-data-services.md",
+      "size": 44083,
+      "sha256": "2a76a2712b4f65d7c69bc81a0c349c7915e0a49eefbd080825358c1a21a9dda7"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/_raw/smart-3-docgen-process-social.md",
+      "size": 37195,
+      "sha256": "b86f7e2fc3a6f39278a35be3ed096352278cab597dd491ac4d65537547cf9b4d"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/_raw/smart-4-document-management.md",
+      "size": 20577,
+      "sha256": "9f056065d946213d7e83aa5a578907bc4ac921f5f958163d342f684df037f4b7"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/_raw/smart-5-identity-deprecated.md",
+      "size": 34197,
+      "sha256": "d7cd64c9b9bb85e0bec3db52b82758bc9d6e8200481d11409e2d8f545a0f9e0d"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/design-objects.md",
+      "size": 25218,
+      "sha256": "14395c780b52a09e959c43a9b613303384c08731003babb79b74cee4bf1198e9"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/export-xml-encoding.md",
+      "size": 22801,
+      "sha256": "f3ddf7187be35c7a13bcaef6fd7441fceef20ca8fbba3a954f0f70ca63144789"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/process-nodes-and-smart-services.md",
+      "size": 49625,
+      "sha256": "0cecdf751564878c15ea263da15ed411829e391ac30c65d716f31c3675dab7db"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/README.md",
+      "size": 5957,
+      "sha256": "8eb029eced54849700411bed3f83e57d9b23ed31876be0765273e8a38698ca99"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/appian-reference/sail-components.md",
+      "size": 40722,
+      "sha256": "8cccda2c9910169f670a4d5d0e3de4e7fac625ad7ec21d109f81e1312bcdb0c4"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/assessment-methodology-for-review.md",
+      "size": 20462,
+      "sha256": "19b45faa5aaf3d4abe722a329dde9a55cf54bb03444821e62daf52cb62eb6c6e"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/change-plan-inventory-reviewer.md",
+      "size": 9839,
+      "sha256": "44d4b84f85001a3d0d9bb6bdb89ed426e7cfff1128e87ea363b571dfb09030d8"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/dictionary/appian-objects-dictionary.xlsx",
+      "size": 78367,
+      "sha256": "06fb1155ad77e6c7c22d162742ceedae8a3170c6ee3de1a5530ab162668d2cc8"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/dictionary/legacy-export-evidence/icp-legacy-enrichment.json",
+      "size": 18435,
+      "sha256": "6481b961e839d26cbc061f5ae62462b995b384e6d29d1d6eb222a6778de0d05d"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/dictionary/type-registry.json",
+      "size": 48165,
+      "sha256": "a2f4d09825bf36df89de4eae57c37b70d99cf19025765317bfad7a9856ac0791"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/mcp/read-only-allowlist.txt",
+      "size": 4846,
+      "sha256": "ac89cd449e67aa8defa3e1bd0999e9b26edf19fc59a73c148648d5a4ba227f39"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/mcp/research/interface-input-types.json",
+      "size": 9226,
+      "sha256": "e8a1bbcd931b9e23dbf06cd1dd85d3d253bb837b01f6ab50dd6903d9e8e54aa4"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/mcp/research/mcp-enums.json",
+      "size": 47256,
+      "sha256": "6714a249d46eac12750730116f37b84a3d94e06d28f7addb6c709ed0cebec634"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/mcp/research/mcp-reference-data.json",
+      "size": 17646,
+      "sha256": "77001842a1c710a9694f7523a487e18bc023a644d9dd256dd637e62b83b29a57"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/mcp/research/mcp-tool-examples.json",
+      "size": 17089,
+      "sha256": "964266011f570284c089bbd091f3ae55470b250381aa5ff04ff3618bde285733"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/mcp/research/mcp-tool-schemas.json",
+      "size": 36477,
+      "sha256": "7b6445f713af8efe617e27ab99ab863743fc51ea010be3b2bf455cf0e6fa76aa"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/mcp/research/validation-notes.json",
+      "size": 8105,
+      "sha256": "06e59a4a7d9fb8283367d56be8b68031368fca84c4f67f10dc129043e16b4217"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/mcp/tool-spec-gaps.md",
+      "size": 21599,
+      "sha256": "0e5b0cf8e4067fe159f126ab3854bde8791ca28022d88fb1e07d2db113332421"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/mcp/tool-spec.json",
+      "size": 611159,
+      "sha256": "eb6b5bed7e0bb13dd0a21b54b144ac2c51528e540d63e4ee5ed6f69d9426b631"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/optional-target-hints/enum-migration-notes.json",
+      "size": 5388,
+      "sha256": "fac38c8bc4d4e1cb2bc79478b761eac2650340f1e5edc105bbf8d8174173d946"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/optional-target-hints/java-type-map.json",
+      "size": 9848,
+      "sha256": "9157e908f0bfcba250cf2ed29eff5d6b8c82398eee621989ae1d1c0027c1859e"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/optional-target-hints/README.md",
+      "size": 1437,
+      "sha256": "5d3c2f8635c433d379b19c4acd8b6d0bf37b8c1980fc818f21d484e39b06cb7f"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/README.md",
+      "size": 2022,
+      "sha256": "6e21d8dfed5dace55bbf45dc57fbe4665811b97b5516225aa89ca60b1deaf897"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/real-app-verification-checklist.md",
+      "size": 20898,
+      "sha256": "45ad5d878297ae677d33d69f02398624d90807b4465261ba7051ea1c3924cea2"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/run-sequence.json",
+      "size": 17477,
+      "sha256": "5089cb4df72669e98aee6518c29ff5b767ce3dee3a569c51d44fc02ad527b00f"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/story-coverage-matrices.xlsx",
+      "size": 23787,
+      "sha256": "7f4621b50d1d73eca7e878023896e8e193d79d895c27731ea7794d23447fb508"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/V3-CONTRACT.md",
+      "size": 50976,
+      "sha256": "5aabaf83223a6dbb9b73c6213dd0a8f482007e2ac8163fc63cefb0a542c01736"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/V3-mini-test-report.md",
+      "size": 9488,
+      "sha256": "0028543c5a217e3dae2a0c152c09e6f171f41fe136b3afae3e35589297357b81"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/V3-open-points.md",
+      "size": 5955,
+      "sha256": "3947a017e0da5b282a67a1d7c168919ba7ee37ed1ae3922feec78ed9f89dc280"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/docs/verification-agent-criteria.md",
+      "size": 42738,
+      "sha256": "cf4879d61c8def100141bc49d4553958dc864128ef226468a98dd9fecc1b7492"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/FRAMEWORK-NOTES.md",
+      "size": 6308,
+      "sha256": "ca6c3f919ab693ba64e4c439b99d30631161954631eb81687d43a21c612ecc50"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/README.md",
+      "size": 6119,
+      "sha256": "7c50bc779b78192b086c2085c8fb54b051987932e79c9ae6f24b10fb49f0e502"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/RUN-SEQUENCE.md",
+      "size": 27305,
+      "sha256": "b3a5de3903fa70833000cacfd7e7580b6b5a91ca02c9b46dbe39c2a7ef6e7d03"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/SKILL.md",
+      "size": 6055,
+      "sha256": "2cfe13c112a8ea1f5d0b2cf88a69f684144a1312d377cfc5a659fdafc6b8e320"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/ba_common.py",
+      "size": 11180,
+      "sha256": "f36a52204259fe06996600050ad8a0e7341df6397f21569544e49db79518df86"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/ba_project.py",
+      "size": 13462,
+      "sha256": "7e98ead2dae5d049b93698d6e0201c04fbc11a9ddc4b3ba75ef37ee8446f87a1"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/ba_state.py",
+      "size": 16005,
+      "sha256": "d21c023364855854847a2ad5836b6a0a119dac9d5c63503503bcc267d839e105"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/build_report.py",
+      "size": 15293,
+      "sha256": "5486c853d9d32e74d70c4bcd82206326b0c5843d6d2787ebab04d80029c1f417"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/build_stack_matrix.py",
+      "size": 4354,
+      "sha256": "ad2fc12dbcc4446e506c120a730978d9aea59e821181aff7e135d00e29db6b66"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_assemble.py",
+      "size": 10837,
+      "sha256": "2f67529ba39aa828ab94b2b416b4a8bc1be4f9d19f6dcfb31ae0a7a043a2a9b0"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_brief.py",
+      "size": 7212,
+      "sha256": "7dcc157108081ab2506481e6879a41ed147f3bb13f5d07638ad4b024fbcd7ff7"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_candidates.py",
+      "size": 25641,
+      "sha256": "ff76810b1f756b6e38e6513949265f730cde9c6313e5946da605fa260b240350"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_capture.py",
+      "size": 7541,
+      "sha256": "90ce7dfe47d440da18b7d007b82f829d6390a0580d4f05311c3403d936692197"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_change.py",
+      "size": 11085,
+      "sha256": "6c286a7de03cc644c3896da637343fb53d6620210f20951e691768f0e3bd569c"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_check_cross.py",
+      "size": 6643,
+      "sha256": "1567db9d136da149b22a85ebee9fbfcb4f20bcd9ea84b2ac044b38f127962bfd"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_check_pass.py",
+      "size": 13322,
+      "sha256": "4b7bdb6bc0175f8f14c59c599e0e3ef283862e6f1cf31fcb186ce7bd2958cb4e"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_common.py",
+      "size": 6025,
+      "sha256": "e88587f9243dc8a1b755c39854a706c49fa4174e24b733c7f71ea4843846e8b1"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_derive.py",
+      "size": 21677,
+      "sha256": "e50b278d594df305db796dd053af98293901ee1c56b6b037cb9a821ad4c8f253"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_detect.py",
+      "size": 19071,
+      "sha256": "b17aa0b2567ff6a506a82fd508179c85fc740dd6ee6d45ecb197cd54c09592c2"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_diff.py",
+      "size": 4209,
+      "sha256": "3b03c56ac5087139419d502379b492da4c4ee5131afdc6aa786dafc639034c73"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_dossier_cross.py",
+      "size": 3552,
+      "sha256": "45106462cee7309b2c86fa2e32c9b527ae37e12eef02caccbf792724dec1f76d"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_dossier_obj.py",
+      "size": 8466,
+      "sha256": "37942ef3deafa27b04222dca0464f9770e9057495a989fd7b9d5db45b3d3bd5a"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_dossier.py",
+      "size": 11204,
+      "sha256": "b98f89ff2ff754b1873407cf19751ed9b1339b602997ef15198715ea6a7679c2"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_evidence_check.py",
+      "size": 17774,
+      "sha256": "f6f3dd8f3a2fa8dc737982007d647d8f8446b1a9f9bdd945ef087bf8b9dd73da"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_mcp_normalize.py",
+      "size": 46237,
+      "sha256": "ba3890812ce2a4613fe2727039f76fe47d28139a59cc60ed7af263bc370294a7"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_mcp_reduce.py",
+      "size": 7117,
+      "sha256": "50e3aa7f74ed65827884b57a83af23e6676de97b09b7a6a423bd55f7356d09a6"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_mech.py",
+      "size": 17436,
+      "sha256": "ea75a269d37ce68d21e9a8344c449111dc29262df3bd5aa0f6ebd648204acebd"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_merge_sources.py",
+      "size": 11793,
+      "sha256": "58145032e5ebe12f35f2f65f8992bb281221d7518696125646589ad0e302b5a6"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_merge.py",
+      "size": 16125,
+      "sha256": "7d2786899961bd391a2e9fc99411b82656d2527f4203f7ef1f76aafd412083dd"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_parse.py",
+      "size": 33949,
+      "sha256": "afcc29e5453b723f82111f77a5b31558457ba8435d2b62804e42fcba58700ec9"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_source_detect.py",
+      "size": 7635,
+      "sha256": "3ab902a468d2ad0621f6ea75a5275e527ae358f2db77ff211e09c5330145877f"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_src.py",
+      "size": 2290,
+      "sha256": "91b0dd8506f9ec4f112f9018e2004ba6c29c6083f6355fb30577d92952463ad6"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_subkind.py",
+      "size": 3259,
+      "sha256": "4e148f6b41efaa57a097b7426ad3941a47452feec8b85264132efe885fd0f743"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_subtypes.py",
+      "size": 10881,
+      "sha256": "b46c2e1e312becf53077195fe4f68ce6db9052e362578465ed2b638ff9571fef"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_validate.py",
+      "size": 47316,
+      "sha256": "5ad15e1ba72588500e7cd99da770e6051c16e730f2d1d1fca8cf2f56e761458e"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inv_version_check.py",
+      "size": 3203,
+      "sha256": "d2cc6beccf62dcc04e3edf61bca9ae5750dc625af0eb01e0a34b0c62bfc65a56"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/inventory_to_xlsx.py",
+      "size": 37869,
+      "sha256": "d126cc7b9ecd6135241895e53565dea4edd42bc3a2034fb59f8bc4d133478518"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/ki_groups.py",
+      "size": 17797,
+      "sha256": "8a1856fa62c2007116b29ac37e905fcbd40b0795a635f100c5845e47efa70c59"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/ki_import.py",
+      "size": 21763,
+      "sha256": "cfd03c2b259cefdb9f1b6a7dde848fc4bfb76ea0ebf9cf19aa09a095ff19b782"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/ki_similarity.py",
+      "size": 5412,
+      "sha256": "c50b5104bb90028643371247bba8bb848467b01fc41ae1b411295254005851a4"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/ki_to_xlsx.py",
+      "size": 16197,
+      "sha256": "e015c5ec7c6f800f837358e9b15b440c17000b7e5fcffd9f2b35bc45bd6df7b2"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/mcp_fetch.py",
+      "size": 7255,
+      "sha256": "5cf776ed91c30cfafce996eb05761f83f6fbf902a0eb3e8cf6525729fcfb0f57"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/mcp_plan.py",
+      "size": 8568,
+      "sha256": "5c2958492ae60b27a21f4487a058fbb4ddf6da14bd3ba1e62a6fe915eef7f831"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/portfolio_build.py",
+      "size": 18311,
+      "sha256": "72fbd6b1e89efb166ab19c0cd60b121a35f632517c2dda73e3abd712b8082b18"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/portfolio_to_xlsx.py",
+      "size": 7777,
+      "sha256": "323b3e5715de4cd8a235322712b478e929dd6f89399c840ba25d7056653a79b3"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/README.md",
+      "size": 33906,
+      "sha256": "d381ccb86297bdeb50e3cccfa85903730bafbcf0b287cb09770a6e43f78e45b8"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/upgrade_inventory_v3_0.py",
+      "size": 34326,
+      "sha256": "7404cb66565b739708f2c0d3eef3fd55014b7d6a201f1d7274c59770ffb2ba63"
+    },
+    {
+      "path": ".github/skills/appian-ba-analysis/tools/v3_selftest.py",
+      "size": 43982,
+      "sha256": "b957810fc7c5edd664355d9ef391d384eb54462d7d41d472cfe882c0514556ff"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/agents/automation-review.md",
+      "size": 3190,
+      "sha256": "e5c8b8fa0768017c1ecf3a01652223153b2cecebc92223402f23f1a91f33cea5"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/agents/automation.md",
+      "size": 4252,
+      "sha256": "4d83fca49657af6e0543a3619c7c0ee0c0a08e061c34ca7181ea9f1f44fa89d7"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/agents/design.md",
+      "size": 2855,
+      "sha256": "3f7d2356417b6282f7312d3112aae5a4b99b70e9a1e49af068f0d4bfe7e1c2a2"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/agents/execution.md",
+      "size": 2365,
+      "sha256": "acc53798851940e1b788a30f3834f1ebf548ed20a5cf46e433ee9a9d0f9edcb0"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/agents/verification.md",
+      "size": 1607,
+      "sha256": "71da5f4f350b63dba3d03c4d53889fdc9a9d09532a9a7839ef3bed11831b0516"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/docs/QA-CONTRACT.md",
+      "size": 5801,
+      "sha256": "84851b88d152b7e239995a1334232d0a3d805e05e8b10d2bda753a146fa647bf"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/docs/qa-user-flow.md",
+      "size": 3527,
+      "sha256": "d74ddc9a7e0802fa7dc482ec14532eb2cffb9741492f3b451783f89680aaf72f"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/docs/rules/execution-safety.md",
+      "size": 991,
+      "sha256": "c475201d4b456b35cbaf4e14315bbb4353343386bace729bc05f418b16a579c5"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/docs/run-sequence.json",
+      "size": 1000,
+      "sha256": "7f0571b54a5da4cc17a79328fc0e89db26723edc8a52601e1099bc61b6f286e5"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/docs/strategy-alignment.md",
+      "size": 2444,
+      "sha256": "2d7158d72bc2e302f8af6912ec793dc0c7b26546890483e95e4c78186fec72c2"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/RUN-SEQUENCE.md",
+      "size": 1806,
+      "sha256": "05f74de37ff93b542b2246c3467a14629581db6db9d7a8f90dd49f7ca6fcc158"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/SKILL.md",
+      "size": 1651,
+      "sha256": "1460d3b8fe46af8105293e3b2f1aed238f2e3e30fdbce9a44d859a0751489a06"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/templates/examples/request-transition.md",
+      "size": 1874,
+      "sha256": "c9015b4feb45a4324a5102af7d846740e57ab2c5f3ce42841771d752c73128b9"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/templates/framework/.gitignore",
+      "size": 101,
+      "sha256": "456e930f4b04321111a4ccc24508161d8e71c5ac861c0d4afa45c1190e450b4e"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/templates/framework/environments/example.json",
+      "size": 83,
+      "sha256": "60e86fc4a243a94f4e8d4cd46a9f446f435c2d51e73270c6169011bbc63a0ca4"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/templates/framework/package-lock.json",
+      "size": 21100,
+      "sha256": "6e91b0386046c71ff5e027d5b5def8d64cee910882bb3202dd2f02422e9e28e4"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/templates/framework/package.json",
+      "size": 411,
+      "sha256": "a66eb23a1e89f96b10797a5fc46fae634741abb02912fcc631353740b5a47c7a"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/templates/framework/playwright.config.ts",
+      "size": 1128,
+      "sha256": "589c144e7b3a7c7f22c258521585957105a7fa7aa016971bed61f48a6c5d4fc5"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/templates/framework/profiles/example.json",
+      "size": 179,
+      "sha256": "01d96b8965afad6f5c6eb07251c263edd437ea10c160f0454bba5a60b7118e93"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/templates/framework/src/drivers/AppianDriver.ts",
+      "size": 98,
+      "sha256": "864f491555ce94944c05dee31d65857a0d477bceb2fb633cb739d48f28a5c3c6"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/templates/framework/src/drivers/SystemDriver.ts",
+      "size": 2180,
+      "sha256": "9c8a2cf925896ae047dac2bc8676b9c1751c1ea5ef12e1e08c872de80e2b11c4"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/templates/framework/src/drivers/TargetDriver.ts",
+      "size": 432,
+      "sha256": "b6c7024875b76f96f613d5bd42b66f60a7dbfe4cd05c9ddd3e2a62d26ffc602f"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/templates/framework/src/steps/business.ts",
+      "size": 1279,
+      "sha256": "be31846b9e7a9697f9e9f4874db540b6a25ac383d58a0bd316db17e0d457f52b"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/templates/framework/src/support/settings.ts",
+      "size": 757,
+      "sha256": "9cc1c618b69c77acf2ea7b986bec4b82bded96d2f4ef547e38a48a91bb0d5ab0"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/templates/framework/src/support/typecheck.cjs",
+      "size": 1101,
+      "sha256": "8b140e446967ad6e69d05f126fa9ffc4f2330bd204c3772b3031be61f99e75a6"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/templates/framework/src/support/world.ts",
+      "size": 3160,
+      "sha256": "c27fa803c6e363d1e9c51cca824cca5bebc67b155cab7290ecc18756dd50287a"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/templates/framework/tsconfig.json",
+      "size": 207,
+      "sha256": "0eb440f8f1067b5e999d5a25f0d65abd3c39814f751882cae7cdef4f3d6cbf75"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/tools/qa.py",
+      "size": 36952,
+      "sha256": "e9f3d007ec8c5136c4bf2fa90394a74d28bdfe6cb8e2d2b089b9b96fc7a5f88e"
+    },
+    {
+      "path": ".github/skills/appian-qa-testing/tools/test_qa.py",
+      "size": 18767,
+      "sha256": "0d67b5681fd9318a9833510eaeb3ddcea8eb089ac1b62f41991f8c30bd94373c"
+    },
+    {
+      "path": ".github/skills/appian-style-library/references/component-creator.md",
+      "size": 9630,
+      "sha256": "cc7b9333726e62f782e70d0880991a498ae655d14c1aa8fdaad3fc39d0d13979"
+    },
+    {
+      "path": ".github/skills/appian-style-library/references/interface-converter.md",
+      "size": 14653,
+      "sha256": "514848971f6c34fa40b85bd53e41d5ab68e8f856ca493c9c3e8aceb3b5ff01cd"
+    },
+    {
+      "path": ".github/skills/appian-style-library/SKILL.md",
+      "size": 4082,
+      "sha256": "13e8e0d5a0858b9cb6bfdb1eaee66d4e63a22cc0d518bd7725ff060332d9f0d3"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/references/gates.md",
+      "size": 3584,
+      "sha256": "05bd7e1ed8da8164df87e3ca082fb1c6bb0f1469cf3a0321b95f0029da58d569"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/references/guardrails.md",
+      "size": 7495,
+      "sha256": "2286f9b48f8b0f6a0ec985ecc253cf5d0b93588bee3ea303f01ea84af00f624d"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/references/pipeline.md",
+      "size": 10098,
+      "sha256": "37d1b89dc66b9bf1e202f40ff5af0aa7ccb3f8d898a45e4b7c8bbc300c613072"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/references/procedures/analyse.md",
+      "size": 20468,
+      "sha256": "5699ef75878b9467e4542e0c0bf7a3a6164a6257fedad8a7ae64fa878a91d85f"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/references/procedures/angular-generation.md",
+      "size": 42171,
+      "sha256": "4cca4e586dbbbc7f0ca3083bec5abe1800b974f8247eba8b106ca4f5b980c8c2"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/references/procedures/architecture.md",
+      "size": 28841,
+      "sha256": "8212e75c906ac663f0af0855115440c5a16ebc61f2127b7a586fabd32ab5c2eb"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/references/procedures/discovery.md",
+      "size": 31891,
+      "sha256": "28b709446655eab5c8d3d508cb6306f4ada6b81431e0ec873bb55855acee6b93"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/references/procedures/documentation.md",
+      "size": 22230,
+      "sha256": "a9afb27dd53076852f22b00cb7770b78c27b9c97d408e1a04053a722276111f7"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/references/procedures/interface-capture.md",
+      "size": 18256,
+      "sha256": "3386001e0911f4bc9b6a32985d9193040754505c3353becb2464731c1701b06e"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/references/procedures/java-generation.md",
+      "size": 15186,
+      "sha256": "cdd4fbed88ff294a9ed159b439496284bcfafc5eced1147692eefe5215002f40"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/references/procedures/orchestration.md",
+      "size": 13912,
+      "sha256": "fa81053c95990eed347b1743e801829123a6b3fe36378a7eb3186ba65b0a13ae"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/references/procedures/plan-validation.md",
+      "size": 14809,
+      "sha256": "53f573b5242821d6295b9675341e74171f9c32b74f297020ea99a40abf6ecb6e"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/references/procedures/plan.md",
+      "size": 23587,
+      "sha256": "8a5c21186b44b5e0b20ee2303c7f8e49ac1ffd1b416e77755cf2064a63f6904f"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/references/procedures/review.md",
+      "size": 13087,
+      "sha256": "fc9cdc5a7857bc56cf23bd2d65f7869b374c8054dc40b25932a34c6de8704b75"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/references/procedures/test-generation.md",
+      "size": 20634,
+      "sha256": "3e8f6fd8b524d8ebf04ffb70bd161967680446797f17117845f3f5409d92de7b"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/references/stages.json",
+      "size": 6071,
+      "sha256": "7d85c96f8e908522c89770de80832323ee291f07150b28eae9947a0b65a6184f"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/references/styling.md",
+      "size": 6818,
+      "sha256": "8c70421045b9eeb1a6ccb92b3e99f018fbcb5bafc79fb3bc4a8b4c1839690a7a"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/references/workspace.md",
+      "size": 5806,
+      "sha256": "ae63322f47161ccfa624454a828fe6f43ec7e4fe9c0993063c8d9005687319e0"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/SKILL.md",
+      "size": 3687,
+      "sha256": "1b41009a2a49820a1f57021e74bfa8a3c94e82ae6195c98ed4786ce45d5c7aa6"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/templates/artifacts/00-intake.md",
+      "size": 3127,
+      "sha256": "fb6a79a7d49f9d4f895bbfcefb7b86e0209eafc372412e8a5a422efb2b0d7318"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/templates/artifacts/02-feature.md",
+      "size": 1071,
+      "sha256": "c8ed188527ace7f80b1572c22b349ce82fdfef3bf1511da9f1257a5d6be325e2"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/templates/artifacts/02-inventory.md",
+      "size": 1579,
+      "sha256": "486b57d8d01e451b9d5d9cd816ca789eddd46c8041a1606f8c4cb84d4b744ee2"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/templates/artifacts/03-requirements.md",
+      "size": 679,
+      "sha256": "3fa88b5060e6afc80d7f21c2915d477162962f38ac8804dd7a976334adba7f0e"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/templates/artifacts/04-adr.md",
+      "size": 663,
+      "sha256": "87b359a59bae9b957cbb263a7a3e8698c2de2f5a935569bb35b018374cb1fdf8"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/templates/artifacts/04-architecture.md",
+      "size": 2034,
+      "sha256": "773f6b256f06781d6c6eda9b0471370109766cd85f69273ddbd8a5e249aab56b"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/templates/artifacts/04-validation.md",
+      "size": 1808,
+      "sha256": "4910f6f446c2377b404bcac860bf3a46f0fc77ae7fcdfa3df851bc34a46c2565"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/templates/artifacts/05-test-strategy.md",
+      "size": 1966,
+      "sha256": "8941c2767c99c9b282ea9257187204e325ecb97e153316dbe7b29416b9a003b4"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/templates/artifacts/06-plan.md",
+      "size": 893,
+      "sha256": "8f78ee26a793f997a890f395a6feb3107dc6c8c236ec2dcc9cec24a78efa5bd2"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/templates/artifacts/06-task.md",
+      "size": 1497,
+      "sha256": "730eaa318e4b2a3ed8598fbec930f0deef816df1378967148fa2db5c86a4cc7b"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/templates/artifacts/09-quality-report.md",
+      "size": 1039,
+      "sha256": "6e4f7eb827f0cf2678e227ad177a7c1940f0d7a62ec70c2ba40f0b522b8c5f7e"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/templates/artifacts/10-parity-report.md",
+      "size": 1255,
+      "sha256": "1e96369d3fee5ca94ebf25b87dc9d29914b7943d365ae19200abbe9c14290062"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/templates/mcp.appian.example.json",
+      "size": 656,
+      "sha256": "b1017f4501254836208e43b61f996eb8a2a27b15455956be8f75af2674e11631"
+    },
+    {
+      "path": ".github/skills/appian-to-java-angular-migration/templates/migration.config.json",
+      "size": 1877,
+      "sha256": "ef6b6f7c769409f9c8caf4d9104af9675ffccecaf5f976dd8b64fbb362d401b3"
+    },
+    {
+      "path": ".github/skills/client-repo-onboarding/references/values-and-ownership.md",
+      "size": 2516,
+      "sha256": "1a38ec5bb175bfc89008d7f847d0e7058682509911d81647e1c3ad0986c40c7a"
+    },
+    {
+      "path": ".github/skills/client-repo-onboarding/SKILL.md",
+      "size": 3450,
+      "sha256": "180043b1225f417f0fc2df81c880092c3d008eaaa9f7fd686b5a1c101c1a56d9"
+    },
+    {
+      "path": ".github/skills/convert/references/api-security-review.md",
+      "size": 2017,
+      "sha256": "071484149b87992686887e403c459c4c22c451eb2e4be4364e6f132e00324852"
+    },
+    {
+      "path": ".github/skills/convert/references/context-pack.md",
+      "size": 1918,
+      "sha256": "94f4b1b142312a2afa71ea96a6b589a72f4ae0db609fc8d6ee390d8aad4faa3c"
+    },
+    {
+      "path": ".github/skills/convert/references/context-review.md",
+      "size": 1913,
+      "sha256": "369f217dea8192f2010152bab9f4f92b9bd96234ea8d6162a2e1e9fbdbeab1f7"
+    },
+    {
+      "path": ".github/skills/convert/references/contract-compare.md",
+      "size": 2772,
+      "sha256": "a41eb17fe8ee63a3a271be252fe331b673e836ad293e6dcc840f7b8a939d66a1"
+    },
+    {
+      "path": ".github/skills/convert/references/detection.md",
+      "size": 3694,
+      "sha256": "d619c637684f336d110401208468e28212b4b0c9e62cb38cb70263dc4c1dbf45"
+    },
+    {
+      "path": ".github/skills/convert/references/external-recording.md",
+      "size": 2812,
+      "sha256": "1643f376139aff429eac2b06092c9fa0e8ee62d439dc72b15ded1fad894d679a"
+    },
+    {
+      "path": ".github/skills/convert/references/lessons.md",
+      "size": 1154,
+      "sha256": "d816ce00245bf6be7e18ecb96b56a01019b9789349ac3006f7e7791631695594"
+    },
+    {
+      "path": ".github/skills/convert/references/oracle-gates.md",
+      "size": 2376,
+      "sha256": "bce58987360a652737838fbca015ca200eafe52e077691de0931bfc16c4db5fd"
+    },
+    {
+      "path": ".github/skills/convert/references/quality-gates.md",
+      "size": 2221,
+      "sha256": "f5c4014e94a294ac8d0e203459a166b038b769b0a049c130ec262139a1c468a8"
+    },
+    {
+      "path": ".github/skills/convert/references/repair-discipline.md",
+      "size": 2799,
+      "sha256": "dbc3fa35dc18a8b9976396d2418e284d9082c261f53a5098b3b116657a900e79"
+    },
+    {
+      "path": ".github/skills/convert/references/replay.md",
+      "size": 5008,
+      "sha256": "889e5c05fcacfee1c18d64ad6417ee088c61420276e093c772211182b31f2f3b"
+    },
+    {
+      "path": ".github/skills/convert/references/report-format.md",
+      "size": 2442,
+      "sha256": "d1cd42977befce722bc0d8f5ffe2dd4bb07549e741ff6eb783c7c68835440726"
+    },
+    {
+      "path": ".github/skills/convert/references/run-state.md",
+      "size": 5331,
+      "sha256": "446b1b1ebce7212f761351ef8a39fc36ac1318da5d41b1c61e11460409f50f5d"
+    },
+    {
+      "path": ".github/skills/convert/references/scoring.md",
+      "size": 2596,
+      "sha256": "a762af99fe4a266b0679506c057d5e67b03d87444c706f6113a8d3a07d8e56fd"
+    },
+    {
+      "path": ".github/skills/convert/references/seed-lessons.md",
+      "size": 2461,
+      "sha256": "44d25a23a173508ccaad8effee844e580b5fbb5f3f516c88a31f26d4a5dd4c84"
+    },
+    {
+      "path": ".github/skills/convert/references/source-integrity.md",
+      "size": 1750,
+      "sha256": "0f165299dd7952e205fb1739dc9e3dcb3445eb8ddb8c5f79e661ebfd98856dd4"
+    },
+    {
+      "path": ".github/skills/convert/references/stages.json",
+      "size": 5498,
+      "sha256": "fc27185b44e7c922973a5daacad694f5921cdc8534d1c8b33643eec2c0e168e9"
+    },
+    {
+      "path": ".github/skills/convert/references/test-assessment.md",
+      "size": 2293,
+      "sha256": "7a3880b3957f70ceeefbafffdd9e652ece8342b525c90e61d6f4ad334c10434a"
+    },
+    {
+      "path": ".github/skills/convert/references/test-authoring.md",
+      "size": 2877,
+      "sha256": "9c3f0b1c3900ffe3afd199da032b0cbfe3e0451d806332fafc9861ba992724ba"
+    },
+    {
+      "path": ".github/skills/convert/references/test-plan.md",
+      "size": 1644,
+      "sha256": "68db85443aae97c6a1785f53dc630144de43a4ae570c298a4165cb713a5ca3c6"
+    },
+    {
+      "path": ".github/skills/convert/references/triage.md",
+      "size": 2137,
+      "sha256": "0254e4ab10cabf20e1c2527773c798b961728e688de4da098b4924b89ba85143"
+    },
+    {
+      "path": ".github/skills/convert/references/unit-checks.md",
+      "size": 3054,
+      "sha256": "01a4cd5c60b2462a244b83bf128693ae4beea792d63374ec3c009719689e4835"
+    },
+    {
+      "path": ".github/skills/convert/references/work-units.md",
+      "size": 3533,
+      "sha256": "be059b89b8aa44572e5f3903cfcafe7796eef09433a9d8f944f5ccd52e252997"
+    },
+    {
+      "path": ".github/skills/convert/scripts/_common.py",
+      "size": 5302,
+      "sha256": "c9c5a305e7829e02933cc76c07b2d8b4473a18bad3a6c0829e9327d0bb0a121e"
+    },
+    {
+      "path": ".github/skills/convert/scripts/_testing.py",
+      "size": 2262,
+      "sha256": "ea7574fe12a6a8698a2798d61ca2306cf636577bd83f031e7d0db56e0f509b68"
+    },
+    {
+      "path": ".github/skills/convert/scripts/check-report-numbers.mjs",
+      "size": 3772,
+      "sha256": "2666e84321831c053616e9e342d88b4a1c43dfa42411996c41543fb2ca89bf36"
+    },
+    {
+      "path": ".github/skills/convert/scripts/check-report-numbers.test.mjs",
+      "size": 3316,
+      "sha256": "b160c81539b808b7b18bc59856e56e60fbf8cf1510e0cc04a83cc0080c2fd296"
+    },
+    {
+      "path": ".github/skills/convert/scripts/compare_responses.py",
+      "size": 7721,
+      "sha256": "6f0538b58a7ca7ca4a2cc35c41dce278dc81df372a8324c83860fae4862d2489"
+    },
+    {
+      "path": ".github/skills/convert/scripts/contract-diff.mjs",
+      "size": 14787,
+      "sha256": "da51624392c2d631e5e7dc4b207634f2bf2cbaaf444cff8a8533909634cd1b56"
+    },
+    {
+      "path": ".github/skills/convert/scripts/contract-diff.test.mjs",
+      "size": 8885,
+      "sha256": "bbfa506382a1c2226a920fc9e98a1cf50f0ba60da6b19a7f3510b240722b02c4"
+    },
+    {
+      "path": ".github/skills/convert/scripts/conv-state.mjs",
+      "size": 18263,
+      "sha256": "1d43b4180882b2b9d6bf48a06f3fc4d3f6a5c222b90e9ba023bcd4c1557073b2"
+    },
+    {
+      "path": ".github/skills/convert/scripts/conv-state.test.mjs",
+      "size": 12121,
+      "sha256": "a5ca314aca1793ea3bdc50b11f8adfb7c87e77cc595fbfb69c7ee0f7bbc247b6"
+    },
+    {
+      "path": ".github/skills/convert/scripts/coverage-summary.mjs",
+      "size": 6866,
+      "sha256": "a5af77438160556270e0243e1d60c1a4c5a1a26e9b1753286842939b4513662a"
+    },
+    {
+      "path": ".github/skills/convert/scripts/coverage-summary.test.mjs",
+      "size": 4526,
+      "sha256": "2d6bfb8df984278610a8c42b09673be3ef025e59e4f26fdb25ceec2cbf02ef7f"
+    },
+    {
+      "path": ".github/skills/convert/scripts/deep_test.py",
+      "size": 18862,
+      "sha256": "b4e743a0e26e10da120874f4ef754614d4fd0502f12fb1ca28d20f9446c1820b"
+    },
+    {
+      "path": ".github/skills/convert/scripts/replay.py",
+      "size": 19425,
+      "sha256": "bda20eded9132bdc931f3bfe4262023b3d165162febc4341ffc0cbb92ba6bba7"
+    },
+    {
+      "path": ".github/skills/convert/scripts/source-integrity.mjs",
+      "size": 6064,
+      "sha256": "ae509d2fb0cc4ec6043470fced7155f5f08f077ed732e9f2082f0cbd1dbb6065"
+    },
+    {
+      "path": ".github/skills/convert/scripts/source-integrity.test.mjs",
+      "size": 3657,
+      "sha256": "4cec7ffc662acd707a4385ea703d472b249a4a4cd73c30f2eecba6b351bc40bc"
+    },
+    {
+      "path": ".github/skills/convert/scripts/target-digest.mjs",
+      "size": 2241,
+      "sha256": "ae6234db1d6aaf68116843b2520024d383b3ad9dde5884e72487ac7986abe029"
+    },
+    {
+      "path": ".github/skills/convert/scripts/target-digest.test.mjs",
+      "size": 1501,
+      "sha256": "d6c342e5279f7b249791ef3ecfd93c96303b4ff8e0bd9e47204e71a00657aba0"
+    },
+    {
+      "path": ".github/skills/convert/scripts/test_compare_responses.py",
+      "size": 1293,
+      "sha256": "73b2b62f76829216b5671282ac155ca9b92d625c64f478d16769727187d228da"
+    },
+    {
+      "path": ".github/skills/convert/scripts/test_deep_test.py",
+      "size": 3881,
+      "sha256": "80afd8a3134a414036b42b0ed1ed042ff1fa417a8bbf09706561a93a8f8e09c7"
+    },
+    {
+      "path": ".github/skills/convert/scripts/test_replay.py",
+      "size": 5594,
+      "sha256": "18c9028a1c784df07d50805e0223347c6c8b3066fb46b67384475859c72dd445"
+    },
+    {
+      "path": ".github/skills/convert/scripts/unit-order.mjs",
+      "size": 5931,
+      "sha256": "69ca806d0afa6756d9f204c53ae31eb70a258a32e0a1a27567bfc4c43c37c9db"
+    },
+    {
+      "path": ".github/skills/convert/scripts/unit-order.test.mjs",
+      "size": 4083,
+      "sha256": "20a2d02ac713caeeaf7d92fe845ba52c6920acb5507715ba5d3fbdfe1a13d3de"
+    },
+    {
+      "path": ".github/skills/convert/scripts/validate-backend-plan.mjs",
+      "size": 5552,
+      "sha256": "6d1d8b720d2be2c05af31dfa17507b75ec4d233ee335c231fad06eaf48046800"
+    },
+    {
+      "path": ".github/skills/convert/scripts/validate-backend-plan.test.mjs",
+      "size": 3380,
+      "sha256": "9de0e28dff71aeb95f65294b9299d93e2762409d35e8fdb09d46c44e2c92f5a3"
+    },
+    {
+      "path": ".github/skills/convert/scripts/validate-spring-structure.mjs",
+      "size": 6083,
+      "sha256": "846edae1f51106a172f16d03fbf3eb44c195f88c29a165b02011586ffefbef01"
+    },
+    {
+      "path": ".github/skills/convert/scripts/validate-spring-structure.test.mjs",
+      "size": 5083,
+      "sha256": "ec9814d2da855a33145e8250585981e73f19fa196fd6eeab7745693d667c0532"
+    },
+    {
+      "path": ".github/skills/convert/SKILL.md",
+      "size": 8757,
+      "sha256": "bae719c88fcbeaccdffb5e6fe9a8cd8273b0718cae8e15ac39f47a0b5e639509"
+    },
+    {
+      "path": ".github/skills/convert/sources/appian-logic/capabilities.md",
+      "size": 4220,
+      "sha256": "b4edc9f8f6885fcc63676ef170c342272f88e40140bf217096c4d489407a94e5"
+    },
+    {
+      "path": ".github/skills/convert/sources/appian-logic/external.yaml",
+      "size": 654,
+      "sha256": "6577e788787fd03197847a48027f2ff715193afad9b5a18bd0295ea1b1cb9ab6"
+    },
+    {
+      "path": ".github/skills/convert/sources/appian-logic/inventory.md",
+      "size": 2841,
+      "sha256": "0ba2bf8f59dceace3eab1078e867edcec1de2aa9db232f7dc1215e01dfa09665"
+    },
+    {
+      "path": ".github/skills/convert/sources/appian-logic/mapping-rules.md",
+      "size": 7638,
+      "sha256": "08ab71f8521d729daa33af265d2cab47306eda069fb27a3d46435141e8b662ae"
+    },
+    {
+      "path": ".github/skills/convert/sources/appian-logic/oracle.md",
+      "size": 2008,
+      "sha256": "0419b3ac7754303c00b83c610ab9e7fc47a55c5f0c70100f915d1730edae13ea"
+    },
+    {
+      "path": ".github/skills/convert/sources/appian-logic/overview.md",
+      "size": 2694,
+      "sha256": "33ba861db8ada824a38756f7c0acdd6d067076c4bacb999e0ff4ea5e93486a8a"
+    },
+    {
+      "path": ".github/skills/convert/sources/appian-logic/process-to-bpmn.md",
+      "size": 3222,
+      "sha256": "f23858a38fdb8ca3b74e28f19b611316d795bedec823e9530a448648ea5782a5"
+    },
+    {
+      "path": ".github/skills/convert/sources/appian-logic/rule-cases.md",
+      "size": 1642,
+      "sha256": "f9867ccfd6cd1315f937bbf9c03ae681aef921b3c7eeb41eec7bd2ce704598ee"
+    },
+    {
+      "path": ".github/skills/convert/sources/appian-logic/schema-from-datatypes.md",
+      "size": 1701,
+      "sha256": "92aaf987b527cf8cc9c521db9d1ed2ec51f5a6170885f6966334d7f2879f354e"
+    },
+    {
+      "path": ".github/skills/convert/sources/appian-ui/capabilities.md",
+      "size": 2323,
+      "sha256": "f4e816ceee72d12b044320bf7d436f8f8eca392a4c19ae1f0320b48fa2b83a84"
+    },
+    {
+      "path": ".github/skills/convert/sources/appian-ui/inventory.md",
+      "size": 1531,
+      "sha256": "5738ce71e5bd7353922906bc6ef8f8d4bd14c88632bdb7bbafa111abaf1da639"
+    },
+    {
+      "path": ".github/skills/convert/sources/appian-ui/mapping-rules.md",
+      "size": 3064,
+      "sha256": "01b6bf2a08d293f628738e78f94c3c3134f2e2060398a2c609b67b603846a97f"
+    },
+    {
+      "path": ".github/skills/convert/sources/appian-ui/oracle.md",
+      "size": 2104,
+      "sha256": "cffa74dec86b420d97cd46d4aeb8fb08b3a2aaa71bb8f284b593a0167ef7a572"
+    },
+    {
+      "path": ".github/skills/convert/sources/appian-ui/overview.md",
+      "size": 1965,
+      "sha256": "b9dfa20a060e6aec2e836c7968beea91d2a294ce392dc608e51389efd4e84aa4"
+    },
+    {
+      "path": ".github/skills/convert/sources/appian-ui/upstream.md",
+      "size": 1661,
+      "sha256": "193de8f8bc9cdf7776bb3fe62f9eb45e88ebe07b7e61bc62ac57d30698e75079"
+    },
+    {
+      "path": ".github/skills/convert/sources/dotnet/capabilities.md",
+      "size": 3093,
+      "sha256": "48459f2da5e294607c35338c0397325ea2748fb8d2526b48163bc1dc0b6c8f2d"
+    },
+    {
+      "path": ".github/skills/convert/sources/dotnet/external.yaml",
+      "size": 971,
+      "sha256": "b3ed72b46a9e89633ef825e9a4057be53b356c9fdc16758a358edd21c8fb9076"
+    },
+    {
+      "path": ".github/skills/convert/sources/dotnet/inventory.md",
+      "size": 1876,
+      "sha256": "4147ed518833b8b626e2662c462708e291e84737e0a66c6ca71c8a53f6bdf4fc"
+    },
+    {
+      "path": ".github/skills/convert/sources/dotnet/mapping-rules.md",
+      "size": 3647,
+      "sha256": "3b10ef23c5467f171078c8ef516a849aa9fb64c203e9379feacfd84e5eaab2b8"
+    },
+    {
+      "path": ".github/skills/convert/sources/dotnet/mongo-to-postgres.md",
+      "size": 2023,
+      "sha256": "ae890011434563a2cbda879221b481207e81e549e697fa49321c7b34e05c0f9e"
+    },
+    {
+      "path": ".github/skills/convert/sources/dotnet/oracle.md",
+      "size": 1944,
+      "sha256": "133fe2b1e306cddb01ce61a5e33be9687a7b423665dc1b8e8dfaebdc5c090b7d"
+    },
+    {
+      "path": ".github/skills/convert/sources/dotnet/overview.md",
+      "size": 1988,
+      "sha256": "c5ee06b883762c3b6ba350681db348ea34eed23e15587602e819217428185d46"
+    },
+    {
+      "path": ".github/skills/convert/sources/node/capabilities.md",
+      "size": 5003,
+      "sha256": "c79fc74c2a9a3da6dd9bbc15f0117650b962d102134479514e17ff38b3ea2621"
+    },
+    {
+      "path": ".github/skills/convert/sources/node/inventory.md",
+      "size": 2353,
+      "sha256": "7e5e22bc546fb04085b0b186401fe7d71f0e8e95dd758560c2156aeb0c9c1477"
+    },
+    {
+      "path": ".github/skills/convert/sources/node/mapping-rules.md",
+      "size": 8736,
+      "sha256": "0b8b18ef087f0c929e373c2617a5710f89fd5bbd9c33aae083238ae71a7ca91b"
+    },
+    {
+      "path": ".github/skills/convert/sources/node/oracle.md",
+      "size": 2462,
+      "sha256": "3cebf776e7e45dd73da6f7e8f01c1f9e46f114b41e51c518497bc7a33f967d6a"
+    },
+    {
+      "path": ".github/skills/convert/sources/node/overview.md",
+      "size": 2240,
+      "sha256": "9d710fbaf033921e565a4b9df6190b355a808e2131640d3bf6bac47ee0dbcbba"
+    },
+    {
+      "path": ".github/skills/convert/sources/react/assets/fixtures.mjs",
+      "size": 2725,
+      "sha256": "ee7406448e541f043f06877eab985459a3ec706d1f510a7413567f6334559531"
+    },
+    {
+      "path": ".github/skills/convert/sources/react/assets/playwright.config.mjs",
+      "size": 1059,
+      "sha256": "4a175b5c3b569a46fffca60a7608e065318c4483bdb446a8a8f39b7ad2fd6f28"
+    },
+    {
+      "path": ".github/skills/convert/sources/react/capabilities.md",
+      "size": 4040,
+      "sha256": "e73f34fd8ade5457122f6d919c49aa8bdc23bbdbe2560714ff12d6a7ad7b2c7e"
+    },
+    {
+      "path": ".github/skills/convert/sources/react/inventory.md",
+      "size": 3183,
+      "sha256": "927a3b82e4bcab9421d52f87848b49c3ee850f831c217ba2fc9a734424ae8d4b"
+    },
+    {
+      "path": ".github/skills/convert/sources/react/mapping-rules.md",
+      "size": 7410,
+      "sha256": "21b49493669befc1a6b24917f64fa19fda9298904437c2b5ff0d0ba4c5c5ba0c"
+    },
+    {
+      "path": ".github/skills/convert/sources/react/oracle.md",
+      "size": 3733,
+      "sha256": "5619aa27cae1963255ccceebe1131cca5b9df67e6086e9ef58e653a723ef5fff"
+    },
+    {
+      "path": ".github/skills/convert/sources/react/overview.md",
+      "size": 2347,
+      "sha256": "1bb230f77bd99eb20d4b6a145187ec12810514122d5da2f32eb792a379d3b073"
+    },
+    {
+      "path": ".github/skills/convert/stages/01-intake.md",
+      "size": 3440,
+      "sha256": "94cd0adc0dddb59c600792b65c93ac8f4b3774ca18f71522c1dd331e48d1b7e0"
+    },
+    {
+      "path": ".github/skills/convert/stages/02-prerequisites.md",
+      "size": 4383,
+      "sha256": "5780765fcd0efb9aedf739929473813d959eb5c00909a2d24c2ed8b5ba9e339f"
+    },
+    {
+      "path": ".github/skills/convert/stages/03-discovery.md",
+      "size": 3275,
+      "sha256": "9f13ddc15ed09b14f08e140c8a7916a62f724f33d07c857907eaaea073d3da4e"
+    },
+    {
+      "path": ".github/skills/convert/stages/04-oracle.md",
+      "size": 3424,
+      "sha256": "381192db6c93704ae56e982978418c94f165ddfa41e8185759e481997c4f9f18"
+    },
+    {
+      "path": ".github/skills/convert/stages/05-decide.md",
+      "size": 3655,
+      "sha256": "738b60181200833a84cc9b80ebb52f298770b49dac2a8140b09bf6c7f00fc987"
+    },
+    {
+      "path": ".github/skills/convert/stages/06-plan.md",
+      "size": 2658,
+      "sha256": "0b2240dbc04b294db6768c8b9ea8510f2a72bf390f175d5d5461ea102a2d5dd7"
+    },
+    {
+      "path": ".github/skills/convert/stages/07-scaffold.md",
+      "size": 645,
+      "sha256": "86b7d6fa24129e1365ee4f49b8c895460db620a09ba25936441999b5a4d35ade"
+    },
+    {
+      "path": ".github/skills/convert/stages/08-convert.md",
+      "size": 2853,
+      "sha256": "f9ffcb3e684b4ee23aa9524d92ce8a015bf467ad441b0de1779dfe9a70abcb70"
+    },
+    {
+      "path": ".github/skills/convert/stages/09-verify.md",
+      "size": 3376,
+      "sha256": "e60d752000428ba13027c6694ea61540db99c73bb8ee26704cf2d9216c1ce892"
+    },
+    {
+      "path": ".github/skills/convert/stages/10-quality.md",
+      "size": 2593,
+      "sha256": "201e7e103f086dc6ed5278a32310a4260986d11716b14f5620ff31f99ce900b0"
+    },
+    {
+      "path": ".github/skills/convert/stages/11-review.md",
+      "size": 2062,
+      "sha256": "19f1f5c07096c99b56ccc2e30944c8b22d92b8ca8506e4c359038114ea2eba4a"
+    },
+    {
+      "path": ".github/skills/convert/stages/12-final-verify.md",
+      "size": 816,
+      "sha256": "b5b1da60a0d2be1014b71fc0c52d66e8fe51cb6bcaa3a8e25496fb27d78a890d"
+    },
+    {
+      "path": ".github/skills/convert/stages/13-report.md",
+      "size": 774,
+      "sha256": "4f1c73593556bcd40f7622e17138081c029c045eddac614c6475e57e4f913684"
+    },
+    {
+      "path": ".github/skills/convert/targets/angular/assets/app.config.ts",
+      "size": 453,
+      "sha256": "0563bb8425af01fe2500b275da8a36def364369ebf25408198829499298beeed"
+    },
+    {
+      "path": ".github/skills/convert/targets/angular/assets/app.spec.ts",
+      "size": 312,
+      "sha256": "a4a81f7ff631063438adf9a0ae7650f74ea03b8dcf31d24cf53ca9d1c19acc1d"
+    },
+    {
+      "path": ".github/skills/convert/targets/angular/assets/eslint.config.mjs",
+      "size": 919,
+      "sha256": "30dca0bde99379a682cc97b0187d3dd9c56e7621f4054476f9c5ff2f7321ac76"
+    },
+    {
+      "path": ".github/skills/convert/targets/angular/assets/package.delta.json",
+      "size": 855,
+      "sha256": "b7247607422bd092826ca45ddd62b333bc37130a1e14361644c1f51170fbd8c8"
+    },
+    {
+      "path": ".github/skills/convert/targets/angular/assets/prettierrc.json",
+      "size": 161,
+      "sha256": "8cd4a6408c3eadd007f0e8986754f4f03e6f2ea451a0181040555671491069a9"
+    },
+    {
+      "path": ".github/skills/convert/targets/angular/assets/proxy.conf.json",
+      "size": 79,
+      "sha256": "2295c23feb8f9dbba4350bb2ee358a63df00b3ae59716fab61209fa151eca5ea"
+    },
+    {
+      "path": ".github/skills/convert/targets/angular/assets/stylelint.config.mjs",
+      "size": 104,
+      "sha256": "ac492710dde7ab681fc5e5aeaf3a4f792a163a82fb99f55f00c576ab2e8347b8"
+    },
+    {
+      "path": ".github/skills/convert/targets/angular/assets/tsconfig.app.json",
+      "size": 144,
+      "sha256": "8f21e47f48ae0b6be2c9615768421c05188cf91298640af8892eb76485c60f9e"
+    },
+    {
+      "path": ".github/skills/convert/targets/angular/assets/tsconfig.json",
+      "size": 824,
+      "sha256": "9fea8f6570af6950f43d6ba158a874a1b5df2496145ef5d09cf2e66bb9826e8e"
+    },
+    {
+      "path": ".github/skills/convert/targets/angular/assets/tsconfig.spec.json",
+      "size": 147,
+      "sha256": "3e6824556f07f3e0c5902eb3781a407630c7b71771884b9c332f2b3d4832c061"
+    },
+    {
+      "path": ".github/skills/convert/targets/angular/overview.md",
+      "size": 2912,
+      "sha256": "81e7ab890481c57459a5b75d13fe0ca04954ef6cd19fe7e4fd9466428c2de694"
+    },
+    {
+      "path": ".github/skills/convert/targets/angular/scaffold.md",
+      "size": 2048,
+      "sha256": "508fbda5963f75d6198e48a2ca0ef7e957158aa1b409d42bba65f7ba290313e0"
+    },
+    {
+      "path": ".github/skills/convert/targets/spring/assets/build.gradle.kts",
+      "size": 5636,
+      "sha256": "6fd50c906cac9b67211f4e2606a2d132c5083e1a13a20337c9433c6e7d90c004"
+    },
+    {
+      "path": ".github/skills/convert/targets/spring/assets/config/checkstyle/checkstyle.xml",
+      "size": 521,
+      "sha256": "f5a79956c294a4fab3552ceb643cf4202ad80a564027221a28c2b06c87f219b6"
+    },
+    {
+      "path": ".github/skills/convert/targets/spring/assets/config/spotbugs/spotbugs-exclude.xml",
+      "size": 405,
+      "sha256": "595cca25f375a65ddc28a02a26bf4eb6a15ccf9493d257ff50ab005177e0451a"
+    },
+    {
+      "path": ".github/skills/convert/targets/spring/assets/gitignore",
+      "size": 52,
+      "sha256": "19107e7e9e9e10827173cf3f641b9b78c67f89eb45d03b16f34315f29a262613"
+    },
+    {
+      "path": ".github/skills/convert/targets/spring/assets/gradle.properties",
+      "size": 956,
+      "sha256": "2aebe9325f96b7523ccb32540461f044fe474253fbbefd7399ebc061cc3c39b5"
+    },
+    {
+      "path": ".github/skills/convert/targets/spring/assets/settings.gradle.kts",
+      "size": 37,
+      "sha256": "1c80149f2e51e907ae912f1f8fd5acb4cc1e4ee73534c5d5e0e0838b30dcb108"
+    },
+    {
+      "path": ".github/skills/convert/targets/spring/assets/src/integrationTest/java/__PACKAGE_PATH__/ApplicationIT.java",
+      "size": 255,
+      "sha256": "92d80b338c3356cf0de79afc4252eaaec1eb442367b0d89bf0c17ef1d6ce6d3d"
+    },
+    {
+      "path": ".github/skills/convert/targets/spring/assets/src/integrationTest/java/__PACKAGE_PATH__/IntegrationTest.java",
+      "size": 2257,
+      "sha256": "85e76dd078befd3f50a594ca197cb366dbd10544cadfb66e1dc83aa50159b4c0"
+    },
+    {
+      "path": ".github/skills/convert/targets/spring/assets/src/main/java/__PACKAGE_PATH__/Application.java",
+      "size": 295,
+      "sha256": "bf5c179d75181f7b6ccdd902814cb5554246471ea9146afabc5868f073b4f056"
+    },
+    {
+      "path": ".github/skills/convert/targets/spring/assets/src/main/java/__PACKAGE_PATH__/package-info.java",
+      "size": 58,
+      "sha256": "d49a6adb449d7a468041ae8220df28774562c6a15f71a23575bd2b46a9a7f03e"
+    },
+    {
+      "path": ".github/skills/convert/targets/spring/assets/src/main/resources/application.yml",
+      "size": 782,
+      "sha256": "d4ebae87afb3e9b418f79162f654927a87209977031d35bb923258d0f2f6102b"
+    },
+    {
+      "path": ".github/skills/convert/targets/spring/assets/src/test/java/__PACKAGE_PATH__/ArchitectureTest.java",
+      "size": 3591,
+      "sha256": "ef8f781c0ce09e5917c9e878267a9244adafd4c82bf1eeee4b07a7c6886796e4"
+    },
+    {
+      "path": ".github/skills/convert/targets/spring/gradle-baseline.md",
+      "size": 1954,
+      "sha256": "38a685b3146edc29cef54275a34f0b25a5d3782cfe7ffca76360c65bded9ba6d"
+    },
+    {
+      "path": ".github/skills/convert/targets/spring/layout.md",
+      "size": 2569,
+      "sha256": "0228ae04ad6f6c80b6319e4eb5423d47aad0ec67106475b07ee70cbf3901215c"
+    },
+    {
+      "path": ".github/skills/convert/targets/spring/overview.md",
+      "size": 3255,
+      "sha256": "75de74f54f190647d3dd2539e946169aa29adc436c58af7ca615060c91b94fc6"
+    },
+    {
+      "path": ".github/skills/convert/templates/conversion.profile.yaml",
+      "size": 4541,
+      "sha256": "80b3e836a00425d10a67e3dec9312681bbe7b0233c228223165b6083bb2b0ffd"
+    },
+    {
+      "path": ".github/skills/convert/templates/decision-record.md",
+      "size": 783,
+      "sha256": "f9d4b060f0574652bb3bb47ac9ad599ce7fdf435c45b18b76f42b439c0983687"
+    },
+    {
+      "path": ".github/skills/convert/templates/fuzz_gen.py",
+      "size": 5805,
+      "sha256": "a7bbef4fd4b00ddf6f7ecc59d911631cca4bf22316f22c66a2e4fe30b5f43ee6"
+    },
+    {
+      "path": ".github/skills/convert/templates/gate.md",
+      "size": 890,
+      "sha256": "58cf0feb578750109815ab2f9287c2804c2fa92bf3ec343086bc82666e8320fb"
+    },
+    {
+      "path": ".github/skills/convert/templates/plan.example.json",
+      "size": 1266,
+      "sha256": "e3b0beb37cf5ce8e770d898524fb933ea8f0166353cf05b0ed6756a508596e8d"
+    },
+    {
+      "path": ".github/skills/convert/templates/run.json",
+      "size": 1955,
+      "sha256": "a4e2344801adaaa059cc233571290ad2d19c5c57fc4cf70504c9f19f1fe04821"
+    },
+    {
+      "path": ".github/skills/dmtools-agent-authoring/references/authoring.md",
+      "size": 2501,
+      "sha256": "6495d666f02fa8cfb7ab28337f4fcd22036f644f21a9304c181786523c3937ef"
+    },
+    {
+      "path": ".github/skills/dmtools-agent-authoring/SKILL.md",
+      "size": 1744,
+      "sha256": "ccc4c7e1cbf5467049e14215f290c1b3ac280e934ca22af9c01a3e9ec540a1a5"
+    },
+    {
+      "path": ".github/skills/dmtools-dart/references/runtime-setup.md",
+      "size": 2700,
+      "sha256": "57813bb3a8ae476be8042a98740445be2f95ecb0f902bcc18a48a9d13cd32e46"
+    },
+    {
+      "path": ".github/skills/dmtools-dart/SKILL.md",
+      "size": 2543,
+      "sha256": "8b778fba8240e175dd1c95588169016d60628eec206bdb42447f44937e001de0"
+    },
+    {
+      "path": ".github/skills/dmtools-factory-architecture/references/architecture.md",
+      "size": 2709,
+      "sha256": "e0d1a411583b4dcee35a2f3c618d70f6cd179d29af66fae90c0e70e90bffdd09"
+    },
+    {
+      "path": ".github/skills/dmtools-factory-architecture/SKILL.md",
+      "size": 1385,
+      "sha256": "cc06a4e3217b647bc5b6a8f2a8ae73c2326e382af44b4b8b59c0f9fcaf12de7d"
+    },
+    {
+      "path": ".github/skills/dmtools-java/references/runtime-setup.md",
+      "size": 2787,
+      "sha256": "9bbffa2ae5b44736e847db6dbc94a2c6c47810d0ce59d6c5a9e85bd16af8c489"
+    },
+    {
+      "path": ".github/skills/dmtools-java/SKILL.md",
+      "size": 2500,
+      "sha256": "858575871c8ecfac8695d754add7af82d8f3844176a0109b6574b6ab3b0b3125"
+    },
+    {
+      "path": ".github/skills/factory-ops-troubleshooting/references/triage.md",
+      "size": 2360,
+      "sha256": "038d5deaf3368946b787cb1c411986cbebbdcde03ee6697f8ea53fb2f59d4b16"
+    },
+    {
+      "path": ".github/skills/factory-ops-troubleshooting/SKILL.md",
+      "size": 1325,
+      "sha256": "85933749b37f4fe2e56ee0490e2032e1eb1ec914fb8060814a4bf3dc7817a9c4"
+    },
+    {
+      "path": ".github/skills/github-actions-sdlc-pipeline/references/pipeline.md",
+      "size": 3306,
+      "sha256": "349384c07c5a47ea5959abd853983bc691e116c23105921c196836ade0507ecb"
+    },
+    {
+      "path": ".github/skills/github-actions-sdlc-pipeline/SKILL.md",
+      "size": 1826,
+      "sha256": "a9fdb5b51c2137cd694a1b22f803a757284c4f548461f0944e6c1a1a6d92c3d6"
+    },
+    {
+      "path": ".github/skills/java-best-practices/references/best-practices.md",
+      "size": 3264,
+      "sha256": "2466a5ff680738b96f1f4f91d1d35cb5ad78862e51b608d97f9f46ad98bed249"
+    },
+    {
+      "path": ".github/skills/java-best-practices/references/engineering-principles.md",
+      "size": 1703,
+      "sha256": "d74f5d427383b29022b7377c0794eea72d349336dcb9b8d53da1a1bc72f3305d"
+    },
+    {
+      "path": ".github/skills/java-best-practices/references/iac-standards.md",
+      "size": 1250,
+      "sha256": "89ad3e63c832396022a04fb36f84882ab87ab0e722f50342097f9a52904b46dc"
+    },
+    {
+      "path": ".github/skills/java-best-practices/references/java-standards.md",
+      "size": 2078,
+      "sha256": "ad9c00c6150b42b35dc6d7e902f21e1d8abc55c81ef0751c0bb8f0adefed44fc"
+    },
+    {
+      "path": ".github/skills/java-best-practices/references/testing-standards.md",
+      "size": 1841,
+      "sha256": "7bb2f3cffe9fa887bd8288b9847a45cf5f1ce392a160ecdbd1024a2ef32d765c"
+    },
+    {
+      "path": ".github/skills/java-best-practices/SKILL.md",
+      "size": 1715,
+      "sha256": "a3f64b6db7b801b513fc9b9e5cdfc8c6287bd8f225c5666aa30b50e8976acb2c"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/conventions.md",
+      "size": 1821,
+      "sha256": "28a63b793a27c7911633b9400cd3a2cfa5f485ee6bb9b9c9707ac2e16d905fd8"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/crap-measurement.md",
+      "size": 1953,
+      "sha256": "5cd57d34d5ea0b0f388dc5048bb2d763f4fcb70937f0040409e0f81b7308478a"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/execution.md",
+      "size": 5397,
+      "sha256": "3679760d8e9ca6563c49b228a9fcdb9668186e45ec872bb5e6b6c1f35d39333e"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/gradle-baseline.md",
+      "size": 2362,
+      "sha256": "9dc5483f9053cad01fe55f0dd94542257450303a6207108f040581554a44adc8"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/guardrails.md",
+      "size": 4048,
+      "sha256": "1061aad5adcd8976e4160ef8a3f6f15c5bc7f29d3606d6c9a503f7d22be3c9f2"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/headless.md",
+      "size": 9662,
+      "sha256": "5bd04e3e92e32e5a25f27b97c341cace7956df523b751aff48688883877629b6"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/mapping.md",
+      "size": 5012,
+      "sha256": "2473db2812148f8ba3e3d215b500ab56af9fe5754ce714ae05a9f617d0a3fc79"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/parity.md",
+      "size": 2050,
+      "sha256": "28750e72a27a4f166e999cd85c7b0abe7349e38379fa268ee8f39cb949bb7601"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/pitfalls.md",
+      "size": 7560,
+      "sha256": "891cf31b5a8e095c2b4fc579a72a1bfadc2381dc05fb29fa1e8c2e833232f048"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/roles.md",
+      "size": 1870,
+      "sha256": "b1f671e14f4743e6e00a09fc0a7990b252a1ab5fdde0835827c14d0b0f9f8e2d"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/stages.json",
+      "size": 3137,
+      "sha256": "f0b4f76b22439ef5044f8e4600a79234a3df5a31bb8a410f8a4c839cd7fedbfa"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/stages/00-intake.md",
+      "size": 1502,
+      "sha256": "78b6351a59d92e9a762ca6af419969435409c67772d8caf6502be4b77082c98b"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/stages/01-discovery.md",
+      "size": 1488,
+      "sha256": "f172e1541cabad9e830b0cc4a13c506a1e8c9e1c0c97b304a0356673ca80060e"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/stages/02-inventory.md",
+      "size": 1561,
+      "sha256": "ace8ae285628ab04fe970271c134dbefbaf59d4bdf0706a32271ccca904e5694"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/stages/03-requirements.md",
+      "size": 1044,
+      "sha256": "e0830017aa6c0ed9432ba88cc3e6441a3078731a1b0d0dc749e32d241bb46b7d"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/stages/04-architecture.md",
+      "size": 1717,
+      "sha256": "28bf61a44f2cfe263a1baf68cc51dce83ea609dd4a6437204ac09bc5be21b8de"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/stages/05-test-strategy.md",
+      "size": 1459,
+      "sha256": "17592ca9f10d1f6fb88f515b7a023f30d2f843c799ca938b0991cb96f7672630"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/stages/06-plan.md",
+      "size": 1379,
+      "sha256": "1b08d4be9f2e794ecba103ddbbf414f805e3fb9bbe9f01b9666b75955ce07536"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/stages/07-implementation.md",
+      "size": 1719,
+      "sha256": "05507525df5da5097acd7ffeb4db9622f0a8ce9f0c4389be43c1b65cd9aa69a4"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/stages/08-format.md",
+      "size": 841,
+      "sha256": "7aa9eef75cbd28a0810cb88a47eee7a114e92867679fb773bb227ca92ef804ce"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/stages/09-quality.md",
+      "size": 1227,
+      "sha256": "c932588986957f1ca4a347931e67603057c8630fe1f828079b24378661dbeb76"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/references/stages/10-handover.md",
+      "size": 1236,
+      "sha256": "eab4c1b1d320b6e77f3aec039f74649b77cbc421a917146d76002f914aee40a6"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/scripts/headless-adapter.mjs",
+      "size": 19318,
+      "sha256": "cf042d5765fd171254e990f5289faad51d4257a1386a2c99d3800f17fa6c86a4"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/scripts/headless-adapter.test.mjs",
+      "size": 13420,
+      "sha256": "83a859ac3e293d2a4bee4b7e22b4fddaf82122dd4d1b84d2b5547980d37e252a"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/scripts/stage-contract.mjs",
+      "size": 13005,
+      "sha256": "472015c32d80972a05906f5dad3686b7076d3a9554c2a5397f47a886e38eb917"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/scripts/stage-contract.test.mjs",
+      "size": 12421,
+      "sha256": "6bd303e1438d6358ad12538df52cd562f662a185dbacf26e6c7a7484692f2a48"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/SKILL.md",
+      "size": 3376,
+      "sha256": "f425fb0d3132f9c158eb8623b486554c4dfd750fb744e1be21730cb502f0f7d7"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/templates/artifacts/00-intake.md",
+      "size": 1285,
+      "sha256": "90445d46d199bbce8258a29c88c11da6cffe953de26c67e7784c0ba6d631d287"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/templates/artifacts/01-codebase-map.md",
+      "size": 1360,
+      "sha256": "dff4f30079f62d40e43bc278e622ed97b171f03dcd79483e5d04647bbf75bb65"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/templates/artifacts/02-feature.md",
+      "size": 1120,
+      "sha256": "f78ae34764248a4902b1a50ea729ddddddefc11e199c854ff53ed3f4c133a98b"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/templates/artifacts/02-inventory.md",
+      "size": 704,
+      "sha256": "53aae5a2ea4c05e21c286d378d08bc986ea2f699f9744f88d9ef683843c3e57d"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/templates/artifacts/03-requirements.md",
+      "size": 860,
+      "sha256": "a1b68eda2bbfff78ced87c49348fbafe9fc81ef94d88e84bb78641fee20064aa"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/templates/artifacts/04-adr.md",
+      "size": 489,
+      "sha256": "a5d21673188b50475fa64b06af485be05be15b5f2d54de7a87b866bf0dc1df5e"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/templates/artifacts/04-architecture.md",
+      "size": 1315,
+      "sha256": "31e22b49bef4b2b5025487008a9c3828e9559c588e63dae8fbeb185031713e50"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/templates/artifacts/04-validation.md",
+      "size": 1448,
+      "sha256": "e4e74aa80ea8368c26a2bbef73e2221014614cddf70556ec2fb232e78cc2b80a"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/templates/artifacts/05-test-strategy.md",
+      "size": 1535,
+      "sha256": "d4f174b286e8ec6e4e61c5b5e7c7e381f9e5e3cb9ca5d97c63bd6f95150bc9fd"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/templates/artifacts/06-plan.md",
+      "size": 788,
+      "sha256": "81f98c475abd52f992b5b407112eca26cbf90940baa745c38b8cd9d1ca2d4ec3"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/templates/artifacts/06-task.md",
+      "size": 1178,
+      "sha256": "e2e1c2bbde6868bbc8fcee79801307b4c621890ef8dceae50d2884318a6845eb"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/templates/artifacts/09-quality-report.md",
+      "size": 764,
+      "sha256": "850aaaaa05a8fdd35af791f71205027c88ca18f320ca4b224b7bc3aaf7a7b84d"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/templates/artifacts/10-parity-report.md",
+      "size": 795,
+      "sha256": "83c423fd915600423c23899571757bedfec2cb0ac7a612383aa3fe9bb9a25a75"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/templates/headless.policy.json",
+      "size": 642,
+      "sha256": "f363461c2f6d990aaead999bc1402439990b82f9f6c5d2533e0b322b68c071aa"
+    },
+    {
+      "path": ".github/skills/net-to-java-migration/templates/project.config.json",
+      "size": 479,
+      "sha256": "4d270b057fdb7c7e2fca6ae4c4f07c2fec59a0e242a45d24124d8bec744d23f2"
+    },
+    {
+      "path": ".github/skills/sdlc-tracker-integrations/references/integrations.md",
+      "size": 2116,
+      "sha256": "24e8bc8e62d77a3689667411ddea85a65a4e4253fe753f0bcc03c9d28164c32d"
+    },
+    {
+      "path": ".github/skills/sdlc-tracker-integrations/SKILL.md",
+      "size": 1262,
+      "sha256": "a2170e67b521aad27c04ec4d7ffd93ea75383e4cfa090c396ea49ae6114d9e74"
+    },
+    {
+      "path": ".github/skills/token-burn-monitoring/references/monitoring.md",
+      "size": 2118,
+      "sha256": "245ffa0d55b67d9c4a82260bc1524873ae4b3af7c0908ce6c0f5bf44c342cf3d"
+    },
+    {
+      "path": ".github/skills/token-burn-monitoring/SKILL.md",
+      "size": 1453,
+      "sha256": "5ed0a22e2d3e846abc216d7184271eaab9e40a5793b41ca58c8b35119565fd66"
+    },
+    {
+      "path": ".github/skills/token-spend-tracking/fixtures/ledger.json",
+      "size": 308,
+      "sha256": "6909111d87f9ec653da106256a31411aacb91990ae743d5176a5e86cbe56d4a8"
+    },
+    {
+      "path": ".github/skills/token-spend-tracking/references/accounting.md",
+      "size": 2628,
+      "sha256": "7e121d3b1b30e161ad78c97e94cd25b3ba4273ac5700226c1f78c7776dd2d0b0"
+    },
+    {
+      "path": ".github/skills/token-spend-tracking/scripts/spend_report.py",
+      "size": 8743,
+      "sha256": "865779e53aa2188bd46530f575f5f709f31979c8e13bac75c5220cdbb736954b"
+    },
+    {
+      "path": ".github/skills/token-spend-tracking/scripts/test_spend_report.py",
+      "size": 4291,
+      "sha256": "3a3d2c1178a208659f9b4ed69930f47ae91d57a21c9cc2778424fcb3fbda2f7f"
+    },
+    {
+      "path": ".github/skills/token-spend-tracking/SKILL.md",
+      "size": 1875,
+      "sha256": "d68b77476b1207ca8a9628fe915cd020374f31b1c3d9886f9108b35139252b85"
+    },
+    {
+      "path": ".github/workflows/ai-teammate.yml",
+      "size": 7044,
+      "sha256": "351b503e71f4ef4be21a33ebb9151556d0d6de75c0e1ff81c58b1e73eb1ea35d"
+    },
+    {
+      "path": ".github/workflows/convert-issue.yml",
+      "size": 11892,
+      "sha256": "37f2cd014f4b5d61de8ffcf8512b428cc4a2eac01edc34c005bb241f8bd5ebba"
+    },
+    {
+      "path": ".github/workflows/fa-universal.yml",
+      "size": 2784,
+      "sha256": "b5b4bc2358780c74ee20a73d6a78feb871fcfca8b92129b5ddeff350fa9520bc"
+    },
+    {
+      "path": ".github/workflows/knab-jira-rework-signal.yml",
+      "size": 4440,
+      "sha256": "556a3c91d53edf5b7f5f8edebb67d5fb68368c58af9b3a789b2730072e881b1e"
+    },
+    {
+      "path": ".github/workflows/knab-jira-sm.yml",
+      "size": 5711,
+      "sha256": "cd6fcfeea04c0ae542079a1648c37b5e636af74b219c3142d02b409fd3837074"
+    },
+    {
+      "path": ".github/workflows/knab-jira-teammate.yml",
+      "size": 11543,
+      "sha256": "7d15c31bc22dead34cfe60436213836b63f311399e8a4c938fb6774b85e75bcc"
+    },
+    {
+      "path": ".github/workflows/machine-merge.yml",
+      "size": 1604,
+      "sha256": "0404ff55106284e50bdd7661c8c541c614453db1d0bc9aada7a8ff6401a08ae2"
+    },
+    {
+      "path": ".github/workflows/machine-sm.yml",
+      "size": 3684,
+      "sha256": "c87bd9db2b35a08a0e96c78fcd6de0f296f5d18823304a356e02f347ac4c4ddc"
+    },
+    {
+      "path": ".github/workflows/merge-trigger.yml",
+      "size": 1150,
+      "sha256": "508bab206e30c93346e79d4bc2347ac816d63bf9eee5d9234246a5e2c858acdf"
+    },
+    {
+      "path": ".github/workflows/sm-kicker.yml",
+      "size": 1470,
+      "sha256": "dc8435a40165f7bb8e4d1119a4d3acb0951b21a1097ec1abdfbbb6d85d18366a"
+    },
+    {
+      "path": ".gitignore",
+      "size": 578,
+      "sha256": "0f5ecd1c5411d0be29464763ed4ffcfcaf12feb1e88363bdc94cc05c9619046e"
+    },
+    {
+      "path": "conversion.profile.yaml",
+      "size": 4475,
+      "sha256": "1ded7ce91c01c5e05e3e6756207cfc03c458e29d12f651d17000d21a7c8d8c00"
+    },
+    {
+      "path": "docker-compose.yml",
+      "size": 170,
+      "sha256": "0a430a14408be99a9358f53397ad12a10bf03614a082832b9cba7f5b9b953116"
+    },
+    {
+      "path": "package-lock.json",
+      "size": 35448,
+      "sha256": "c033f904c0747f16b32fa7554c28f235d9fd1c106efa235138c3a43e79c26e4a"
+    },
+    {
+      "path": "package.json",
+      "size": 335,
+      "sha256": "d3d968723effbe9b34610df65c37d85056ef55ed357efc8bc95a023fac5d0bf5"
+    },
+    {
+      "path": "README.md",
+      "size": 4267,
+      "sha256": "b795b022d63a2df3beed8bb20f7243112ece5c4562410a24d95a68777e21709f"
+    },
+    {
+      "path": "src/app.js",
+      "size": 2167,
+      "sha256": "a18f3ead0bcf61455f0329b8317f8d5e3bb0455b9af5807ab11e227884c249fd"
+    },
+    {
+      "path": "src/db.js",
+      "size": 2336,
+      "sha256": "4176b21f5c81f0bdfcfb73554c3c47b71ed960c10fc8a0e9ecab7a256ae094b0"
+    },
+    {
+      "path": "src/errors.js",
+      "size": 303,
+      "sha256": "365532d0dd320f07d53d0a9b0c08071ffed2d62b50fb79ce36b91409db50643a"
+    },
+    {
+      "path": "src/records.js",
+      "size": 1243,
+      "sha256": "c64e9ef8e6ff614d298b9ebe1efc15b53a90ced4d1128f733264d5871bc4ea86"
+    },
+    {
+      "path": "src/reset.js",
+      "size": 96,
+      "sha256": "9712634f646ebf042c4702bb78305d9e961b4df571e458f9d7d69988e502ebac"
+    },
+    {
+      "path": "src/routes/buyers.js",
+      "size": 1764,
+      "sha256": "dc125063cf5399ec75b5ee0a1b13e8227fd10a8b5ec0ccfbeac256d8504d50a9"
+    },
+    {
+      "path": "src/routes/categories.js",
+      "size": 665,
+      "sha256": "d55ead441754221fb30199361f513ff4c8796f8d0900c4b02431da183eb95305"
+    },
+    {
+      "path": "src/routes/coupons.js",
+      "size": 759,
+      "sha256": "f930328f23e1aa4ea416dcf71e0062fd77dde61bb9abaedc95f80421c8b16c6e"
+    },
+    {
+      "path": "src/routes/inventory.js",
+      "size": 852,
+      "sha256": "2809a10d3a3658616f92a6a8e8e9743c750d175566fc7d54acce5e0ed541bed1"
+    },
+    {
+      "path": "src/routes/orders.js",
+      "size": 2882,
+      "sha256": "3f9c765ddf193dd6d6b9ca4854e9239ca5340ad56a986b5f83fb7d5de1b1b0b0"
+    },
+    {
+      "path": "src/routes/products.js",
+      "size": 2463,
+      "sha256": "8a0aa3b816821b15624a6ff3d286946ad17195226237ecf1a41cf45b1d26e0ac"
+    },
+    {
+      "path": "src/routes/promotions.js",
+      "size": 1498,
+      "sha256": "41a5c231dfa980f9316f007d6b527ec809875bceb37b5d1d8d55bed448d2be2f"
+    },
+    {
+      "path": "src/routes/purchases.js",
+      "size": 1674,
+      "sha256": "a51147986249c8dae2b5f0ef5eac46e832efcaa32c5aa9bd159af7661750164f"
+    },
+    {
+      "path": "src/routes/reports.js",
+      "size": 1475,
+      "sha256": "35f1a613d13a63a3f22371de0c8f4ada084032a4a06afbc725c00ad6e55c637d"
+    },
+    {
+      "path": "src/routes/stores.js",
+      "size": 1212,
+      "sha256": "4be4bbab1c49ccb54786d8325c7060cc8f48cd0402373ceac10b59036a724a49"
+    },
+    {
+      "path": "src/routes/tickets.js",
+      "size": 3627,
+      "sha256": "2f1073dc982dc8774a9e09ed50cc8a7e162a27a3b7484162004195055364830f"
+    },
+    {
+      "path": "src/schema.sql",
+      "size": 5026,
+      "sha256": "42c6b810ce870289af89dcab820ee28c7d21e40d9d991a4c4ac143cedc4b1d59"
+    },
+    {
+      "path": "src/server.js",
+      "size": 397,
+      "sha256": "b4488f0b239ca27eb7fc79a79b42e93037761e66f919524c717edd27d7206e9a"
+    },
+    {
+      "path": "src/services/inventory.js",
+      "size": 2097,
+      "sha256": "36e9d978fde1f9a161d16e490ca34332a9390424829b2120b4ebf29f6205ce7d"
+    },
+    {
+      "path": "src/services/loyalty.js",
+      "size": 2120,
+      "sha256": "2911658eb9eb6a1f5f81d7d562c1f931d140b796a6fe56ae856122220711da19"
+    },
+    {
+      "path": "src/services/orders.js",
+      "size": 7768,
+      "sha256": "36dca8bdace6c31a716b787006324acbcc421555ad363610b12cc73bfb79b0aa"
+    },
+    {
+      "path": "src/services/pricing.js",
+      "size": 2366,
+      "sha256": "6fd6af5029b9fcf04fb4ba88f31a47e219540dc22b7406d78ce7a663bd79d119"
+    },
+    {
+      "path": "src/validation.js",
+      "size": 2134,
+      "sha256": "c9124553e3d90e32c413eea12ae2f8acb545735c2e161a969e4664dcc3f17a1e"
+    },
+    {
+      "path": "test/api.test.js",
+      "size": 8452,
+      "sha256": "98ab298b812fa04253000240e5d6680ce684936a8864972bbe35f8c787280a01"
+    },
+    {
+      "path": "test/helpers.js",
+      "size": 1700,
+      "sha256": "db50edc343c62de872d8fb7d30d150e352cecce49bb45bd5e47c654143d27361"
+    },
+    {
+      "path": "test/pricing.test.js",
+      "size": 2200,
+      "sha256": "a1d6ea893bd2f3ed37c97f0738898586722e29888d6e086c8244b1c5ca37cf22"
+    },
+    {
+      "path": "test/store.test.js",
+      "size": 12204,
+      "sha256": "e08b51edcb1d9827e77be6eede1984602bac2ac2c4680a159e6a99e58db83153"
+    }
+  ]
+}

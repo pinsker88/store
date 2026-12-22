@@ -1,0 +1,10 @@
+{
+  "unit_id": "categories.entity",
+  "criteria": [
+    {"id":"AC1","priority":"must","given":"the categories table contract","when":"a category row is mapped","then":"id is a generated-always bigint primary key","refs":["categories","id","identity"],"covered_by":null},
+    {"id":"AC2","priority":"must","given":"the categories table contract","when":"a category row is persisted","then":"name is required text and remains uniquely constrained","refs":["categories","name","categories_name_key"],"covered_by":null},
+    {"id":"AC3","priority":"must","given":"a category row is read from PostgreSQL","when":"its fields are exposed","then":"the id and name values are preserved without schema changes","refs":["categories","id","name"],"covered_by":null}
+  ],
+  "dropped": [],
+  "error": null
+}

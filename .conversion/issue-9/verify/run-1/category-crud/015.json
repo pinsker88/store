@@ -1,0 +1,8 @@
+{
+ "tag": "edge",
+ "request": "DELETE /categories/3",
+ "note": "foreign-key delete conflict",
+ "status": 204,
+ "headers": {},
+ "body": ""
+}

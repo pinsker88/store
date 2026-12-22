@@ -1,0 +1,153 @@
+{
+  "slice": "issue-9",
+  "source": "node-spring",
+  "target": "services/target/store-java",
+  "scope": [
+    "src/routes/categories.js"
+  ],
+  "units": [
+    {
+      "id": "node.categories.router",
+      "path": "src/routes/categories.js",
+      "kind": "controller",
+      "exports": ["default categoriesRouter(db)"],
+      "imports": {
+        "internal": ["src/records.js", "src/validation.js"],
+        "external": ["express"]
+      },
+      "facts": {
+        "kinds": ["controller", "repository"],
+        "features": ["sql", "validation"],
+        "mountPrefix": "/categories",
+        "routes": [
+          {
+            "method": "GET",
+            "path": "/categories",
+            "pathParams": [],
+            "queryParams": [],
+            "headers": [],
+            "body": null,
+            "success": {"status": 200, "body": "Category[]"}
+          },
+          {
+            "method": "POST",
+            "path": "/categories",
+            "pathParams": [],
+            "queryParams": [],
+            "headers": [],
+            "body": {"name": "string"},
+            "success": {"status": 201, "body": "Category"}
+          },
+          {
+            "method": "DELETE",
+            "path": "/categories/:id",
+            "pathParams": ["id"],
+            "queryParams": [],
+            "headers": [],
+            "body": null,
+            "success": {"status": 204, "body": "empty"}
+          }
+        ],
+        "errorBody": {"error": "string"},
+        "statusCodes": [200, 201, 204, 400, 404, 409, 500]
+      },
+      "depends_on": ["node.records", "node.validation", "node.db", "node.app", "node.errors", "schema.categories"]
+    },
+    {
+      "id": "node.records",
+      "path": "src/records.js",
+      "kind": "external-unit",
+      "exports": ["parseId", "findById", "lookup", "remove"],
+      "imports": {"internal": ["src/errors.js"], "external": []},
+      "facts": {"kinds": ["service"], "features": ["sql"], "usedByCategory": ["parseId", "findById", "remove"]},
+      "depends_on": ["node.errors"]
+    },
+    {
+      "id": "node.validation",
+      "path": "src/validation.js",
+      "kind": "external-unit",
+      "exports": ["requireBody", "requireString", "requireInt", "requireId", "requireOneOf", "requireDate", "optional", "queryInt"],
+      "imports": {"internal": ["src/errors.js"], "external": []},
+      "facts": {"kinds": ["middleware"], "features": ["validation"], "usedByCategory": ["requireBody", "requireString"]},
+      "depends_on": ["node.errors"]
+    },
+    {
+      "id": "node.db",
+      "path": "src/db.js",
+      "kind": "external-unit",
+      "exports": ["createDb"],
+      "imports": {"internal": ["src/schema.sql"], "external": ["pg", "node:fs/promises"]},
+      "facts": {
+        "kinds": ["repository"],
+        "features": ["sql", "env"],
+        "env": {"DATABASE_URL": "postgres://store:store@localhost:5432/store"},
+        "usedByCategory": ["many", "insert", "tx"],
+        "sqlMethods": ["many", "one", "insert", "update"]
+      },
+      "depends_on": ["schema.categories"]
+    },
+    {
+      "id": "node.app",
+      "path": "src/app.js",
+      "kind": "global",
+      "exports": ["createApp"],
+      "imports": {
+        "internal": ["src/routes/categories.js", "src/errors.js", "src/routes/*.js"],
+        "external": ["express"]
+      },
+      "facts": {
+        "kinds": ["global", "module"],
+        "features": ["validation", "env"],
+        "middleware": ["express.json()", "mount /categories", "not-found handler", "global error handler"]
+      },
+      "depends_on": ["node.categories.router", "node.errors"]
+    },
+    {
+      "id": "node.errors",
+      "path": "src/errors.js",
+      "kind": "global",
+      "exports": ["HttpError", "badRequest", "notFound", "conflict"],
+      "imports": {"internal": [], "external": []},
+      "facts": {"kinds": ["global"], "features": []},
+      "depends_on": []
+    },
+    {
+      "id": "node.server",
+      "path": "src/server.js",
+      "kind": "module",
+      "exports": [],
+      "imports": {"internal": ["src/app.js", "src/db.js", "src/services/orders.js"], "external": []},
+      "facts": {
+        "kinds": ["module"],
+        "features": ["env"],
+        "env": {"PORT": "3000"}
+      },
+      "depends_on": ["node.app", "node.db"]
+    },
+    {
+      "id": "schema.categories",
+      "path": "src/schema.sql",
+      "kind": "entity",
+      "exports": [],
+      "imports": {"internal": [], "external": []},
+      "facts": {
+        "kinds": ["entity"],
+        "features": ["sql"],
+        "table": "categories",
+        "columns": [
+          {"name": "id", "type": "bigint", "identity": "generated always", "nullable": false, "primaryKey": true},
+          {"name": "name", "type": "text", "nullable": false, "uniqueConstraint": "categories_name_key"}
+        ]
+      },
+      "depends_on": []
+    }
+  ],
+  "skipped": [
+    {"path": "test/store.test.js", "kind": "test", "reason": "test evidence only; not a conversion unit"},
+    {"path": "test/helpers.js", "kind": "test", "reason": "test infrastructure; not a conversion unit"}
+  ],
+  "openQuestions": [
+    "No live PostgreSQL introspection was performed; table facts come from src/schema.sql.",
+    "No category-specific tests are isolated; category behavior is covered in promotions and delete-in-use tests."
+  ]
+}

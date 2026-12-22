@@ -1,0 +1,12 @@
+{
+ "tag": "edge",
+ "request": "POST /categories",
+ "note": "duplicate category name",
+ "status": 409,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "error": "Category already exists"
+ }
+}

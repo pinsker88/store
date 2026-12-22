@@ -1,0 +1,219 @@
+{
+  "thresholds": {
+    "min": 0.9,
+    "reject": 0.85
+  },
+  "overall": {
+    "lines": {
+      "covered": 219,
+      "total": 230,
+      "ratio": 0.9522
+    },
+    "branches": {
+      "covered": 135,
+      "total": 144,
+      "ratio": 0.9375
+    },
+    "worst": 0.9375,
+    "band": "met"
+  },
+  "below_target": [
+    {
+      "file": "com/example/store/dto/CreateCategoryRequest.java",
+      "lines": {
+        "covered": 0,
+        "total": 1,
+        "ratio": 0
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "ratio": null
+      },
+      "worst": 0,
+      "band": "soft-rejected"
+    },
+    {
+      "file": "com/example/store/service/CategoryService.java",
+      "lines": {
+        "covered": 43,
+        "total": 48,
+        "ratio": 0.8958
+      },
+      "branches": {
+        "covered": 28,
+        "total": 30,
+        "ratio": 0.9333
+      },
+      "worst": 0.8958,
+      "band": "below-target"
+    }
+  ],
+  "files": [
+    {
+      "file": "com/example/store/config/DatabaseConfiguration.java",
+      "lines": {
+        "covered": 66,
+        "total": 68,
+        "ratio": 0.9706
+      },
+      "branches": {
+        "covered": 48,
+        "total": 52,
+        "ratio": 0.9231
+      },
+      "worst": 0.9231,
+      "band": "met"
+    },
+    {
+      "file": "com/example/store/dto/CategoryResponse.java",
+      "lines": {
+        "covered": 1,
+        "total": 1,
+        "ratio": 1
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "ratio": null
+      },
+      "worst": 1,
+      "band": "met"
+    },
+    {
+      "file": "com/example/store/dto/CreateCategoryRequest.java",
+      "lines": {
+        "covered": 0,
+        "total": 1,
+        "ratio": 0
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "ratio": null
+      },
+      "worst": 0,
+      "band": "soft-rejected"
+    },
+    {
+      "file": "com/example/store/entity/Category.java",
+      "lines": {
+        "covered": 8,
+        "total": 8,
+        "ratio": 1
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "ratio": null
+      },
+      "worst": 1,
+      "band": "met"
+    },
+    {
+      "file": "com/example/store/service/CategoryConflictException.java",
+      "lines": {
+        "covered": 2,
+        "total": 2,
+        "ratio": 1
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "ratio": null
+      },
+      "worst": 1,
+      "band": "met"
+    },
+    {
+      "file": "com/example/store/service/CategoryNotFoundException.java",
+      "lines": {
+        "covered": 2,
+        "total": 2,
+        "ratio": 1
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "ratio": null
+      },
+      "worst": 1,
+      "band": "met"
+    },
+    {
+      "file": "com/example/store/service/CategoryService.java",
+      "lines": {
+        "covered": 43,
+        "total": 48,
+        "ratio": 0.8958
+      },
+      "branches": {
+        "covered": 28,
+        "total": 30,
+        "ratio": 0.9333
+      },
+      "worst": 0.8958,
+      "band": "below-target"
+    },
+    {
+      "file": "com/example/store/web/CategoryController.java",
+      "lines": {
+        "covered": 77,
+        "total": 80,
+        "ratio": 0.9625
+      },
+      "branches": {
+        "covered": 53,
+        "total": 56,
+        "ratio": 0.9464
+      },
+      "worst": 0.9464,
+      "band": "met"
+    },
+    {
+      "file": "com/example/store/web/CategoryExceptionHandler.java",
+      "lines": {
+        "covered": 20,
+        "total": 20,
+        "ratio": 1
+      },
+      "branches": {
+        "covered": 6,
+        "total": 6,
+        "ratio": 1
+      },
+      "worst": 1,
+      "band": "met"
+    }
+  ],
+  "crap": {
+    "max": 8,
+    "note": "indication from JaCoCo complexity and instruction coverage; the project approved measurement decides",
+    "methods": [
+      {
+        "class": "com/example/store/web/CategoryController",
+        "method": "create",
+        "line": 56,
+        "complexity": 20,
+        "coverage": 0.9657,
+        "crap": 20.0161
+      },
+      {
+        "class": "com/example/store/config/DatabaseConfiguration",
+        "method": "dataSource",
+        "line": 30,
+        "complexity": 13,
+        "coverage": 0.9832,
+        "crap": 13.0008
+      },
+      {
+        "class": "com/example/store/config/DatabaseConfiguration",
+        "method": "toJdbcUrl",
+        "line": 76,
+        "complexity": 9,
+        "coverage": 0.9293,
+        "crap": 9.0286
+      }
+    ]
+  }
+}

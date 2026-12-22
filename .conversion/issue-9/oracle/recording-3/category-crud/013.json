@@ -1,0 +1,14 @@
+{
+ "tag": "core",
+ "request": "POST /stores",
+ "note": "create synthetic store",
+ "status": 201,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "id": 1,
+  "name": "ORACLE_STORE_4b81",
+  "location": "Synthetic Lab"
+ }
+}

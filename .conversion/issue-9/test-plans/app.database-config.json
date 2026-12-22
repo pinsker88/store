@@ -1,0 +1,43 @@
+{
+  "unit_id": "app.database-config",
+  "criteria": [
+    {
+      "id": "AC1",
+      "priority": "must",
+      "given": "DATABASE_URL uses the source application's postgres:// convention",
+      "when": "the PostgreSQL DataSource is configured",
+      "then": "the connection uses the equivalent JDBC PostgreSQL URL and preserves the supplied credentials, host, port, and database",
+      "refs": ["connectionString", "DATABASE_URL"],
+      "covered_by": null
+    },
+    {
+      "id": "AC2",
+      "priority": "must",
+      "given": "DATABASE_URL and an explicit JDBC_DATABASE_URL are both available",
+      "when": "the application DataSource is configured",
+      "then": "JDBC_DATABASE_URL takes precedence; for integration tests TEST_JDBC_URL or a dynamically supplied Spring database URL takes precedence over either application default so a scratch or Testcontainers database is not replaced",
+      "refs": ["connectionString", "DATABASE_URL"],
+      "covered_by": null
+    },
+    {
+      "id": "AC3",
+      "priority": "must",
+      "given": "PORT is absent or set to a valid port",
+      "when": "the application server starts",
+      "then": "it listens on PORT when supplied and otherwise uses the source default 3000",
+      "refs": ["PORT", "port"],
+      "covered_by": null
+    },
+    {
+      "id": "AC4",
+      "priority": "should",
+      "given": "DATABASE_URL is unset",
+      "when": "the application DataSource is configured",
+      "then": "the source-compatible local PostgreSQL default remains usable unless a higher-precedence JDBC or test database URL is supplied",
+      "refs": ["connectionString", "DATABASE_URL"],
+      "covered_by": null
+    }
+  ],
+  "dropped": [],
+  "error": null
+}

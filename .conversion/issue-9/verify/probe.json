@@ -1,0 +1,134 @@
+{
+ "at": "2026-12-22T16:09:21Z",
+ "target_digest": "51cb3201ae2ac9c860f774a6ff1af1030a784a59626d9966b0a500bd6df33354",
+ "total": 43,
+ "failures": [
+  {
+   "id": "probe/query brackets",
+   "differences": [
+    "status: 200 != 400",
+    "header content-type: 'application/json' != 'text/html'",
+    "$body: type list != str"
+   ]
+  },
+  {
+   "id": "probe/query braces",
+   "differences": [
+    "status: 200 != 400",
+    "header content-type: 'application/json' != 'text/html'",
+    "$body: type list != str"
+   ]
+  },
+  {
+   "id": "probe/query pipe",
+   "differences": [
+    "status: 200 != 400",
+    "header content-type: 'application/json' != 'text/html'",
+    "$body: type list != str"
+   ]
+  },
+  {
+   "id": "probe/query angle",
+   "differences": [
+    "status: 200 != 400",
+    "header content-type: 'application/json' != 'text/html'",
+    "$body: type list != str"
+   ]
+  },
+  {
+   "id": "probe/query utf8",
+   "differences": [
+    "header content-type: missing in baseline",
+    "$body: '' != '<!doctype html><html lang=\"en\"><head><title>HTTP Status 400 \u2013 Bad Request</title><style type=\"text/css\">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 400 \u2013 Bad Request</h1></body></html>'"
+   ]
+  },
+  {
+   "id": "probe/query 10KB",
+   "differences": [
+    "status: 200 != 400",
+    "header content-type: 'application/json' != 'text/html'",
+    "$body: type list != str"
+   ]
+  },
+  {
+   "id": "probe/cookie 10KB",
+   "differences": [
+    "status: 200 != 400",
+    "header content-type: 'application/json' != 'text/html'",
+    "$body: type list != str"
+   ]
+  },
+  {
+   "id": "probe/cookie 15KB",
+   "differences": [
+    "status: 200 != 400",
+    "header content-type: 'application/json' != 'text/html'",
+    "$body: type list != str"
+   ]
+  },
+  {
+   "id": "probe/150 headers",
+   "differences": [
+    "status: 200 != 400",
+    "header content-type: 'application/json' != 'text/html'",
+    "$body: type list != str"
+   ]
+  },
+  {
+   "id": "probe/host with underscore",
+   "differences": [
+    "status: 200 != 400",
+    "header content-type: 'application/json' != 'text/html'",
+    "$body: type list != str"
+   ]
+  },
+  {
+   "id": "probe/accept text/html",
+   "differences": [
+    "status: 200 != 406",
+    "header content-type: 'application/json' != 'text/html'",
+    "$body: type list != str"
+   ]
+  },
+  {
+   "id": "probe/accept application/xml",
+   "differences": [
+    "status: 200 != 406",
+    "header content-type: missing in candidate",
+    "$body: type list != str"
+   ]
+  },
+  {
+   "id": "probe/accept foo",
+   "differences": [
+    "status: 200 != 500",
+    "header content-type: missing in candidate",
+    "$body: type list != str"
+   ]
+  },
+  {
+   "id": "probe/cors preflight",
+   "differences": [
+    "status: 200 != 403",
+    "header content-type: missing in candidate",
+    "$body: 'GET, HEAD, POST' != 'Invalid CORS request'"
+   ]
+  },
+  {
+   "id": "probe/upper case path",
+   "differences": [
+    "status: 200 != 404",
+    "$body: type list != dict"
+   ]
+  },
+  {
+   "id": "probe/path /error",
+   "differences": [
+    "status: 404 != 500",
+    "$body.error: 'Route not found' != 'None'",
+    "$body.status: missing in baseline",
+    "$body.timestamp: missing in baseline"
+   ]
+  }
+ ]
+}

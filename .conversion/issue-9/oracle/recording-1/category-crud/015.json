@@ -1,0 +1,12 @@
+{
+ "tag": "edge",
+ "request": "DELETE /categories/3",
+ "note": "foreign-key delete conflict",
+ "status": 409,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "error": "Category is in use and cannot be deleted"
+ }
+}

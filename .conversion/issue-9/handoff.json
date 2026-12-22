@@ -1,0 +1,22 @@
+{
+  "files": [
+    {"path": "src/routes/stores.js", "reason": "Other backend route; mounted by src/app.js and out of scope"},
+    {"path": "src/routes/products.js", "reason": "Other backend route; category is referenced but route itself is out of scope"},
+    {"path": "src/routes/inventory.js", "reason": "Other backend route; out of scope"},
+    {"path": "src/routes/buyers.js", "reason": "Other backend route; out of scope"},
+    {"path": "src/routes/purchases.js", "reason": "Other backend route; out of scope"},
+    {"path": "src/routes/promotions.js", "reason": "Other backend route; category is referenced but route itself is out of scope"},
+    {"path": "src/routes/coupons.js", "reason": "Other backend route; out of scope"},
+    {"path": "src/routes/orders.js", "reason": "Other backend route; out of scope"},
+    {"path": "src/routes/tickets.js", "reason": "Other backend route; out of scope"},
+    {"path": "src/routes/reports.js", "reason": "Other backend route; out of scope"},
+    {"path": "src/app.js", "reason": "Shared app composition and global middleware/error context; external-unit"},
+    {"path": "src/server.js", "reason": "Shared entry-point context; scaffold owns the target entry point"},
+    {"path": "src/db.js", "reason": "Shared database abstraction used by category routes; external-unit"},
+    {"path": "src/records.js", "reason": "Shared category dependency for id lookup and delete behavior"},
+    {"path": "src/validation.js", "reason": "Shared category body validation dependency"},
+    {"path": "src/errors.js", "reason": "Shared HTTP error types and global error mapping"},
+    {"path": "src/schema.sql", "reason": "Shared PostgreSQL schema fact source; category table context"}
+  ],
+  "packages": ["express", "pg"]
+}

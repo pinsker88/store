@@ -1,0 +1,19 @@
+{
+ "tag": "core",
+ "request": "POST /products",
+ "note": "create product referencing category",
+ "status": 201,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "id": 1,
+  "storeId": 1,
+  "name": "ORACLE_PRODUCT_1d55",
+  "priceCents": 125,
+  "stock": 3,
+  "sku": "ORACLE-SKU-1d55",
+  "categoryId": 3,
+  "reorderLevel": 0
+ }
+}

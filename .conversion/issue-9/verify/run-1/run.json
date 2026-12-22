@@ -1,0 +1,1 @@
+{"of": "target", "cmd": "java -jar services/target/store-java/build/libs/store-java-0.1.0.jar", "target_digest": "de973a92efe326ddca138bf9cd0325a9dcffc375ef61cf29b0135ac689c5cf32"}

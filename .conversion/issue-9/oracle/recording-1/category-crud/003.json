@@ -1,0 +1,15 @@
+{
+ "tag": "core",
+ "request": "GET /categories",
+ "note": "list containing created category",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": [
+  {
+   "id": 1,
+   "name": "ORACLE_CATEGORY_ACCEPT_7f3a"
+  }
+ ]
+}

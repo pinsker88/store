@@ -1,0 +1,10 @@
+{
+ "tag": "core",
+ "request": "GET /categories",
+ "note": "empty category list",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": []
+}

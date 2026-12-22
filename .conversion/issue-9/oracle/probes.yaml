@@ -1,0 +1,42 @@
+probes:
+  - id: categories-list-empty
+    method: GET
+    path: /categories
+  - id: categories-create-valid
+    method: POST
+    path: /categories
+    body: {"name":"ORACLE_CATEGORY_ACCEPT_7f3a"}
+  - id: categories-list-after-create
+    method: GET
+    path: /categories
+  - id: categories-create-duplicate
+    method: POST
+    path: /categories
+    body: {"name":"ORACLE_CATEGORY_ACCEPT_7f3a"}
+  - id: categories-create-empty
+    method: POST
+    path: /categories
+    body: {}
+  - id: categories-create-malformed-json
+    method: POST
+    path: /categories
+    body: "{bad"
+  - id: categories-create-non-object
+    method: POST
+    path: /categories
+    body: []
+  - id: categories-delete-malformed-id
+    method: DELETE
+    path: /categories/not-an-id
+  - id: categories-delete-missing-id
+    method: DELETE
+    path: /categories/999999
+  - id: categories-delete-valid
+    method: DELETE
+    path: /categories/1
+  - id: categories-delete-fk-conflict
+    method: DELETE
+    path: /categories/3
+  - id: unknown-route
+    method: GET
+    path: /categories/unknown-floor

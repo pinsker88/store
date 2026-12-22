@@ -1,0 +1,13 @@
+{
+ "tag": "core",
+ "request": "POST /categories",
+ "note": "create category used by product",
+ "status": 201,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "id": 3,
+  "name": "ORACLE_CATEGORY_CONFLICT_9c2e"
+ }
+}

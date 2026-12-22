@@ -1,0 +1,245 @@
+{
+  "scope": "Planned categories backend slice only; source scope is src/routes/categories.js. Other source resource groups are outside plan.json.",
+  "capture": {
+    "source_sql": "Static source-code analysis; no SQL statement log was captured during replay.",
+    "target_sql": "Described statically from CategoryRepository, CategoryService, entity mappings and Spring Data/JPA operations; no SQL logger capture was recorded.",
+    "frozen_contract": "14/14 in-scope exchanges passed, 0 differences.",
+    "expanded_probe": "27/43 matched; the 16 remaining differences are the needs_human server-policy items listed in decisions.md and probe.json.",
+    "quality": "Current quality artifacts report 59/59 tests passed and 95.22% lines / 93.75% branches."
+  },
+  "deterministic_checks": {
+    "mutating_endpoint_without_guard": {
+      "result": "POST and DELETE have no auth/authorization guard on either side.",
+      "risk": "The source has no such guard to drop. Target preserves the source's unauthenticated exposure; deployment perimeter/authentication remains an application-level concern."
+    },
+    "source_guards_dropped": "None identified for the category endpoints.",
+    "missing_or_added_endpoints": "None within the planned slice. Source and target both implement GET /categories, POST /categories, DELETE /categories/{id}, and the ordinary unmatched-route response.",
+    "sql_interpolation_or_concatenation": "No request-derived SQL is assembled by the target. Source db.js helpers interpolate table/column identifiers, but category callers pass fixed internal identifiers; record values are bound parameters.",
+    "update_or_delete_without_where": "No category UPDATE. Source category DELETE is constrained by id; target delete is by primary key.",
+    "select_star": "Source category list uses SELECT *. Existing categories schema contains only id and name, both needed by the response; no sensitive category columns are selected or returned.",
+    "sensitive_columns": "No password, token, secret, ssn or iban column is selected or returned in category operations.",
+    "destructive_migrations": "No destructive production migration found; Hibernate uses ddl-auto: validate. CategoryAcceptanceIT drops/recreates only schema quality_issue9 in TEST_JDBC_URL and drops it at teardown. The current quality evidence records that this pointed to the target scratch database, not the source database; this test setup is destructive if a future operator points TEST_JDBC_URL at an unintended database.",
+    "secrets": "No literal production secret found. Source and target have development fallback credentials store/store; production must override them."
+  },
+  "endpoints": [
+    {
+      "id": "categories.list",
+      "status": "both",
+      "source": {
+        "method": "GET",
+        "path": "/categories",
+        "handler": "src/app.js mount /categories -> src/routes/categories.js GET /",
+        "guards": [],
+        "request": "No body; query is ignored by the category handler.",
+        "response": "200 JSON array of {id,name}; generic 500 for unexpected database errors.",
+        "sql": [
+          {
+            "index": 1,
+            "statement": "select * from categories order by id",
+            "table": "categories",
+            "operation": "SELECT",
+            "columns": "*",
+            "risk": "Constant SQL; current table contains only id and name, both required by the response."
+          }
+        ]
+      },
+      "target": {
+        "method": "GET",
+        "path": "/categories",
+        "handler": "CategoryController.list -> CategoryService.list -> CategoryRepository.findAllByOrderByIdAsc",
+        "guards": [],
+        "request": "No body; query is ignored by the category handler.",
+        "response": "200 JSON array of CategoryResponse {id,name}; ordinary unexpected failure maps to generic 500. Spring content negotiation/server policy may produce other responses on listed expanded probes.",
+        "sql": [
+          {
+            "index": 1,
+            "statement": "Spring Data generated SELECT of mapped categories ordered by id",
+            "table": "categories",
+            "operation": "SELECT",
+            "columns": [
+              "id",
+              "name"
+            ],
+            "risk": "Derived from a fixed repository method; no request-controlled SQL fragments or sensitive columns."
+          }
+        ]
+      }
+    },
+    {
+      "id": "categories.create",
+      "status": "both",
+      "source": {
+        "method": "POST",
+        "path": "/categories",
+        "handler": "src/app.js express.json() -> categoriesRouter POST /",
+        "guards": [],
+        "request": "Express body-parser JSON parsing then object body with nonblank string name; extra fields ignored.",
+        "response": "201 on create; 400 validation/malformed JSON; parser 400/413/415 errors are mapped to client error responses; 409 duplicate name; generic 500 otherwise.",
+        "sql": [
+          {
+            "index": 1,
+            "statement": "insert into categories (name) values ($1) returning *",
+            "table": "categories",
+            "operation": "INSERT",
+            "columns": [
+              "name"
+            ],
+            "risk": "Name is a bound value. Table/column identifiers are fixed by the internal caller. Unique constraint enforces name uniqueness."
+          }
+        ]
+      },
+      "target": {
+        "method": "POST",
+        "path": "/categories",
+        "handler": "CategoryController.create -> CategoryService.create -> CategoryRepository.saveAndFlush",
+        "guards": [],
+        "request": "Controller reads raw bytes, validates JSON media type and request framing, accepts declared UTF-prefixed charsets, optionally inflates identity/gzip/deflate, then validates name. Reads are bounded at 1 MiB on the wire and the decoded body is limited to 100 KiB.",
+        "response": "201 on create; 400 validation/malformed JSON; 409 duplicate name; generic 500 otherwise. It returns 415 for unsupported charset/encoding and 413 above the decoded-body or wire cap. Valid Brotli remains unsupported; the separate 1 MiB compressed-wire cap is a documented needs_human difference.",
+        "sql": [
+          {
+            "index": 1,
+            "statement": "Spring Data generated INSERT into categories(name), retrieving generated identity",
+            "table": "categories",
+            "operation": "INSERT",
+            "columns": [
+              "name"
+            ],
+            "risk": "Generated parameterized SQL; unique constraint remains authoritative."
+          }
+        ]
+      },
+      "evidence": "review/evidence/categories.create-request-dto.md"
+    },
+    {
+      "id": "categories.delete",
+      "status": "both",
+      "source": {
+        "method": "DELETE",
+        "path": "/categories/{id}",
+        "handler": "categoriesRouter DELETE /:id -> records.remove",
+        "guards": [],
+        "request": "Path id must contain 1–15 decimal digits.",
+        "response": "204 empty on success; 404 malformed or absent id; 409 when a foreign key references the category; generic 500 otherwise.",
+        "sql": [
+          {
+            "index": 1,
+            "statement": "select id from categories where id = $1",
+            "table": "categories",
+            "operation": "SELECT",
+            "columns": [
+              "id"
+            ],
+            "risk": "Parameterized id lookup."
+          },
+          {
+            "index": 2,
+            "statement": "delete from categories where id = $1",
+            "table": "categories",
+            "operation": "DELETE",
+            "columns": [],
+            "risk": "Parameterized and constrained by id; FK violations become the documented 409."
+          }
+        ]
+      },
+      "target": {
+        "method": "DELETE",
+        "path": "/categories/{id}",
+        "handler": "CategoryController.delete -> CategoryService.delete -> CategoryRepository.findById/deleteById",
+        "guards": [],
+        "request": "Path id must match the target's 1–15 ASCII digit pattern.",
+        "response": "204 empty on success; 404 malformed or absent id; 409 on FK violation; generic 500 otherwise.",
+        "sql": [
+          {
+            "index": 1,
+            "statement": "Spring Data generated primary-key SELECT",
+            "table": "categories",
+            "operation": "SELECT",
+            "columns": [
+              "id",
+              "name"
+            ],
+            "risk": "Repository-generated primary-key lookup; no request-controlled SQL."
+          },
+          {
+            "index": 2,
+            "statement": "Spring Data deleteById internal primary-key SELECT before entity removal",
+            "table": "categories",
+            "operation": "SELECT",
+            "columns": [
+              "id",
+              "name"
+            ],
+            "risk": "Repository-generated lookup. CategoryService performs an earlier findById call, so the repository delete path can perform a second read before deletion."
+          },
+          {
+            "index": 3,
+            "statement": "Spring Data generated DELETE by primary key",
+            "table": "categories",
+            "operation": "DELETE",
+            "columns": [],
+            "risk": "Constrained by the category primary key; FK violation is translated to 409."
+          }
+        ]
+      }
+    },
+    {
+      "id": "categories.fallback",
+      "status": "both",
+      "source": {
+        "method": "ANY unmatched method/path",
+        "path": "Unmatched request after routers",
+        "handler": "src/app.js catch-all after resource routers",
+        "guards": [],
+        "request": "Unmatched request.",
+        "response": "404 JSON {error: Route not found}; parser errors may be handled before the catch-all.",
+        "sql": []
+      },
+      "target": {
+        "method": "ANY unmatched method/path",
+        "path": "Unmatched request",
+        "handler": "CategoryExceptionHandler for NoResourceFoundException and HttpRequestMethodNotSupportedException",
+        "guards": [],
+        "request": "Unmatched request.",
+        "response": "Ordinary unmatched route/method returns 404 JSON {error: Route not found}; `/error` and other listed embedded-server behavior remain different.",
+        "sql": []
+      }
+    }
+  ],
+  "code_findings": [
+    {
+      "endpoint_id": "categories.create",
+      "severity": "medium",
+      "category": "content-encoding",
+      "title": "Brotli-compressed JSON remains unsupported",
+      "detail": "Source body-parser inflates Brotli JSON; target returns 415 because only identity, gzip and deflate are supported. The recorded decision leaves this compatibility case needs_human.",
+      "proposed_fix": "Resolve the approved decoder/dependency decision and add a valid Brotli request probe before claiming content-encoding parity.",
+      "evidence": {
+        "source": "categories.controller:S8",
+        "target": "categories.controller:T8"
+      }
+    }
+  ],
+  "unprobed_encoding_note": "Source body-parser has a zstd branch only when the running Node zlib exposes createZstdDecompress. This review did not execute a runtime capability check; target does not support zstd. Treat active zstd parity as unprobed, not as a verified pass or an additional confirmed finding.",
+  "open_differential_risks": {
+    "status": "16 expanded HTTP differences remain needs_human server-policy risks; not claimed as parity and not suppressed by the 14/14 frozen contract result.",
+    "count": 16,
+    "items": [
+      "probe/query brackets",
+      "probe/query braces",
+      "probe/query pipe",
+      "probe/query angle",
+      "probe/query utf8",
+      "probe/query 10KB",
+      "probe/cookie 10KB",
+      "probe/cookie 15KB",
+      "probe/150 headers",
+      "probe/host with underscore",
+      "probe/accept text/html",
+      "probe/accept application/xml",
+      "probe/accept foo",
+      "probe/cors preflight",
+      "probe/upper case path",
+      "probe/path /error"
+    ]
+  }
+}

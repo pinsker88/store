@@ -1,0 +1,12 @@
+{
+ "tag": "edge",
+ "request": "POST /categories",
+ "note": "non-object body is rejected",
+ "status": 400,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "error": "Request body must be a JSON object"
+ }
+}

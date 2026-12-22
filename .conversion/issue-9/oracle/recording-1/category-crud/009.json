@@ -1,0 +1,12 @@
+{
+ "tag": "edge",
+ "request": "DELETE /categories/999999",
+ "note": "nonexistent category id",
+ "status": 404,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "error": "Not found"
+ }
+}
