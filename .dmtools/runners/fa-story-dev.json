@@ -1,0 +1,25 @@
+{
+  "parent": {
+    "path": "story_development@latest"
+  },
+  "params": {
+    "envVariables": {
+      "DEFAULT_TRACKER": "github",
+      "AI_AGENT_PROVIDER": "fa",
+      "FA_PROVIDER_TYPE": "dial",
+      "FA_PROVIDER_CONFIG": "{\"baseUrl\":\"https://ai-proxy.lab.epam.com\",\"model\":\"EPM-GPT-Natan_Pinsker_PERSONAL\",\"input\":[\"text\",\"image\"],\"apiKeyEnvVar\":\"DIAL_API_KEY\"}"
+    },
+    "inputJql": "",
+    "cliPromptsByTracker": {
+      "github": [
+        "pack:instructions/common/github_comment_format.md"
+      ]
+    },
+    "customParams": {
+      "targetRepository": {
+        "workingDir": ".",
+        "baseBranch": "main"
+      }
+    }
+  }
+}

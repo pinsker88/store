@@ -1,0 +1,25 @@
+{
+  "parent": {
+    "path": "pr_review@latest"
+  },
+  "merge": [
+    "params.cliPrompts"
+  ],
+  "params": {
+    "requireCliOutputFile": false,
+    "cleanupOutputsFolder": false,
+    "envVariables": {
+      "AI_AGENT_PROVIDER": "fa",
+      "FA_PROVIDER_TYPE": "dial",
+      "FA_PROVIDER_CONFIG": "{\"baseUrl\":\"https://ai-proxy.lab.epam.com\",\"model\":\"EPM-GPT-Natan_Pinsker_PERSONAL\",\"input\":[\"text\",\"image\"],\"apiKeyEnvVar\":\"DIAL_API_KEY\"}"
+    },
+    "inputJql": "",
+    "customParams": {
+      "allowApproveWithSuggestions": true,
+      "formalGithubReview": true
+    },
+    "cliPrompts": [
+      "pack:instructions/pr_review/review_verdict_rules.md"
+    ]
+  }
+}
