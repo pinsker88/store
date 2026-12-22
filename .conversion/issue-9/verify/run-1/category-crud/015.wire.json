@@ -1,0 +1,10 @@
+{
+ "tag": "wire",
+ "request": "DELETE /categories/3",
+ "note": "foreign-key delete conflict",
+ "status": 204,
+ "headers": {
+  "date": "Tue, 22 Dec 2026 14:35:58 GMT"
+ },
+ "body": ""
+}

@@ -1,0 +1,16 @@
+{
+ "tag": "wire",
+ "request": "GET /categories/unknown-floor",
+ "note": "unknown route behavior",
+ "status": 404,
+ "headers": {
+  "x-powered-by": "Express",
+  "content-length": "27",
+  "etag": "W/\"1b-772e0u4nrE48ogbR0KmKfSvrHUE\"",
+  "date": "Tue, 22 Dec 2026 14:02:13 GMT",
+  "connection": "keep-alive",
+  "keep-alive": "timeout=5",
+  "content-type": "application/json; charset=utf-8"
+ },
+ "body": "{\"error\":\"Route not found\"}"
+}

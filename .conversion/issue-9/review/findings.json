@@ -1,0 +1,13 @@
+{
+  "findings": [
+    {
+      "unit": "categories.controller",
+      "title": "Brotli-compressed JSON remains unsupported in the target",
+      "detail": "Source body-parser supports Content-Encoding: br and inflates it before JSON parsing. The target accepts identity, gzip and deflate only and returns 415 Invalid request for br. The recorded dependency decision leaves valid Brotli as needs_human; neither the frozen contract nor expanded probe exercised a valid Brotli body. Resolve the decoder/dependency policy and run a real Brotli request probe before claiming content-encoding parity.",
+      "severity": "medium",
+      "fixable": false,
+      "source": "S8",
+      "target": "T8"
+    }
+  ]
+}

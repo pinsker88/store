@@ -1,0 +1,12 @@
+{
+  "unit_id": "categories.repository",
+  "criteria": [
+    {"id":"AC1","priority":"must","given":"zero or more category rows","when":"the category list query runs","then":"categories are returned in ascending id order","refs":["many","categories","id"],"covered_by":null},
+    {"id":"AC2","priority":"must","given":"a valid category name","when":"the category insert runs","then":"the generated row, including its id and name, is returned","refs":["insert","categories","name"],"covered_by":null},
+    {"id":"AC3","priority":"must","given":"an existing category id","when":"the category delete runs","then":"the row is removed if no foreign key blocks deletion","refs":["remove","delete","id"],"covered_by":null},
+    {"id":"AC4","priority":"must","given":"a duplicate category name","when":"the insert violates the unique constraint","then":"the persistence conflict remains available for a 409 response","refs":["categories_name_key","insert","categories"],"covered_by":"promotions apply to their category and period"},
+    {"id":"AC5","priority":"must","given":"a category referenced by a product or promotion","when":"deletion is attempted","then":"the foreign-key result remains available for the 409 response","refs":["remove","delete","err","code"],"covered_by":"promotions apply to their category and period"}
+  ],
+  "dropped": [],
+  "error": null
+}

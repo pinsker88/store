@@ -1,0 +1,16 @@
+{
+ "tag": "wire",
+ "request": "POST /categories",
+ "note": "duplicate category name",
+ "status": 409,
+ "headers": {
+  "x-powered-by": "Express",
+  "content-length": "35",
+  "etag": "W/\"23-8CsW087v02vvlBWtfSO2hPB8srs\"",
+  "date": "Tue, 22 Dec 2026 14:02:13 GMT",
+  "connection": "keep-alive",
+  "keep-alive": "timeout=5",
+  "content-type": "application/json; charset=utf-8"
+ },
+ "body": "{\"error\":\"Category already exists\"}"
+}

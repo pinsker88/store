@@ -1,0 +1,13 @@
+{
+  "unit_id": "categories.global",
+  "criteria": [
+    {"id":"AC1","priority":"must","given":"malformed JSON is submitted","when":"the parser error reaches the app handler","then":"400 JSON contains error Malformed JSON","refs":["createApp","err","type","status"],"covered_by":null},
+    {"id":"AC2","priority":"must","given":"category request validation fails","when":"an HttpError reaches the handler","then":"the original 400 error message is returned as JSON","refs":["HttpError","err","message","json"],"covered_by":null},
+    {"id":"AC3","priority":"must","given":"a duplicate categories_name_key violation","when":"the database error reaches the handler","then":"409 JSON contains the category-already-exists error","refs":["UNIQUE_MESSAGES","categories_name_key","constraint","status"],"covered_by":"promotions apply to their category and period"},
+    {"id":"AC4","priority":"must","given":"an unrecognized 4xx error reaches the app handler","when":"the error status is in the client-error range","then":"the response uses the original invalid-request JSON body","refs":["err","status","json","createApp"],"covered_by":null},
+    {"id":"AC5","priority":"must","given":"an unknown category route","when":"the catch-all handler runs","then":"404 JSON contains error Route not found","refs":["notFound","createApp","json"],"covered_by":null},
+    {"id":"AC6","priority":"should","given":"an unexpected category error","when":"the app error handler cannot map it","then":"500 JSON contains error Internal server error","refs":["console","status","err","json"],"covered_by":null}
+  ],
+  "dropped": [],
+  "error": null
+}

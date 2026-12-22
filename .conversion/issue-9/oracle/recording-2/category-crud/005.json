@@ -1,0 +1,12 @@
+{
+ "tag": "edge",
+ "request": "POST /categories",
+ "note": "missing name is rejected",
+ "status": 400,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "error": "name must be a non-empty string"
+ }
+}

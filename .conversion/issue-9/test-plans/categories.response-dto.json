@@ -1,0 +1,10 @@
+{
+  "unit_id": "categories.response-dto",
+  "criteria": [
+    {"id":"AC1","priority":"must","given":"a persisted category","when":"the category list is returned","then":"the JSON contains the persisted id and name values","refs":["db","many","categories","id","name"],"covered_by":null},
+    {"id":"AC2","priority":"must","given":"a category list","when":"it is returned","then":"categories are ordered by id and each row retains its id and name","refs":["categories","id","name"],"covered_by":null},
+    {"id":"AC3","priority":"should","given":"a category with a generated id and name","when":"the create response is returned","then":"the response contains the inserted id and name","refs":["insert","categories","name"],"covered_by":null}
+  ],
+  "dropped": [],
+  "error": null
+}

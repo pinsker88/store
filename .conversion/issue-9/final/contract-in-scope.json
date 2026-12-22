@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "exchanges": [
+    {
+      "id": "categories-001-empty-category-list",
+      "request": {
+        "method": "GET",
+        "path": "/categories",
+        "query": "",
+        "headers": {}
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": []
+      }
+    },
+    {
+      "id": "categories-002-valid-category-create",
+      "request": {
+        "method": "POST",
+        "path": "/categories",
+        "query": "",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "name": "ORACLE_CATEGORY_ACCEPT_7f3a"
+        }
+      },
+      "response": {
+        "status": 201,
+        "content_type": "application/json",
+        "body": {
+          "id": 1,
+          "name": "ORACLE_CATEGORY_ACCEPT_7f3a"
+        }
+      }
+    },
+    {
+      "id": "categories-003-list-containing-created-category",
+      "request": {
+        "method": "GET",
+        "path": "/categories",
+        "query": "",
+        "headers": {}
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": [
+          {
+            "id": 1,
+            "name": "ORACLE_CATEGORY_ACCEPT_7f3a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "categories-004-duplicate-category-name",
+      "request": {
+        "method": "POST",
+        "path": "/categories",
+        "query": "",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "name": "ORACLE_CATEGORY_ACCEPT_7f3a"
+        }
+      },
+      "response": {
+        "status": 409,
+        "content_type": "application/json",
+        "body": {
+          "error": "Category already exists"
+        }
+      }
+    },
+    {
+      "id": "categories-005-missing-name-is-rejected",
+      "request": {
+        "method": "POST",
+        "path": "/categories",
+        "query": "",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {}
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "body": {
+          "error": "name must be a non-empty string"
+        }
+      }
+    },
+    {
+      "id": "categories-006-malformed-json-body",
+      "request": {
+        "method": "POST",
+        "path": "/categories",
+        "query": "",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{bad"
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "body": {
+          "error": "Malformed JSON"
+        }
+      }
+    },
+    {
+      "id": "categories-007-non-object-body-is-rejected",
+      "request": {
+        "method": "POST",
+        "path": "/categories",
+        "query": "",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": []
+      },
+      "response": {
+        "status": 400,
+        "content_type": "application/json",
+        "body": {
+          "error": "Request body must be a JSON object"
+        }
+      }
+    },
+    {
+      "id": "categories-008-malformed-category-id",
+      "request": {
+        "method": "DELETE",
+        "path": "/categories/not-an-id",
+        "query": "",
+        "headers": {}
+      },
+      "response": {
+        "status": 404,
+        "content_type": "application/json",
+        "body": {
+          "error": "Not found"
+        }
+      }
+    },
+    {
+      "id": "categories-009-nonexistent-category-id",
+      "request": {
+        "method": "DELETE",
+        "path": "/categories/999999",
+        "query": "",
+        "headers": {}
+      },
+      "response": {
+        "status": 404,
+        "content_type": "application/json",
+        "body": {
+          "error": "Not found"
+        }
+      }
+    },
+    {
+      "id": "categories-010-delete-created-category",
+      "request": {
+        "method": "DELETE",
+        "path": "/categories/1",
+        "query": "",
+        "headers": {}
+      },
+      "response": {
+        "status": 204,
+        "content_type": "",
+        "body": ""
+      }
+    },
+    {
+      "id": "categories-011-read-category-list-after-delete",
+      "request": {
+        "method": "GET",
+        "path": "/categories",
+        "query": "",
+        "headers": {}
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": []
+      }
+    },
+    {
+      "id": "categories-012-create-category-used-by-product",
+      "request": {
+        "method": "POST",
+        "path": "/categories",
+        "query": "",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "name": "ORACLE_CATEGORY_CONFLICT_9c2e"
+        }
+      },
+      "response": {
+        "status": 201,
+        "content_type": "application/json",
+        "body": {
+          "id": 3,
+          "name": "ORACLE_CATEGORY_CONFLICT_9c2e"
+        }
+      }
+    },
+    {
+      "id": "categories-015-foreign-key-delete-conflict",
+      "request": {
+        "method": "DELETE",
+        "path": "/categories/3",
+        "query": "",
+        "headers": {}
+      },
+      "response": {
+        "status": 409,
+        "content_type": "application/json",
+        "body": {
+          "error": "Category is in use and cannot be deleted"
+        }
+      }
+    },
+    {
+      "id": "categories-016-unknown-route-behavior",
+      "request": {
+        "method": "GET",
+        "path": "/categories/unknown-floor",
+        "query": "",
+        "headers": {}
+      },
+      "response": {
+        "status": 404,
+        "content_type": "application/json",
+        "body": {
+          "error": "Route not found"
+        }
+      }
+    }
+  ],
+  "volatile": []
+}

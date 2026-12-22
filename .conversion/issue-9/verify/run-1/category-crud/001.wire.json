@@ -1,0 +1,12 @@
+{
+ "tag": "wire",
+ "request": "GET /categories",
+ "note": "empty category list",
+ "status": 200,
+ "headers": {
+  "transfer-encoding": "chunked",
+  "date": "Tue, 22 Dec 2026 14:35:58 GMT",
+  "content-type": "application/json"
+ },
+ "body": "[]"
+}

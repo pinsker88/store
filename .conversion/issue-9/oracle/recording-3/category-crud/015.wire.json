@@ -1,0 +1,16 @@
+{
+ "tag": "wire",
+ "request": "DELETE /categories/3",
+ "note": "foreign-key delete conflict",
+ "status": 409,
+ "headers": {
+  "x-powered-by": "Express",
+  "content-length": "52",
+  "etag": "W/\"34-GffvNnLLXen3wPLpMEcifCZx/qc\"",
+  "date": "Tue, 22 Dec 2026 14:02:13 GMT",
+  "connection": "keep-alive",
+  "keep-alive": "timeout=5",
+  "content-type": "application/json; charset=utf-8"
+ },
+ "body": "{\"error\":\"Category is in use and cannot be deleted\"}"
+}

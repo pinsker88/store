@@ -1,0 +1,13 @@
+{
+ "tag": "wire",
+ "request": "POST /categories",
+ "note": "non-object body is rejected",
+ "status": 400,
+ "headers": {
+  "transfer-encoding": "chunked",
+  "date": "Tue, 22 Dec 2026 14:35:58 GMT",
+  "connection": "close",
+  "content-type": "application/json"
+ },
+ "body": "{\"error\":\"Request body must be a JSON object\"}"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "slice": "issue-9",
+  "scope": ["GET /categories", "POST /categories", "DELETE /categories/:id"],
+  "tests": [
+    {"id":"categories-list-empty","state":"stable","stability_runs":3,"reason":"16 fixed category/unknown-route probes recorded twice minimum and thrice for stability"},
+    {"id":"categories-create-valid","state":"stable","stability_runs":3,"reason":"accepting POST and stable 201 shape"},
+    {"id":"categories-create-duplicate","state":"stable","stability_runs":3,"reason":"duplicate unique constraint stable 409 shape"},
+    {"id":"categories-create-empty","state":"stable","stability_runs":3,"reason":"missing name stable 400 shape"},
+    {"id":"categories-create-malformed-json","state":"stable","stability_runs":3,"reason":"malformed JSON stable 400 shape"},
+    {"id":"categories-create-non-object","state":"stable","stability_runs":3,"reason":"non-object body stable 400 shape"},
+    {"id":"categories-delete-malformed-id","state":"stable","stability_runs":3,"reason":"malformed ID stable 404 shape"},
+    {"id":"categories-delete-missing-id","state":"stable","stability_runs":3,"reason":"nonexistent ID stable 404 shape"},
+    {"id":"categories-delete-valid","state":"stable","stability_runs":3,"reason":"accepting DELETE stable 204"},
+    {"id":"categories-delete-fk-conflict","state":"stable","stability_runs":3,"reason":"in-use category stable 409 shape"},
+    {"id":"unknown-route","state":"stable","stability_runs":3,"reason":"catch-all stable 404 shape"}
+  ],
+  "excluded": [],
+  "flaky": [],
+  "suite_floor_gaps": []
+}

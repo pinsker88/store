@@ -1,0 +1,115 @@
+{
+  "slice": "issue-9",
+  "kind": "node-spring",
+  "target_branch": "conv/issue-9",
+  "scope": "categories API only; not the full application",
+  "sections": {
+    "conversion": {
+      "units_total": 8,
+      "units_done": 8,
+      "units_needs_human": 0,
+      "build_passed": true,
+      "target_digest": "51cb3201ae2ac9c860f774a6ff1af1030a784a59626d9966b0a500bd6df33354",
+      "jar_sha256": "fddeee9f74f52c9fd9378fd6356ea277eacf335ffe289ca957a801125d4fe2b0"
+    },
+    "behaviour": {
+      "oracle_tests": 14,
+      "oracle_passed": 14,
+      "expanded_probe_total": 43,
+      "expanded_probe_matched": 27,
+      "expanded_probe_differences": 16,
+      "final_verify": "warned"
+    },
+    "tests": {
+      "baseline_declarations": 31,
+      "baseline_stability_runs": 3,
+      "baseline_passed_per_run": 31,
+      "target_tests": 59,
+      "target_passed": 59,
+      "target_failed": 0,
+      "target_errors": 0,
+      "target_skipped": 0,
+      "quarantined": 0,
+      "coverage_lines_before": 0.328,
+      "coverage_branches_before": 0.0833,
+      "coverage_lines_after": 0.9522,
+      "coverage_branches_after": 0.9375,
+      "coverage_lines_after_count": {
+        "covered": 219,
+        "total": 230
+      },
+      "coverage_branches_after_count": {
+        "covered": 135,
+        "total": 144
+      },
+      "criteria_must_proven": 32,
+      "criteria_must_total": 32,
+      "criteria_should_proven": 4,
+      "criteria_should_total": 4,
+      "criteria_proven": 36,
+      "criteria_total": 36,
+      "per_file_coverage_shortfalls": 2,
+      "crap_methods_over_warn_max": 3,
+      "crap_warn_max": 8
+    },
+    "code_quality": {
+      "clean_check_passed": true,
+      "checks_failed": 0,
+      "quality_rule_exemptions": [],
+      "coverage_exclusions": [
+        {
+          "path": "Application entry class",
+          "reason": "framework-startup-file"
+        }
+      ]
+    },
+    "review": {
+      "critical_findings": 0,
+      "high_findings": 0,
+      "medium_findings": 1
+    },
+    "source_integrity": {
+      "status": "clean",
+      "last_checked": "2026-12-22T16:14:50.000Z",
+      "files": 579,
+      "bytes": 4346773,
+      "root_sha256": "4fac61c5e5b8fb80eb91e811f17a88f1053b3875b71f0042d6315677efa0c77f",
+      "added_paths": [],
+      "removed_paths": [],
+      "changed_paths": []
+    }
+  },
+  "needs_human": {
+    "units_marked_needs_human": [],
+    "expanded_probe_differences": [
+      "categories.global: raw query brackets",
+      "categories.global: raw query braces",
+      "categories.global: raw query pipe",
+      "categories.global: raw query angle",
+      "categories.global: raw UTF-8 query",
+      "categories.global: 10 KB query",
+      "categories.global: 10 KB cookie",
+      "categories.global: 15 KB cookie",
+      "categories.global: 150 headers",
+      "categories.global: Host value with underscore",
+      "categories.global: Accept text/html negotiation",
+      "categories.global: Accept application/xml negotiation",
+      "categories.global: Accept unsupported media type",
+      "categories.global: CORS preflight",
+      "categories.global: case-insensitive path match",
+      "categories.global: reserved /error path"
+    ],
+    "additional_unprobed_cases": [
+      "categories.controller: valid Brotli-compressed JSON is unsupported by the target",
+      "categories.controller: compressed wire input above 1 MiB may be rejected even when inflated JSON is within 100 KiB"
+    ]
+  },
+  "limits": [
+    "The frozen oracle contract covers the categories API contract, not all HTTP server-policy behavior; the expanded probe leaves 16 differences unresolved.",
+    "Valid Brotli behavior and the separate 1 MiB compressed-wire boundary were not in the expanded probe.",
+    "No differential fuzz generator was present, so fuzzing was not run.",
+    "No combined frontend/backend verification was possible because no partner frontend slice was available.",
+    "Other API resources, authentication, and frontend behavior are outside this categories-only slice.",
+    "The review did not execute the source runtime capability check for conditional zstd support, so zstd parity is not claimed."
+  ]
+}

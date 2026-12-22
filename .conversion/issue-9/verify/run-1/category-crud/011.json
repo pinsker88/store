@@ -1,0 +1,10 @@
+{
+ "tag": "core",
+ "request": "GET /categories",
+ "note": "read category list after delete",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": []
+}

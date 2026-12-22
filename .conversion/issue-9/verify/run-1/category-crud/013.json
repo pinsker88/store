@@ -1,0 +1,13 @@
+{
+ "tag": "core",
+ "request": "POST /stores",
+ "note": "create synthetic store",
+ "status": 404,
+ "headers": {
+  "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+  "content-type": "application/json"
+ },
+ "body": {
+  "error": "Route not found"
+ }
+}

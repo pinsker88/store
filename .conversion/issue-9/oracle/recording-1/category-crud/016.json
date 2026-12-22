@@ -1,0 +1,12 @@
+{
+ "tag": "edge",
+ "request": "GET /categories/unknown-floor",
+ "note": "unknown route behavior",
+ "status": 404,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "error": "Route not found"
+ }
+}

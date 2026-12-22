@@ -1,0 +1,12 @@
+{
+ "tag": "edge",
+ "request": "POST /categories",
+ "note": "malformed JSON body",
+ "status": 400,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "error": "Malformed JSON"
+ }
+}

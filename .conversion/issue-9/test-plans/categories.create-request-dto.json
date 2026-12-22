@@ -1,0 +1,11 @@
+{
+  "unit_id": "categories.create-request-dto",
+  "criteria": [
+    {"id":"AC1","priority":"must","given":"a create-category request object","when":"name is present and non-empty","then":"the request is accepted and the category is created","refs":["requireBody","requireString","name"],"covered_by":null},
+    {"id":"AC2","priority":"must","given":"a create-category request object","when":"name is missing or blank","then":"the response is 400 with a non-empty-string validation error","refs":["requireString","body","field"],"covered_by":null},
+    {"id":"AC3","priority":"must","given":"a create-category request body","when":"the body is an array or another non-object JSON value","then":"the response is 400 with a JSON-object validation error","refs":["requireBody","Array","body"],"covered_by":null},
+    {"id":"AC4","priority":"should","given":"a create-category object with extra fields","when":"the name is read for insertion","then":"only the name is passed to the category insert","refs":["name","insert","categories"],"covered_by":null}
+  ],
+  "dropped": [],
+  "error": null
+}

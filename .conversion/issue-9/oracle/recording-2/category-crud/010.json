@@ -1,0 +1,8 @@
+{
+ "tag": "core",
+ "request": "DELETE /categories/1",
+ "note": "delete created category",
+ "status": 204,
+ "headers": {},
+ "body": ""
+}

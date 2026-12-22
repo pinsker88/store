@@ -1,0 +1,12 @@
+{
+ "tag": "wire",
+ "request": "GET /categories",
+ "note": "list containing created category",
+ "status": 200,
+ "headers": {
+  "transfer-encoding": "chunked",
+  "date": "Tue, 22 Dec 2026 14:35:58 GMT",
+  "content-type": "application/json"
+ },
+ "body": "[{\"id\":1,\"name\":\"ORACLE_CATEGORY_ACCEPT_7f3a\"}]"
+}

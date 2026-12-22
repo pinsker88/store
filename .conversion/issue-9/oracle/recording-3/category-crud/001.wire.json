@@ -1,0 +1,16 @@
+{
+ "tag": "wire",
+ "request": "GET /categories",
+ "note": "empty category list",
+ "status": 200,
+ "headers": {
+  "x-powered-by": "Express",
+  "content-length": "2",
+  "etag": "W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\"",
+  "date": "Tue, 22 Dec 2026 14:02:13 GMT",
+  "connection": "keep-alive",
+  "keep-alive": "timeout=5",
+  "content-type": "application/json; charset=utf-8"
+ },
+ "body": "[]"
+}

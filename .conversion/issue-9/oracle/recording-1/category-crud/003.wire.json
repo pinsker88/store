@@ -1,0 +1,16 @@
+{
+ "tag": "wire",
+ "request": "GET /categories",
+ "note": "list containing created category",
+ "status": 200,
+ "headers": {
+  "x-powered-by": "Express",
+  "content-length": "47",
+  "etag": "W/\"2f-88o/1REdPKkjp4wnpJvr8BXP9gI\"",
+  "date": "Tue, 22 Dec 2026 14:02:12 GMT",
+  "connection": "keep-alive",
+  "keep-alive": "timeout=5",
+  "content-type": "application/json; charset=utf-8"
+ },
+ "body": "[{\"id\":1,\"name\":\"ORACLE_CATEGORY_ACCEPT_7f3a\"}]"
+}
