@@ -1,0 +1,10 @@
+{
+ "tag": "core",
+ "request": "DELETE /stores/2",
+ "note": "delete created store successfully",
+ "status": 204,
+ "headers": {
+  "x-powered-by": "Express"
+ },
+ "body": ""
+}

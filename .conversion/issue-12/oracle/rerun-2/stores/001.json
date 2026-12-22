@@ -1,0 +1,17 @@
+{
+ "tag": "core",
+ "request": "GET /stores",
+ "note": "list seeded stores",
+ "status": 200,
+ "headers": {
+  "x-powered-by": "Express",
+  "content-type": "application/json"
+ },
+ "body": [
+  {
+   "id": 1,
+   "name": "Synthetic Main",
+   "location": "Synthetic Town"
+  }
+ ]
+}

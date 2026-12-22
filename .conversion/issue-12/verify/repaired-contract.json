@@ -1,0 +1,395 @@
+{
+ "schema": 1,
+ "of": "target",
+ "exchanges": [
+  {
+   "id": "stores/001",
+   "request": {
+    "method": "GET",
+    "path": "/stores"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {},
+    "body": [
+     {
+      "id": 1,
+      "name": "Synthetic Main",
+      "location": "Synthetic Town"
+     }
+    ]
+   }
+  },
+  {
+   "id": "stores/002",
+   "request": {
+    "method": "GET",
+    "path": "/stores/999"
+   },
+   "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "headers": {},
+    "body": {
+     "error": "Not found"
+    }
+   }
+  },
+  {
+   "id": "stores/003",
+   "request": {
+    "method": "GET",
+    "path": "/stores/not-an-id"
+   },
+   "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "headers": {},
+    "body": {
+     "error": "Not found"
+    }
+   }
+  },
+  {
+   "id": "stores/004",
+   "request": {
+    "method": "GET",
+    "path": "/stores/1/products"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {},
+    "body": [
+     {
+      "id": 1,
+      "storeId": 1,
+      "name": "Synthetic Pen",
+      "priceCents": 150,
+      "stock": 10,
+      "sku": "SYN-PEN",
+      "categoryId": null,
+      "reorderLevel": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "stores/005",
+   "request": {
+    "method": "POST",
+    "path": "/stores",
+    "body": {
+     "name": "Synthetic East",
+     "location": "Synthetic District"
+    }
+   },
+   "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "headers": {},
+    "body": {
+     "id": 2,
+     "name": "Synthetic East",
+     "location": "Synthetic District"
+    }
+   }
+  },
+  {
+   "id": "stores/006",
+   "request": {
+    "method": "POST",
+    "path": "/stores",
+    "body": {}
+   },
+   "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "headers": {},
+    "body": {
+     "error": "name must be a non-empty string"
+    }
+   }
+  },
+  {
+   "id": "stores/007",
+   "request": {
+    "method": "POST",
+    "path": "/stores",
+    "body": {
+     "name": "  ",
+     "location": "Synthetic District"
+    }
+   },
+   "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "headers": {},
+    "body": {
+     "error": "name must be a non-empty string"
+    }
+   }
+  },
+  {
+   "id": "stores/008",
+   "request": {
+    "method": "POST",
+    "path": "/stores",
+    "body": "{bad"
+   },
+   "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "headers": {},
+    "body": {
+     "error": "Malformed JSON"
+    }
+   }
+  },
+  {
+   "id": "stores/009",
+   "request": {
+    "method": "POST",
+    "path": "/stores",
+    "body": [
+     "Synthetic",
+     "District"
+    ]
+   },
+   "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "headers": {},
+    "body": {
+     "error": "Request body must be a JSON object"
+    }
+   }
+  },
+  {
+   "id": "stores/010",
+   "request": {
+    "method": "GET",
+    "path": "/stores"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {},
+    "body": [
+     {
+      "id": 1,
+      "name": "Synthetic Main",
+      "location": "Synthetic Town"
+     },
+     {
+      "id": 2,
+      "name": "Synthetic East",
+      "location": "Synthetic District"
+     }
+    ]
+   }
+  },
+  {
+   "id": "stores/011",
+   "request": {
+    "method": "GET",
+    "path": "/stores/2"
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {},
+    "body": {
+     "id": 2,
+     "name": "Synthetic East",
+     "location": "Synthetic District"
+    }
+   }
+  },
+  {
+   "id": "stores/012",
+   "request": {
+    "method": "PUT",
+    "path": "/stores/2",
+    "body": {
+     "name": "Synthetic East Updated",
+     "location": "Synthetic Annex"
+    }
+   },
+   "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {},
+    "body": {
+     "id": 2,
+     "name": "Synthetic East Updated",
+     "location": "Synthetic Annex"
+    }
+   }
+  },
+  {
+   "id": "stores/013",
+   "request": {
+    "method": "PUT",
+    "path": "/stores/999",
+    "body": {
+     "name": "Missing",
+     "location": "Nowhere"
+    }
+   },
+   "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "headers": {},
+    "body": {
+     "error": "Not found"
+    }
+   }
+  },
+  {
+   "id": "stores/014",
+   "request": {
+    "method": "PUT",
+    "path": "/stores/2",
+    "body": {
+     "name": "Synthetic East",
+     "location": " "
+    }
+   },
+   "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "headers": {},
+    "body": {
+     "error": "location must be a non-empty string"
+    }
+   }
+  },
+  {
+   "id": "stores/015",
+   "request": {
+    "method": "PUT",
+    "path": "/stores/not-an-id",
+    "body": {
+     "name": "Bad",
+     "location": "Id"
+    }
+   },
+   "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "headers": {},
+    "body": {
+     "error": "Not found"
+    }
+   }
+  },
+  {
+   "id": "stores/016",
+   "request": {
+    "method": "DELETE",
+    "path": "/stores/1"
+   },
+   "response": {
+    "status": 409,
+    "content_type": "application/json",
+    "headers": {},
+    "body": {
+     "error": "Store has products and cannot be deleted"
+    }
+   }
+  },
+  {
+   "id": "stores/017",
+   "request": {
+    "method": "DELETE",
+    "path": "/stores/999"
+   },
+   "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "headers": {},
+    "body": {
+     "error": "Not found"
+    }
+   }
+  },
+  {
+   "id": "stores/018",
+   "request": {
+    "method": "DELETE",
+    "path": "/stores/not-an-id"
+   },
+   "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "headers": {},
+    "body": {
+     "error": "Not found"
+    }
+   }
+  },
+  {
+   "id": "stores/019",
+   "request": {
+    "method": "DELETE",
+    "path": "/stores/2"
+   },
+   "response": {
+    "status": 204,
+    "content_type": null,
+    "headers": {},
+    "body": ""
+   }
+  },
+  {
+   "id": "stores/020",
+   "request": {
+    "method": "GET",
+    "path": "/stores/2"
+   },
+   "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "headers": {},
+    "body": {
+     "error": "Not found"
+    }
+   }
+  },
+  {
+   "id": "stores/021",
+   "request": {
+    "method": "GET",
+    "path": "/stores/999/products"
+   },
+   "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "headers": {},
+    "body": {
+     "error": "Not found"
+    }
+   }
+  },
+  {
+   "id": "stores/022",
+   "request": {
+    "method": "GET",
+    "path": "/definitely-unknown"
+   },
+   "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "headers": {
+     "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+    },
+    "body": {
+     "error": "Route not found"
+    }
+   }
+  }
+ ],
+ "target_digest": "8b8eebcf4e08a2b7ae62054f41a7e7427eb08363057903ee647f1e5366a39032"
+}

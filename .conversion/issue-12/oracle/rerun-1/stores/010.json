@@ -1,0 +1,22 @@
+{
+ "tag": "core",
+ "request": "GET /stores",
+ "note": "list includes created store",
+ "status": 200,
+ "headers": {
+  "x-powered-by": "Express",
+  "content-type": "application/json"
+ },
+ "body": [
+  {
+   "id": 1,
+   "name": "Synthetic Main",
+   "location": "Synthetic Town"
+  },
+  {
+   "id": 2,
+   "name": "Synthetic East",
+   "location": "Synthetic District"
+  }
+ ]
+}

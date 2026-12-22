@@ -1,0 +1,13 @@
+{
+ "tag": "edge",
+ "request": "DELETE /stores/not-an-id",
+ "note": "delete malformed id",
+ "status": 404,
+ "headers": {
+  "x-powered-by": "Express",
+  "content-type": "application/json"
+ },
+ "body": {
+  "error": "Not found"
+ }
+}

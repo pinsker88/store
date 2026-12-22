@@ -1,0 +1,15 @@
+{
+ "tag": "wire",
+ "request": "PUT /stores/999",
+ "note": "update missing store",
+ "status": 404,
+ "headers": {
+  "content-length": "21",
+  "etag": "W/\"15-bm7tJgu8FHlq5QU+Y6gDxOGPfRc\"",
+  "date": "Tue, 22 Dec 2026 16:51:16 GMT",
+  "connection": "keep-alive",
+  "keep-alive": "timeout=5",
+  "content-type": "application/json; charset=utf-8"
+ },
+ "body": "{\"error\":\"Not found\"}"
+}

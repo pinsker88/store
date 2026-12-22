@@ -1,0 +1,15 @@
+{
+ "tag": "core",
+ "request": "PUT /stores/2",
+ "note": "valid update",
+ "status": 200,
+ "headers": {
+  "x-powered-by": "Express",
+  "content-type": "application/json"
+ },
+ "body": {
+  "id": 2,
+  "name": "Synthetic East Updated",
+  "location": "Synthetic Annex"
+ }
+}

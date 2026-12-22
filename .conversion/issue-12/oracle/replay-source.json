@@ -1,0 +1,17 @@
+{
+ "at": "2026-12-22T16:51:21Z",
+ "of": "source",
+ "cmd": "npm start",
+ "counts": {
+  "core": {
+   "match": 7
+  },
+  "edge": {
+   "match": 15
+  },
+  "wire": {
+   "match": 22
+  }
+ },
+ "failures": []
+}

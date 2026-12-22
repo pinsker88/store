@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "slice": "issue-12",
+  "kind": "node-spring",
+  "source": {
+    "repo_root": ".",
+    "path": ".",
+    "scope": [
+      "src/routes/stores.js"
+    ],
+    "scope_note": "Convert the stores route group into the existing Spring Boot store service, preserving endpoints and error responses."
+  },
+  "source_integrity": {
+    "file": "source-fingerprint.json",
+    "status": "clean",
+    "last_checked": "2026-12-22T17:23:55Z",
+    "reason": "final verify source check passed"
+  },
+  "target": {
+    "path": "services/target/store-java",
+    "branch": "conv/issue-12"
+  },
+  "profile": "conversion.profile.yaml",
+  "upstream": {
+    "slice": null,
+    "note": "appian-angular: the completed local appian-spring slice; dotnet-spring: the appian-spring slice whose endpoint map is used"
+  },
+  "versions": {
+    "java": "21",
+    "spring_boot": "3.5.16",
+    "gradle": "9.9.4",
+    "gradle_distribution_sha256": "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b",
+    "plugins": {
+      "dependency_management": "1.1.7",
+      "spotless": "8.9.0",
+      "spotbugs": "6.5.15",
+      "errorprone": "5.2.0"
+    },
+    "libraries": {
+      "jspecify": "1.0.1",
+      "archunit": "1.5.1",
+      "errorprone_core": "2.54.0",
+      "nullaway": "0.14.4",
+      "findsecbugs": "1.14.0",
+      "checkstyle": "14.5.0",
+      "jacoco": "0.8.16",
+      "spotbugs_engine": "4.10.5",
+      "spotbugs_commons_lang": "3.21.0",
+      "postgresql_jdbc": "42.7.15"
+    }
+  },
+  "stages": {
+    "intake": {
+      "status": "passed",
+      "reason": null,
+      "updated": "2026-12-22T16:46:59.969Z"
+    },
+    "prerequisites": {
+      "status": "passed",
+      "reason": null,
+      "updated": "2026-12-22T16:48:04.754Z"
+    },
+    "discovery": {
+      "status": "passed",
+      "reason": null,
+      "updated": "2026-12-22T16:49:53.941Z"
+    },
+    "oracle": {
+      "status": "passed",
+      "reason": null,
+      "updated": "2026-12-22T16:52:13.529Z"
+    },
+    "decide": {
+      "status": "warned",
+      "reason": "gate-risk",
+      "updated": "2026-12-22T16:53:28.686Z"
+    },
+    "plan": {
+      "status": "passed",
+      "reason": null,
+      "updated": "2026-12-22T16:55:27.135Z"
+    },
+    "scaffold": {
+      "status": "warned",
+      "reason": "missing-input",
+      "updated": "2026-12-22T16:57:07.737Z"
+    },
+    "convert": {
+      "status": "passed",
+      "reason": null,
+      "updated": "2026-12-22T17:03:55.930Z"
+    },
+    "verify": {
+      "status": "warned",
+      "reason": "needs-human",
+      "updated": "2026-12-22T17:24:00.796Z"
+    },
+    "quality": {
+      "status": "in_progress",
+      "reason": null,
+      "updated": "2026-12-22T17:24:30.000Z"
+    },
+    "review": {
+      "status": "pending",
+      "reason": null,
+      "updated": null
+    },
+    "final-verify": {
+      "status": "pending",
+      "reason": null,
+      "updated": null
+    },
+    "report": {
+      "status": "pending",
+      "reason": null,
+      "updated": null
+    }
+  },
+  "gates": {
+    "oracle": {
+      "required": true,
+      "file": "gates/oracle.md"
+    },
+    "decisions": {
+      "required": true,
+      "file": "gates/decisions.md"
+    },
+    "final": {
+      "required": true,
+      "file": "gates/final.md"
+    }
+  }
+}

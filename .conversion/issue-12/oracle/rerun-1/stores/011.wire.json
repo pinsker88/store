@@ -1,0 +1,15 @@
+{
+ "tag": "wire",
+ "request": "GET /stores/2",
+ "note": "read created store",
+ "status": 200,
+ "headers": {
+  "content-length": "64",
+  "etag": "W/\"40-gNiMLBzmucrjbFEiujKicQE5/lw\"",
+  "date": "Tue, 22 Dec 2026 16:51:18 GMT",
+  "connection": "keep-alive",
+  "keep-alive": "timeout=5",
+  "content-type": "application/json; charset=utf-8"
+ },
+ "body": "{\"id\":2,\"name\":\"Synthetic East\",\"location\":\"Synthetic District\"}"
+}

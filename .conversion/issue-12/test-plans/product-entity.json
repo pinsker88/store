@@ -1,0 +1,10 @@
+{
+  "unit_id": "product-entity",
+  "criteria": [
+    {"id":"AC1","priority":"must","given":"a product row","when":"the product entity is mapped","then":"the id storeId name priceCents stock sku categoryId and reorderLevel values are preserved","refs":["Product","getId","getStoreId","getName","getPriceCents","getStock","getSku","getCategoryId","getReorderLevel"],"covered_by":null},
+    {"id":"AC2","priority":"must","given":"a product row","when":"it has a null sku or categoryId","then":"the nulls remain present in the Java model","refs":["getSku","getCategoryId"],"covered_by":null},
+    {"id":"AC3","priority":"must","given":"a product belongs to a store","when":"the relation is read","then":"storeId maps to the stores table foreign key","refs":["getStoreId","Product"],"covered_by":"stores CRUD and listing products"}
+  ],
+  "dropped": [],
+  "error": null
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "slice": "issue-12",
+  "scope": [
+    "GET /stores",
+    "POST /stores",
+    "GET /stores/:id",
+    "PUT /stores/:id",
+    "DELETE /stores/:id",
+    "GET /stores/:id/products",
+    "unknown route"
+  ],
+  "tests": [
+    {"id":"stores-list","state":"stable","stability_runs":3,"reason":"fresh reset list probes match in baseline and two reruns"},
+    {"id":"stores-create-valid","state":"stable","stability_runs":3,"reason":"accepting POST stable 201 shape"},
+    {"id":"stores-create-empty","state":"stable","stability_runs":3,"reason":"empty object stable 400 name validation response"},
+    {"id":"stores-create-blank-name","state":"stable","stability_runs":3,"reason":"blank name stable 400 response"},
+    {"id":"stores-create-malformed-json","state":"stable","stability_runs":3,"reason":"malformed JSON stable 400 Malformed JSON response"},
+    {"id":"stores-create-non-object","state":"stable","stability_runs":3,"reason":"array body stable 400 Request body must be a JSON object"},
+    {"id":"stores-get-existing","state":"stable","stability_runs":3,"reason":"created store read stable 200"},
+    {"id":"stores-get-missing","state":"stable","stability_runs":3,"reason":"missing ID stable 404 Not found"},
+    {"id":"stores-get-malformed-id","state":"stable","stability_runs":3,"reason":"malformed ID stable 404 Not found"},
+    {"id":"stores-update-valid","state":"stable","stability_runs":3,"reason":"accepting PUT stable 200 shape"},
+    {"id":"stores-update-missing","state":"stable","stability_runs":3,"reason":"missing update stable 404"},
+    {"id":"stores-update-invalid-location","state":"stable","stability_runs":3,"reason":"blank location stable 400"},
+    {"id":"stores-update-malformed-id","state":"stable","stability_runs":3,"reason":"malformed update ID stable 404"},
+    {"id":"stores-delete-valid","state":"stable","stability_runs":3,"reason":"accepting DELETE stable 204 empty response"},
+    {"id":"stores-delete-missing","state":"stable","stability_runs":3,"reason":"missing delete stable 404"},
+    {"id":"stores-delete-malformed-id","state":"stable","stability_runs":3,"reason":"malformed delete ID stable 404"},
+    {"id":"stores-delete-fk-conflict","state":"stable","stability_runs":3,"reason":"seeded product blocks deletion with stable 409"},
+    {"id":"stores-products-existing","state":"stable","stability_runs":3,"reason":"seeded product list stable 200 shape"},
+    {"id":"stores-products-missing","state":"stable","stability_runs":3,"reason":"missing store products stable 404"},
+    {"id":"unknown-route","state":"stable","stability_runs":3,"reason":"catch-all stable 404 Route not found"}
+  ],
+  "excluded": [],
+  "flaky": [],
+  "suite_floor_gaps": []
+}

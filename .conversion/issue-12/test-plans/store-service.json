@@ -1,0 +1,12 @@
+{
+  "unit_id": "store-service",
+  "criteria": [
+    {"id":"AC1","priority":"must","given":"valid name and location","when":"create is called","then":"a StoreResponse is created","refs":["StoreService","create","StoreResponse"],"covered_by":"stores-create-valid"},
+    {"id":"AC2","priority":"must","given":"a malformed store id or unknown store","when":"get update or delete is requested","then":"the service reports not found","refs":["StoreService","get","update","delete","StoreNotFoundException"],"covered_by":"stores-get-missing"},
+    {"id":"AC3","priority":"must","given":"a store with products","when":"delete is requested","then":"the service reports the in-use conflict","refs":["StoreService","delete","StoreConflictException"],"covered_by":"stores-delete-fk-conflict"},
+    {"id":"AC4","priority":"must","given":"valid name and location","when":"update is called","then":"the existing store is updated and returned","refs":["StoreService","update","StoreResponse"],"covered_by":"stores-update-valid"},
+    {"id":"AC5","priority":"must","given":"an existing store","when":"products are requested","then":"its products are returned in id order","refs":["StoreService","getProducts","ProductResponse"],"covered_by":"stores-products-existing"}
+  ],
+  "dropped": [],
+  "error": null
+}

@@ -1,0 +1,15 @@
+{
+ "tag": "wire",
+ "request": "GET /stores",
+ "note": "list seeded stores",
+ "status": 200,
+ "headers": {
+  "content-length": "62",
+  "etag": "W/\"3e-RrCWuPGHHPDcXDhe+yiTBwZFrQ4\"",
+  "date": "Tue, 22 Dec 2026 16:51:16 GMT",
+  "connection": "keep-alive",
+  "keep-alive": "timeout=5",
+  "content-type": "application/json; charset=utf-8"
+ },
+ "body": "[{\"id\":1,\"name\":\"Synthetic Main\",\"location\":\"Synthetic Town\"}]"
+}

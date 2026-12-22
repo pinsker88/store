@@ -1,0 +1,26 @@
+{
+  "steps": [
+    {"tag":"core","method":"GET","path":"/stores","note":"list seeded stores"},
+    {"tag":"edge","method":"GET","path":"/stores/999","note":"missing store id"},
+    {"tag":"edge","method":"GET","path":"/stores/not-an-id","note":"malformed store id"},
+    {"tag":"core","method":"GET","path":"/stores/1/products","note":"list products for existing store"},
+    {"tag":"core","method":"POST","path":"/stores","json":{"name":"Synthetic East","location":"Synthetic District"},"note":"valid create"},
+    {"tag":"edge","method":"POST","path":"/stores","json":{},"note":"empty object rejects missing name"},
+    {"tag":"edge","method":"POST","path":"/stores","json":{"name":"  ","location":"Synthetic District"},"note":"blank name rejects"},
+    {"tag":"edge","method":"POST","path":"/stores","body":"{bad","type":"application/json","note":"malformed JSON rejects"},
+    {"tag":"edge","method":"POST","path":"/stores","json":["Synthetic","District"],"note":"non-object body rejects"},
+    {"tag":"core","method":"GET","path":"/stores","note":"list includes created store"},
+    {"tag":"core","method":"GET","path":"/stores/2","note":"read created store"},
+    {"tag":"core","method":"PUT","path":"/stores/2","json":{"name":"Synthetic East Updated","location":"Synthetic Annex"},"note":"valid update"},
+    {"tag":"edge","method":"PUT","path":"/stores/999","json":{"name":"Missing","location":"Nowhere"},"note":"update missing store"},
+    {"tag":"edge","method":"PUT","path":"/stores/2","json":{"name":"Synthetic East","location":" "},"note":"update invalid location"},
+    {"tag":"edge","method":"PUT","path":"/stores/not-an-id","json":{"name":"Bad","location":"Id"},"note":"update malformed id"},
+    {"tag":"edge","method":"DELETE","path":"/stores/1","note":"delete store blocked by product"},
+    {"tag":"edge","method":"DELETE","path":"/stores/999","note":"delete missing store"},
+    {"tag":"edge","method":"DELETE","path":"/stores/not-an-id","note":"delete malformed id"},
+    {"tag":"core","method":"DELETE","path":"/stores/2","note":"delete created store successfully"},
+    {"tag":"edge","method":"GET","path":"/stores/2","note":"read deleted store"},
+    {"tag":"edge","method":"GET","path":"/stores/999/products","note":"products for missing store"},
+    {"tag":"edge","method":"GET","path":"/definitely-unknown","note":"catch-all unknown route"}
+  ]
+}

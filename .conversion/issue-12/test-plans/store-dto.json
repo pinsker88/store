@@ -1,0 +1,11 @@
+{
+  "unit_id": "store-dto",
+  "criteria": [
+    {"id":"AC1","priority":"must","given":"a store create or update body","when":"name and location are supplied","then":"the request DTO exposes exactly those two string values","refs":["StoreRequest","name","location"],"covered_by":"stores CRUD and listing products"},
+    {"id":"AC2","priority":"must","given":"a valid store request","when":"it is converted to a response","then":"the response contains id name and location","refs":["StoreResponse","id","name","location"],"covered_by":"stores-create-valid"},
+    {"id":"AC3","priority":"must","given":"POST or PUT extra fields","when":"the body is deserialized","then":"extra fields do not replace or alter name and location","refs":["StoreRequest","name","location"],"covered_by":null},
+    {"id":"AC4","priority":"must","given":"a blank or NUL-containing string","when":"store validation runs","then":"it is rejected as name or location","refs":["StoreRequest","name","location"],"covered_by":"stores-create-blank-name"}
+  ],
+  "dropped": [],
+  "error": null
+}

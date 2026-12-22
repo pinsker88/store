@@ -1,0 +1,10 @@
+{
+  "unit_id": "product-repository",
+  "criteria": [
+    {"id":"AC1","priority":"must","given":"a store id","when":"products are queried","then":"only products for that store are selected","refs":["ProductRepository","findAllByStoreIdOrderByIdAsc","storeId"],"covered_by":"stores-products-existing"},
+    {"id":"AC2","priority":"must","given":"multiple products for a store","when":"the query returns","then":"products are ordered ascending by id","refs":["ProductRepository","findAllByStoreIdOrderByIdAsc"],"covered_by":"stores-products-existing"},
+    {"id":"AC3","priority":"must","given":"a store id with no products","when":"the query runs","then":"an empty product list is returned","refs":["ProductRepository","findAllByStoreIdOrderByIdAsc"],"covered_by":null}
+  ],
+  "dropped": [],
+  "error": null
+}

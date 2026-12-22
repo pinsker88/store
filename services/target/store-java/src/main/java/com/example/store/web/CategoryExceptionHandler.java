@@ -2,6 +2,8 @@ package com.example.store.web;
 
 import com.example.store.service.CategoryConflictException;
 import com.example.store.service.CategoryNotFoundException;
+import com.example.store.service.StoreConflictException;
+import com.example.store.service.StoreNotFoundException;
 import com.fasterxml.jackson.databind.exc.MismatchedInputException;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
@@ -18,14 +20,26 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 public class CategoryExceptionHandler {
   private static final String ROUTE_NOT_FOUND = "Route not found";
   private static final String ERROR_KEY = "error";
+  private static final String NOT_FOUND = "Not found";
 
   @ExceptionHandler(CategoryNotFoundException.class)
   public ResponseEntity<Map<String, String>> notFound(CategoryNotFoundException exception) {
-    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of(ERROR_KEY, "Not found"));
+    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of(ERROR_KEY, NOT_FOUND));
+  }
+
+  @ExceptionHandler(StoreNotFoundException.class)
+  public ResponseEntity<Map<String, String>> storeNotFound(StoreNotFoundException exception) {
+    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of(ERROR_KEY, NOT_FOUND));
   }
 
   @ExceptionHandler(CategoryConflictException.class)
   public ResponseEntity<Map<String, String>> conflict(CategoryConflictException exception) {
+    return ResponseEntity.status(HttpStatus.CONFLICT)
+        .body(Map.of(ERROR_KEY, exception.getMessage()));
+  }
+
+  @ExceptionHandler(StoreConflictException.class)
+  public ResponseEntity<Map<String, String>> storeConflict(StoreConflictException exception) {
     return ResponseEntity.status(HttpStatus.CONFLICT)
         .body(Map.of(ERROR_KEY, exception.getMessage()));
   }

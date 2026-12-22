@@ -1,0 +1,15 @@
+{
+ "tag": "core",
+ "request": "POST /stores",
+ "note": "valid create",
+ "status": 201,
+ "headers": {
+  "x-powered-by": "Express",
+  "content-type": "application/json"
+ },
+ "body": {
+  "id": 2,
+  "name": "Synthetic East",
+  "location": "Synthetic District"
+ }
+}

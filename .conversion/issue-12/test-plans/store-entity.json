@@ -1,0 +1,10 @@
+{
+  "unit_id": "store-entity",
+  "criteria": [
+    {"id":"AC1","priority":"must","given":"a store row","when":"the store entity is mapped","then":"id name and location preserve the stores table values","refs":["Store","getId","getName","getLocation"],"covered_by":"stores CRUD and listing products"},
+    {"id":"AC2","priority":"must","given":"an entity is persisted","when":"the id is generated","then":"the identity value is returned and no manual id is required","refs":["Store","getId"],"covered_by":null},
+    {"id":"AC3","priority":"must","given":"a store row","when":"it is read","then":"name and location remain non-null strings","refs":["getName","getLocation"],"covered_by":null}
+  ],
+  "dropped": [],
+  "error": null
+}

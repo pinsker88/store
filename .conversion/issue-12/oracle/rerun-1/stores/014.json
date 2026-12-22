@@ -1,0 +1,13 @@
+{
+ "tag": "edge",
+ "request": "PUT /stores/2",
+ "note": "update invalid location",
+ "status": 400,
+ "headers": {
+  "x-powered-by": "Express",
+  "content-type": "application/json"
+ },
+ "body": {
+  "error": "location must be a non-empty string"
+ }
+}

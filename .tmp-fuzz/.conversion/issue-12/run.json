@@ -1,0 +1,9 @@
+{
+  "source": {
+    "repo_root": "/home/runner/work/store/store",
+    "path": "."
+  },
+  "target": {
+    "path": "/home/runner/work/store/store/services/target/store-java"
+  }
+}

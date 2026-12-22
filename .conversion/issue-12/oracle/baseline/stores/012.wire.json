@@ -1,0 +1,15 @@
+{
+ "tag": "wire",
+ "request": "PUT /stores/2",
+ "note": "valid update",
+ "status": 200,
+ "headers": {
+  "content-length": "69",
+  "etag": "W/\"45-X8xPa2gOAyOadW9e0H3JSNzGCeA\"",
+  "date": "Tue, 22 Dec 2026 16:51:16 GMT",
+  "connection": "keep-alive",
+  "keep-alive": "timeout=5",
+  "content-type": "application/json; charset=utf-8"
+ },
+ "body": "{\"id\":2,\"name\":\"Synthetic East Updated\",\"location\":\"Synthetic Annex\"}"
+}

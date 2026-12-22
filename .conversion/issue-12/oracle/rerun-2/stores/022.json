@@ -1,0 +1,13 @@
+{
+ "tag": "edge",
+ "request": "GET /definitely-unknown",
+ "note": "catch-all unknown route",
+ "status": 404,
+ "headers": {
+  "x-powered-by": "Express",
+  "content-type": "application/json"
+ },
+ "body": {
+  "error": "Route not found"
+ }
+}

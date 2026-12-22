@@ -1,0 +1,12 @@
+{
+  "unit_id": "store-global",
+  "criteria": [
+    {"id":"AC1","priority":"must","given":"a missing store or malformed store id","when":"a store request is handled","then":"404 is returned with Not found","refs":["notFound","Not found"],"covered_by":"stores-get-missing"},
+    {"id":"AC2","priority":"must","given":"a store foreign-key conflict","when":"it is handled","then":"409 is returned with the exact conflict message","refs":["conflict","Store has products and cannot be deleted"],"covered_by":"stores-delete-fk-conflict"},
+    {"id":"AC3","priority":"must","given":"malformed JSON or a non-object body","when":"it is handled","then":"400 is returned with Malformed JSON or Request body must be a JSON object","refs":["unreadable","Malformed JSON","Request body must be a JSON object"],"covered_by":"stores-create-malformed-json"},
+    {"id":"AC4","priority":"must","given":"an unknown route","when":"it is handled","then":"404 is returned with Route not found","refs":["routeNotFound","Route not found"],"covered_by":"unknown-route"},
+    {"id":"AC5","priority":"must","given":"an unexpected server failure","when":"it is handled","then":"500 is returned with Internal server error","refs":["unexpected","Internal server error"],"covered_by":null}
+  ],
+  "dropped": [],
+  "error": null
+}

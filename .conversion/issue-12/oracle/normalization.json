@@ -1,0 +1,5 @@
+{
+  "ignore_headers": ["date"],
+  "wire_headers": ["date", "etag", "x-powered-error", "server", "content-length", "transfer-encoding", "connection", "keep-alive"],
+  "timestamps": {}
+}

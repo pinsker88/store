@@ -1,0 +1,15 @@
+{
+ "tag": "wire",
+ "request": "GET /stores/1/products",
+ "note": "list products for existing store",
+ "status": 200,
+ "headers": {
+  "content-length": "124",
+  "etag": "W/\"7c-il5Rmb3QosShIBmkkBGz+S5YDE4\"",
+  "date": "Tue, 22 Dec 2026 16:51:19 GMT",
+  "connection": "keep-alive",
+  "keep-alive": "timeout=5",
+  "content-type": "application/json; charset=utf-8"
+ },
+ "body": "[{\"id\":1,\"storeId\":1,\"name\":\"Synthetic Pen\",\"priceCents\":150,\"stock\":10,\"sku\":\"SYN-PEN\",\"categoryId\":null,\"reorderLevel\":0}]"
+}

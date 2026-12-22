@@ -1,0 +1,15 @@
+{
+ "tag": "wire",
+ "request": "POST /stores",
+ "note": "non-object body rejects",
+ "status": 400,
+ "headers": {
+  "content-length": "46",
+  "etag": "W/\"2e-9FXvra1pS1BtKJv0LHt92Gsa4Go\"",
+  "date": "Tue, 22 Dec 2026 16:51:18 GMT",
+  "connection": "keep-alive",
+  "keep-alive": "timeout=5",
+  "content-type": "application/json; charset=utf-8"
+ },
+ "body": "{\"error\":\"Request body must be a JSON object\"}"
+}

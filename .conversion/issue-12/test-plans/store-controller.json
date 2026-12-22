@@ -1,0 +1,14 @@
+{
+  "unit_id": "store-controller",
+  "criteria": [
+    {"id":"AC1","priority":"must","given":"GET /stores","when":"it is called","then":"200 is returned with Store response objects ordered by id","refs":["StoreController","list"],"covered_by":"stores-list"},
+    {"id":"AC2","priority":"must","given":"POST /stores with valid JSON","when":"it is called","then":"201 is returned with the created Store response","refs":["StoreController","create"],"covered_by":"stores-create-valid"},
+    {"id":"AC3","priority":"must","given":"POST or PUT invalid JSON or body fields","when":"it is called","then":"400 is returned with the exact validation or malformed JSON error body","refs":["StoreController","create","update","Malformed JSON","Request body must be a JSON object"],"covered_by":"stores-create-malformed-json"},
+    {"id":"AC4","priority":"must","given":"GET PUT or DELETE with a malformed or unknown id","when":"it is called","then":"404 is returned with Not found","refs":["StoreController","get","update","delete","Not found"],"covered_by":"stores-get-malformed-id"},
+    {"id":"AC5","priority":"must","given":"DELETE /stores/{id} for a store with products","when":"it is called","then":"409 is returned with the in-use conflict message","refs":["StoreController","delete","Store has products and cannot be deleted"],"covered_by":"stores-delete-fk-conflict"},
+    {"id":"AC6","priority":"must","given":"DELETE /stores/{id} for an existing unreferenced store","when":"it is called","then":"204 is returned with an empty body","refs":["StoreController","delete"],"covered_by":"stores-delete-valid"},
+    {"id":"AC7","priority":"must","given":"GET /stores/{id}/products","when":"the store exists","then":"200 is returned with the ordered Product response list","refs":["StoreController","products"],"covered_by":"stores-products-existing"}
+  ],
+  "dropped": [],
+  "error": null
+}

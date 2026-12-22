@@ -1,0 +1,15 @@
+{
+ "tag": "wire",
+ "request": "PUT /stores/2",
+ "note": "update invalid location",
+ "status": 400,
+ "headers": {
+  "content-length": "47",
+  "etag": "W/\"2f-NPHUqGob94vsfbBDIqJDxwe7EgI\"",
+  "date": "Tue, 22 Dec 2026 16:51:19 GMT",
+  "connection": "keep-alive",
+  "keep-alive": "timeout=5",
+  "content-type": "application/json; charset=utf-8"
+ },
+ "body": "{\"error\":\"location must be a non-empty string\"}"
+}

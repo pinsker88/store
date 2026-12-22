@@ -1,0 +1,15 @@
+{
+ "tag": "wire",
+ "request": "POST /stores",
+ "note": "empty object rejects missing name",
+ "status": 400,
+ "headers": {
+  "content-length": "43",
+  "etag": "W/\"2b-L2XwKJ63C2kfVNg22mVBIPYczFY\"",
+  "date": "Tue, 22 Dec 2026 16:51:19 GMT",
+  "connection": "keep-alive",
+  "keep-alive": "timeout=5",
+  "content-type": "application/json; charset=utf-8"
+ },
+ "body": "{\"error\":\"name must be a non-empty string\"}"
+}

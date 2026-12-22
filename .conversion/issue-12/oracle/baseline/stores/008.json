@@ -1,0 +1,13 @@
+{
+ "tag": "edge",
+ "request": "POST /stores",
+ "note": "malformed JSON rejects",
+ "status": 400,
+ "headers": {
+  "x-powered-by": "Express",
+  "content-type": "application/json"
+ },
+ "body": {
+  "error": "Malformed JSON"
+ }
+}

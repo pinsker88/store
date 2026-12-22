@@ -1,0 +1,7 @@
+{
+  "cmd": "./gradlew --init-script ../../../store-maven-mirror.init.gradle clean bootJar",
+  "target_digest": "02d1eea238d263782a7de390cd260a96dddfb2292ea6fa7b50ff43db05d96592",
+  "jars": [
+    "17745a6f0ca2fc6e1aaf10072f48e26cc07cbc60909e399c85666713b33b7989"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "unit_id": "store-repository",
+  "criteria": [
+    {"id":"AC1","priority":"must","given":"multiple stores","when":"the list query runs","then":"stores are returned ordered ascending by id","refs":["StoreRepository","findAllByOrderByIdAsc"],"covered_by":"stores-list"},
+    {"id":"AC2","priority":"must","given":"name and location","when":"a store is inserted","then":"the generated store row is returned","refs":["StoreRepository","insert"],"covered_by":"stores-create-valid"},
+    {"id":"AC3","priority":"must","given":"a store id and replacement values","when":"it is updated","then":"the updated row is returned","refs":["StoreRepository","update"],"covered_by":"stores-update-valid"},
+    {"id":"AC4","priority":"must","given":"a store id","when":"it is deleted","then":"the row is removed or a foreign-key conflict is reported","refs":["StoreRepository","deleteById"],"covered_by":"stores-delete-valid"}
+  ],
+  "dropped": [],
+  "error": null
+}

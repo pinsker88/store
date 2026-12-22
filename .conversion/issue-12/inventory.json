@@ -1,0 +1,216 @@
+{
+  "slice": "issue-12",
+  "source": "node-spring",
+  "target": "services/target/store-java",
+  "scope": [
+    "src/routes/stores.js"
+  ],
+  "units": [
+    {
+      "id": "node.stores.router",
+      "path": "src/routes/stores.js",
+      "kind": "controller",
+      "exports": ["default storesRouter(db)"],
+      "imports": {
+        "internal": ["src/records.js", "src/validation.js"],
+        "external": ["express"]
+      },
+      "facts": {
+        "kinds": ["controller", "repository"],
+        "features": ["sql", "validation"],
+        "mountPrefix": "/stores",
+        "routes": [
+          {
+            "method": "GET",
+            "path": "/stores",
+            "pathParams": [],
+            "queryParams": [],
+            "headers": [],
+            "body": null,
+            "success": {"status": 200, "body": "Store[]"}
+          },
+          {
+            "method": "POST",
+            "path": "/stores",
+            "pathParams": [],
+            "queryParams": [],
+            "headers": [],
+            "body": {"name": "string", "location": "string"},
+            "success": {"status": 201, "body": "Store"}
+          },
+          {
+            "method": "GET",
+            "path": "/stores/:id",
+            "pathParams": ["id"],
+            "queryParams": [],
+            "headers": [],
+            "body": null,
+            "success": {"status": 200, "body": "Store"}
+          },
+          {
+            "method": "PUT",
+            "path": "/stores/:id",
+            "pathParams": ["id"],
+            "queryParams": [],
+            "headers": [],
+            "body": {"name": "string", "location": "string"},
+            "success": {"status": 200, "body": "Store"}
+          },
+          {
+            "method": "DELETE",
+            "path": "/stores/:id",
+            "pathParams": ["id"],
+            "queryParams": [],
+            "headers": [],
+            "body": null,
+            "success": {"status": 204, "body": "empty"}
+          },
+          {
+            "method": "GET",
+            "path": "/stores/:id/products",
+            "pathParams": ["id"],
+            "queryParams": [],
+            "headers": [],
+            "body": null,
+            "success": {"status": 200, "body": "Product[]"}
+          }
+        ],
+        "bodyShapes": {
+          "Store": {"id": "number", "name": "string", "location": "string"},
+          "StoreInput": {"name": "string", "location": "string"},
+          "Product": {"id": "number", "storeId": "number", "name": "string", "priceCents": "number", "stock": "number", "sku": "string|null", "categoryId": "number|null", "reorderLevel": "number"}
+        },
+        "errorBody": {"error": "string"},
+        "statusCodes": [200, 201, 204, 400, 404, 409, 500],
+        "sql": [
+          "select * from stores order by id",
+          "insert into stores (name, location) values ($1, $2) returning *",
+          "select * from stores where id = $1",
+          "update stores set name = $2, location = $3 where id = $1 returning *",
+          "delete from stores where id = $1",
+          "select * from products where store_id = $1 order by id"
+        ]
+      },
+      "depends_on": ["node.records", "node.validation", "node.db", "node.app", "node.errors", "schema.stores", "schema.products"]
+    },
+    {
+      "id": "node.records",
+      "path": "src/records.js",
+      "kind": "external-unit",
+      "exports": ["parseId", "findById", "lookup", "remove"],
+      "imports": {"internal": ["src/errors.js"], "external": []},
+      "facts": {"kinds": ["service"], "features": ["sql"], "usedByStores": ["parseId", "findById", "remove"]},
+      "depends_on": ["node.errors"]
+    },
+    {
+      "id": "node.validation",
+      "path": "src/validation.js",
+      "kind": "external-unit",
+      "exports": ["requireBody", "requireString", "requireInt", "requireId", "requireOneOf", "requireDate", "optional", "queryInt"],
+      "imports": {"internal": ["src/errors.js"], "external": []},
+      "facts": {"kinds": ["middleware"], "features": ["validation"], "usedByStores": ["requireBody", "requireString"]},
+      "depends_on": ["node.errors"]
+    },
+    {
+      "id": "node.db",
+      "path": "src/db.js",
+      "kind": "external-unit",
+      "exports": ["createDb"],
+      "imports": {"internal": ["src/schema.sql"], "external": ["pg", "node:fs/promises"]},
+      "facts": {
+        "kinds": ["repository"],
+        "features": ["sql", "env"],
+        "env": {"DATABASE_URL": "postgres://store:store@localhost:5432/store"},
+        "usedByStores": ["many", "one", "insert", "update"],
+        "sqlMethods": ["many", "one", "insert", "update"]
+      },
+      "depends_on": ["schema.stores", "schema.products"]
+    },
+    {
+      "id": "node.app",
+      "path": "src/app.js",
+      "kind": "global",
+      "exports": ["createApp"],
+      "imports": {
+        "internal": ["src/routes/stores.js", "src/errors.js", "src/routes/*.js"],
+        "external": ["express"]
+      },
+      "facts": {
+        "kinds": ["global", "module"],
+        "features": ["validation"],
+        "middleware": ["express.json()", "mount /stores", "not-found handler", "global error handler"]
+      },
+      "depends_on": ["node.stores.router", "node.errors"]
+    },
+    {
+      "id": "node.errors",
+      "path": "src/errors.js",
+      "kind": "global",
+      "exports": ["HttpError", "badRequest", "notFound", "conflict"],
+      "imports": {"internal": [], "external": []},
+      "facts": {"kinds": ["global"], "features": []},
+      "depends_on": []
+    },
+    {
+      "id": "node.server",
+      "path": "src/server.js",
+      "kind": "module",
+      "exports": [],
+      "imports": {"internal": ["src/app.js", "src/db.js", "src/services/orders.js"], "external": []},
+      "facts": {
+        "kinds": ["module"],
+        "features": ["env"],
+        "env": {"PORT": "3000"}
+      },
+      "depends_on": ["node.app", "node.db"]
+    },
+    {
+      "id": "schema.stores",
+      "path": "src/schema.sql",
+      "kind": "entity",
+      "exports": [],
+      "imports": {"internal": [], "external": []},
+      "facts": {
+        "kinds": ["entity"],
+        "features": ["sql"],
+        "table": "stores",
+        "columns": [
+          {"name": "id", "type": "bigint", "identity": "generated always", "nullable": false, "primaryKey": true},
+          {"name": "name", "type": "text", "nullable": false},
+          {"name": "location", "type": "text", "nullable": false}
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "schema.products",
+      "path": "src/schema.sql",
+      "kind": "entity",
+      "exports": [],
+      "imports": {"internal": [], "external": []},
+      "facts": {
+        "kinds": ["entity"],
+        "features": ["sql"],
+        "table": "products",
+        "columns": [
+          {"name": "id", "type": "bigint", "identity": "generated always", "nullable": false, "primaryKey": true},
+          {"name": "store_id", "type": "bigint", "nullable": false, "foreignKey": "stores(id)"},
+          {"name": "name", "type": "text", "nullable": false},
+          {"name": "price_cents", "type": "bigint", "nullable": false, "check": ">= 0"},
+          {"name": "stock", "type": "bigint", "nullable": false, "check": ">= 0"},
+          {"name": "sku", "type": "text", "nullable": true},
+          {"name": "category_id", "type": "bigint", "nullable": true, "foreignKey": "categories(id)"},
+          {"name": "reorder_level", "type": "bigint", "nullable": false, "default": "0"}
+        ]
+      },
+      "depends_on": ["schema.stores"]
+    }
+  ],
+  "skipped": [
+    {"path": "test/api.test.js", "kind": "test", "reason": "test evidence only; not a conversion unit"},
+    {"path": "test/store.test.js", "kind": "test", "reason": "test evidence only; not a conversion unit"},
+    {"path": "test/pricing.test.js", "kind": "test", "reason": "test evidence only; not a conversion unit"},
+    {"path": "test/helpers.js", "kind": "test", "reason": "test infrastructure; not a conversion unit"}
+  ],
+  "openQuestions": []
+}

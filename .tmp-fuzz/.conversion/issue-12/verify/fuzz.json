@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-22T17:22:46Z",
+ "target_digest": "02d1eea238d263782a7de390cd260a96dddfb2292ea6fa7b50ff43db05d96592",
+ "requests": 40000,
+ "outcomes": {
+  "PUT 400": 4085,
+  "POST 400": 10116,
+  "DELETE 404": 3122,
+  "POST 201": 1971,
+  "GET 404": 6949,
+  "PUT 200": 645,
+  "PUT 404": 3385,
+  "GET 200": 6833,
+  "DELETE 409": 1020,
+  "DELETE 204": 1874
+ },
+ "known_deviations": {},
+ "failures": []
+}

@@ -1,0 +1,10 @@
+{
+  "unit_id": "product-dto",
+  "criteria": [
+    {"id":"AC1","priority":"must","given":"a product database row","when":"it is converted to JSON","then":"the camelCase fields id storeId name priceCents stock sku categoryId and reorderLevel are returned","refs":["ProductResponse","storeId","priceCents","reorderLevel","sku","categoryId"],"covered_by":"stores-products-existing"},
+    {"id":"AC2","priority":"must","given":"a product with null sku","when":"it is serialized","then":"sku remains present with a null value","refs":["ProductResponse","sku"],"covered_by":"stores-products-existing"},
+    {"id":"AC3","priority":"must","given":"a product with null categoryId","when":"it is serialized","then":"categoryId remains present with a null value","refs":["ProductResponse","categoryId"],"covered_by":"stores-products-existing"}
+  ],
+  "dropped": [],
+  "error": null
+}

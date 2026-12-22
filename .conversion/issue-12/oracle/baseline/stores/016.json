@@ -1,0 +1,13 @@
+{
+ "tag": "edge",
+ "request": "DELETE /stores/1",
+ "note": "delete store blocked by product",
+ "status": 409,
+ "headers": {
+  "x-powered-by": "Express",
+  "content-type": "application/json"
+ },
+ "body": {
+  "error": "Store has products and cannot be deleted"
+ }
+}

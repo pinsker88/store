@@ -1,0 +1,22 @@
+{
+ "tag": "core",
+ "request": "GET /stores/1/products",
+ "note": "list products for existing store",
+ "status": 200,
+ "headers": {
+  "x-powered-by": "Express",
+  "content-type": "application/json"
+ },
+ "body": [
+  {
+   "id": 1,
+   "storeId": 1,
+   "name": "Synthetic Pen",
+   "priceCents": 150,
+   "stock": 10,
+   "sku": "SYN-PEN",
+   "categoryId": null,
+   "reorderLevel": 0
+  }
+ ]
+}
