@@ -1,0 +1,276 @@
+# Converts a slice of this application to Spring Boot from a GitHub issue.
+#
+#   issue opened with "convert" and "spring-boot" in its title or description  → starts slice issue-<number>
+#   comment starting with /convert on that issue                               → continues or retries it
+#
+# Only the owner, members and collaborators can start a run: the issue text becomes instructions for an agent
+# that runs commands. The result is a draft pull request from conv/issue-<number>; nothing is merged.
+#
+# Secret:   COPILOT_GITHUB_TOKEN  fine-grained PAT with the "Copilot Requests" permission
+# Variable: COPILOT_MODEL         optional model name
+# Setting:  Actions → General → "Allow GitHub Actions to create and approve pull requests"
+name: Convert issue
+
+run-name: 'Convert #${{ github.event.issue.number }}: ${{ github.event.issue.title }}'
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+env:
+  SLICE: issue-${{ github.event.issue.number }}
+  BRANCH: conv/issue-${{ github.event.issue.number }}
+  ISSUE: ${{ github.event.issue.number }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+jobs:
+  convert:
+    if: >-
+      (github.event_name == 'issues' &&
+       contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association) &&
+       contains(format('{0} {1}', github.event.issue.title, github.event.issue.body), 'convert') &&
+       (contains(format('{0} {1}', github.event.issue.title, github.event.issue.body), 'spring-boot') ||
+        contains(format('{0} {1}', github.event.issue.title, github.event.issue.body), 'spring boot') ||
+        contains(format('{0} {1}', github.event.issue.title, github.event.issue.body), 'springboot'))) ||
+      (github.event_name == 'issue_comment' &&
+       !github.event.issue.pull_request &&
+       contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) &&
+       startsWith(github.event.comment.body, '/convert'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: read
+      issues: write   # the "started" comment; the agent's step never gets this token
+    concurrency:
+      group: convert-issue-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    outputs:
+      state: ${{ steps.save.outputs.state }}
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: store
+          POSTGRES_PASSWORD: store
+          POSTGRES_DB: store
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U store"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - name: Check the Copilot token
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+        run: |
+          [ -n "$COPILOT_GITHUB_TOKEN" ] || { echo "::error::The repository secret COPILOT_GITHUB_TOKEN is not set"; exit 1; }
+
+      - name: Comment that the run started
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh issue comment "$ISSUE" --body "Conversion of slice \`$SLICE\` started: [run log]($RUN_URL)"
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false   # the agent cannot push
+
+      - name: Select the slice branch
+        id: branch
+        run: |
+          if git show-ref --verify --quiet "refs/remotes/origin/$BRANCH"; then
+            git switch -c "$BRANCH" --no-track "origin/$BRANCH"
+            echo "start=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            # Use the current kit and scripts, not those of the day the slice started. Never committed.
+            git checkout "$GITHUB_SHA" -- .github
+          else
+            git switch -c "$BRANCH"
+            echo "start=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install the application and Copilot CLI
+        run: |
+          npm ci
+          npm install -g @github/copilot@1.0.125
+          copilot --version
+
+      - name: Create the database of the converted application
+        env:
+          PGPASSWORD: store
+        run: psql -h localhost -U store -d store -c 'create database store_java'
+
+      - name: Write the task file
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
+        run: printf '%s\n\n%s\n' "$TITLE" "$BODY" > "$RUNNER_TEMP/task.md"
+
+      - name: Run the conversion
+        timeout-minutes: 320   # leaves time to save the work
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          COPILOT_MODEL: ${{ vars.COPILOT_MODEL }}
+          DATABASE_URL: postgres://store:store@localhost:5432/store
+          JDBC_DATABASE_URL: jdbc:postgresql://localhost:5432/store_java
+          JDBC_DATABASE_USERNAME: store
+          JDBC_DATABASE_PASSWORD: store
+          TEST_JDBC_URL: jdbc:postgresql://localhost:5432/store_java
+          TEST_JDBC_USERNAME: store
+          TEST_JDBC_PASSWORD: store
+        run: bash .github/scripts/convert-run.sh "$SLICE" "$RUNNER_TEMP/task.md"
+
+      - name: Save the work
+        id: save
+        if: ${{ always() && steps.branch.outputs.start != '' }}
+        env:
+          START: ${{ steps.branch.outputs.start }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          out="$RUNNER_TEMP/result"; mkdir -p "$out"
+          dir=".conversion/$SLICE"
+          echo '{"state":"not-started"}' > "$out/state.json"
+          if [ -f "$dir/run.json" ]; then
+            node .github/skills/convert/scripts/conv-state.mjs next "$dir" > "$out/state.json" || true
+            jq -e .state "$out/state.json" > /dev/null || echo '{"state":"invalid"}' > "$out/state.json"
+          fi
+          echo "state=$(jq -r .state "$out/state.json")" >> "$GITHUB_OUTPUT"
+
+          # One commit on top of the starting point, whatever the agent did to the branch or index.
+          # .github stays as it was: the token that pushes may not change workflows.
+          git add -A
+          git reset -q "$START" -- .github
+          if git grep --cached -qF -f <(printf '%s\n' "$COPILOT_GITHUB_TOKEN"); then
+            echo "::error::The Copilot token is in the generated files; nothing is saved"; exit 1
+          fi
+          tree=$(git write-tree)
+          if [ "$tree" = "$(git rev-parse "$START^{tree}")" ]; then echo "No changes to save"; exit 0; fi
+          commit=$(git commit-tree "$tree" -p "$START" -m "Convert $SLICE to Spring Boot")
+          git update-ref refs/conv/result "$commit"
+          git bundle create "$out/slice.bundle" refs/conv/result "^$START"
+          [ ! -f "$dir/report.md" ] || cp "$dir/report.md" "$out/report.md"
+
+      - name: Upload the result
+        if: ${{ always() && steps.save.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: result
+          path: ${{ runner.temp }}/result/
+          retention-days: 14
+
+  # Separate machine: the agent never runs next to a token that can write code.
+  publish:
+    needs: convert
+    if: ${{ always() && needs.convert.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BASE: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v4
+        continue-on-error: true   # missing when the run failed early
+        with:
+          name: result
+          path: ${{ runner.temp }}/result
+
+      - name: Push the branch
+        id: push
+        run: |
+          bundle="$RUNNER_TEMP/result/slice.bundle"
+          if [ -f "$bundle" ]; then
+            git fetch "$bundle" refs/conv/result
+            git push origin "FETCH_HEAD:refs/heads/$BRANCH"
+          fi
+          if git ls-remote --exit-code origin "refs/heads/$BRANCH" > /dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open the draft pull request
+        id: pr
+        if: ${{ steps.push.outputs.exists == 'true' }}
+        env:
+          TITLE: ${{ github.event.issue.title }}
+        run: |
+          url=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url // empty')
+          if [ -z "$url" ]; then
+            # shellcheck disable=SC2016  # backticks are Markdown
+            printf 'Refs #%s\n\nGenerated by the conversion kit. State and evidence are in `.conversion/%s/`. Review before merging.\n' \
+              "$ISSUE" "$SLICE" > "$RUNNER_TEMP/pr.md"
+            url=$(gh pr create --draft --base "$BASE" --head "$BRANCH" --title "Convert #$ISSUE: $TITLE" --body-file "$RUNNER_TEMP/pr.md") || {
+              echo "::warning::Could not create the pull request. Allow it in Settings → Actions → General."
+              url=""
+            }
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Comment the result
+        if: ${{ always() }}
+        env:
+          PR_URL: ${{ steps.pr.outputs.url }}
+          BRANCH_EXISTS: ${{ steps.push.outputs.exists }}
+          PUSHED: ${{ steps.push.outcome }}
+        run: |
+          result="$RUNNER_TEMP/result"; body="$RUNNER_TEMP/comment.md"
+          state=not-started; stage=; reason=
+          if [ -f "$result/state.json" ]; then
+            state=$(jq -r '.state' "$result/state.json")
+            stage=$(jq -r '.stage // ""' "$result/state.json")
+            reason=$(jq -r '.reason // .note // ""' "$result/state.json")
+          fi
+          {
+            case "$state" in
+              done) echo "**Conversion done.** Slice \`$SLICE\` finished all stages." ;;
+              blocked) echo "**Conversion blocked** at stage \`$stage\`. Fix the cause, then comment \`/convert\` to continue." ;;
+              run|rework) echo "**Conversion incomplete.** Next stage: \`$stage\`. Comment \`/convert\` to continue." ;;
+              *) echo "**Conversion did not start.** See the run log, then comment \`/convert\` to retry." ;;
+            esac
+            # shellcheck disable=SC2016  # backticks are Markdown
+            [ -z "$reason" ] || printf '\n```text\n%s\n```\n' "$reason"
+            echo
+            [ "$PUSHED" = success ] || echo "- The work could not be pushed; it is in the run's \`result\` artifact, if there is one"
+            if [ -n "$PR_URL" ]; then echo "- Draft pull request: $PR_URL"
+            elif [ "$BRANCH_EXISTS" = true ]; then echo "- Open the pull request: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$BASE...$BRANCH?expand=1"; fi
+            echo "- [Run log]($RUN_URL)"
+            if [ -f "$result/report.md" ]; then
+              printf '\n<details><summary>Report</summary>\n\n'
+              head -c 30000 "$result/report.md" | iconv -c -f utf-8 -t utf-8
+              printf '\n\n</details>\n'
+            fi
+          } > "$body"
+          cat "$body" >> "$GITHUB_STEP_SUMMARY"
+          gh issue comment "$ISSUE" --body-file "$body"
+
+      - name: Fail unless the slice is done
+        if: ${{ always() && needs.convert.outputs.state != 'done' }}
+        run: |
+          echo "::error::The slice is not done; see the comment on the issue"
+          exit 1

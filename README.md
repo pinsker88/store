@@ -55,3 +55,16 @@ curl -X POST localhost:3000/orders -H 'content-type: application/json' -d '{"buy
 curl -X POST localhost:3000/orders/1/pay
 curl localhost:3000/buyers/1/profile
 ```
+
+## Convert to Spring Boot from an issue
+
+Open an issue that contains the words "convert" and "spring-boot" and names what to convert:
+
+> Convert `src/routes/categories.js` to spring-boot, with the same endpoints and error responses.
+
+The `Convert issue` workflow then runs the conversion agent, opens a draft pull request from `conv/issue-<number>` and comments the result on the issue.
+
+- Name a small part. For the whole application, the agent picks one small first part itself.
+- Comment `/convert` on the issue to continue a run that was blocked or not finished.
+- Only the owner and collaborators can start a run. Run logs are as public as the repository.
+- The workflow needs the secret `COPILOT_GITHUB_TOKEN` (fine-grained token with "Copilot Requests") and the setting Actions → General → "Allow GitHub Actions to create and approve pull requests". The variable `COPILOT_MODEL` is optional.
